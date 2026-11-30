@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Picabia Machine — seeded animated figure</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0d0d0d; overflow: hidden; }
+    #stage { position: fixed; left: 0; top: 0; width: 100%; height: 100%; }
+    body:not(.format-fixed) #stage canvas { display: block; width: 100% !important; height: 100% !important; object-fit: contain; }
+    body.format-fixed #stage canvas {
+      display: block;
+      position: static;
+      inset: auto;
+      margin: 0 auto;
+      max-width: 100vw;
+      max-height: 100vh;
+      width: auto !important;
+      height: auto !important;
+      object-fit: contain;
+    }
+    #hint {
+      position: fixed; left: 10px; top: 10px; z-index: 2;
+      font: 11px/1.4 ui-monospace, monospace;
+      color: rgba(90, 120, 140, 0.5);
+      pointer-events: none;
+      max-width: 380px;
+    }
+    #hint[data-rec="1"]::after {
+      content: ' · REC';
+      color: rgba(220, 50, 70, 0.9);
+    }
+    #seed-hud {
+      position: fixed; left: 10px; bottom: 8px; z-index: 2;
+      font: 11px/1.4 ui-monospace, monospace;
+      color: rgba(90, 120, 140, 0.45);
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="hint">
+    N next seed · P prev · Space pause · S save PNG · H hint · R record frame-step 60fps<br>
+    <code>?seed=N</code> · <code>?format=square|portrait|landscape</code> · <code>?seconds=60</code> (5–120)
+  </div>
+  <div id="seed-hud">Picabia Machine</div>
+  <script src="../js/p5-1.11.3.min.js"></script>
+  <script>
+  // ---------------------------------------------------------------------------
+  // Picabia Machine — umbrella woman.  ?seed=N  ?t=seconds  ?speed=1
+  // Everything on screen is a pure function of (seed, time). No per-frame RNG.
+  // ---------------------------------------------------------------------------
+
+  // Machine DNA PRNG — copied verbatim from _scripts/machine_dna_rules.py
+  const splitmix32 = (a) => () => {
+    a = (a + 0x9e3779b9) | 0;
+    let t = a ^ (a >>> 16);
+    t = Math.imul(t, 0x21f0aaad);
+    t ^= t >>> 15;
+    t = Math.imul(t, 0x735a2d97);
+    t ^= t >>> 15;
+    return t >>> 0;
+  };
+  const sfc32 = (a, b, c, d) => () => {
+    a |= 0; b |= 0; c |= 0; d |= 0;
+    const t = (((a + b) | 0) + d) | 0;
+    d = (d + 1) | 0;
+    a = b ^ (b >>> 9);
+    b = (c + (c << 3)) | 0;
+    c = (c << 21) | (c >>> 11);
+    c = (c + t) | 0;
+    return (t >>> 0) / 4294967296;
+  };
+  const makeSeededRandom = (seed) => {
+    const mix = splitmix32(seed >>> 0);
+    const rand = sfc32(mix(), mix(), mix(), mix());
+    for (let i = 0; i < 15; i++) rand();
+    return rand;
+  };
+
+  const W = 1080, H = 1350, TAU = Math.PI * 2;
+  const INK = '#0e0b0b';
+  let c, D, P, activeSeed, SID = 0, mainCanvas = null;
+  let T = 0, paused = false, frozenT = 0, tBase = 0, animStart = 0, lastT = 0, speed = 1;
+  const NT = new Float32Array(1024);
+
+  // ---- Record: same as Invisible Layer August-29-2026 (save-first · frame-step 60 fps) ----
+  // Format (same contract as august-29):
+  //   ?format=square|portrait|landscape
+  //   square 2160×2160 · portrait 2160×3840 · landscape 3840×2160
+  //   omit format → legacy viewport fill (live preview only)
+  // Record: save-first · frame-step 60 fps · ?seconds=60 (default) · R starts · R aborts
+  const RECORD_FPS = 60;
+
+  const parseSecondsFromUrl = () => {
+    try {
+      const n = parseInt(new URLSearchParams(location.search).get('seconds'), 10);
+      if (Number.isFinite(n) && n >= 5 && n <= 120) return n;
+    } catch (_) {}
+    return 60;
+  };
+  const RECORD_SECONDS = parseSecondsFromUrl();
+
+  const FORMAT_SIZES = {
+    portrait: [2160, 3840],
+    landscape: [3840, 2160],
+    square: [2160, 2160],
+  };
+
+  const parseFormatFromUrl = () => {
+    try {
+      const raw = (new URLSearchParams(location.search).get('format') || '').toLowerCase();
+      if (raw && raw in FORMAT_SIZES) return raw;
+    } catch (_) {}
+    return null;
+  };
+
+  const FORMAT = parseFormatFromUrl();
+  const CANVAS_W = FORMAT ? FORMAT_SIZES[FORMAT][0] : null;
+  const CANVAS_H = FORMAT ? FORMAT_SIZES[FORMAT][1] : null;
+  if (FORMAT) document.body.classList.add('format-fixed');
+
+  const displaySize = () => {
+    if (FORMAT) return { w: CANVAS_W, h: CANVAS_H };
+    return { w: W, h: H };
+  };
+  const CW = displaySize().w, CH = displaySize().h;
+
+  // ---- seeded value noise (table filled from the seeded stream) -------------
+  function lat(i, j) {
+    let h = (Math.imul(i, 374761393) + Math.imul(j, 668265263)) | 0;
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h ^= h >>> 16;
+    return NT[h & 1023];
+  }
+  function vn(x, y) {
+    const xi = Math.floor(x), yi = Math.floor(y);
+    const xf = x - xi, yf = y - yi;
+    const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const a = lat(xi, yi), b = lat(xi + 1, yi), cc = lat(xi, yi + 1), d = lat(xi + 1, yi + 1);
+    return a + (b - a) * u + (cc - a) * v + (a - b - cc + d) * u * v;
+  }
+
+  // ---- palettes -------------------------------------------------------------
+  const PALETTES = [
+    { sky: ['#a8c8e8', '#5f9bd6'], cream: '#f3efe3', ground: '#9a3a1c', umbA: '#68c29c', umbB: '#121212', rim: '#ea7289', dress: '#a5161e', accent: '#eaa81c', glove: '#58b98a', hair: '#7a4620', hairLine: '#e8a91e', skin: '#f1a5a3', shawl: '#eab0aa', shawlDark: '#d96a73', leaf: '#1f6a3c', flower: '#e98a92', bead: '#b3162a', blue: '#2a63c0' },
+    { sky: ['#b894b9', '#8c6a99'], cream: '#efe9f0', ground: '#3a2630', umbA: '#d9d3dc', umbB: '#1a1216', rim: '#c9a0c9', dress: '#2a1d24', accent: '#d4b36a', glove: '#c7d8c6', hair: '#d8b84c', hairLine: '#f0e6a0', skin: '#f2ecec', shawl: '#e6dde8', shawlDark: '#a47fae', leaf: '#586b5a', flower: '#c78fb0', bead: '#8c3b4c', blue: '#6f86b8' },
+    { sky: ['#a9bfe0', '#8aa5d6'], cream: '#f4f0e6', ground: '#e8c88a', umbA: '#f0c040', umbB: '#1b1b1b', rim: '#e46b5c', dress: '#d9473e', accent: '#f2c230', glove: '#4d82c9', hair: '#e0c27a', hairLine: '#3a3a3a', skin: '#ec8f84', shawl: '#f1a496', shawlDark: '#c43a3a', leaf: '#3a8a5a', flower: '#f2c230', bead: '#d9473e', blue: '#2a4fa3' },
+    { sky: ['#27324f', '#3e4f7a'], cream: '#e9e2d0', ground: '#5a2a1c', umbA: '#e86a4a', umbB: '#0e0e12', rim: '#f0b93a', dress: '#12365a', accent: '#f0b93a', glove: '#e86a4a', hair: '#2a1a14', hairLine: '#d9a437', skin: '#f0c4a8', shawl: '#c9dce6', shawlDark: '#5f8fb0', leaf: '#2a5a48', flower: '#e86a4a', bead: '#f0b93a', blue: '#4d8fd1' },
+    { sky: ['#bfe3d6', '#8fd0c0'], cream: '#fbf3dc', ground: '#c4472a', umbA: '#ff7aa8', umbB: '#161616', rim: '#ffd23a', dress: '#2c63d8', accent: '#ffd23a', glove: '#ff7aa8', hair: '#a0521e', hairLine: '#ffd23a', skin: '#f9c6b8', shawl: '#ffd9e6', shawlDark: '#ff7aa8', leaf: '#1d7a4a', flower: '#ff7aa8', bead: '#2c63d8', blue: '#1f4fc0' }
+  ];
+  function jc(hex, amt) {
+    const n = parseInt(hex.slice(1), 16);
+    const f = 1 + amt, cl = (v) => Math.max(0, Math.min(255, v * f)) | 0;
+    return 'rgb(' + cl(n >> 16) + ',' + cl((n >> 8) & 255) + ',' + cl(n & 255) + ')';
+  }
+
+  // ---- DNA: every random choice happens here, once per seed ------------------
+  function buildDNA(seed) {
+    const R = makeSeededRandom(seed);
+    for (let i = 0; i < NT.length; i++) NT[i] = R();
+    const rr = (a, b) => a + (b - a) * R();
+    const ri = (a, b) => Math.floor(rr(a, b + 1));
+    const pick = (a) => a[Math.floor(R() * a.length)];
+    const chance = (p) => R() < p;
+    const base = pick(PALETTES);
+    const pal = {};
+    for (const k in base) {
+      if (Array.isArray(base[k])) pal[k] = base[k].map((h) => jc(h, rr(-0.05, 0.05)));
+      else pal[k] = jc(base[k], rr(-0.05, 0.05));
+    }
+    const dna = { P: pal, boil: rr(1.4, 3.0), drift: rr(5, 11), boilFps: ri(7, 12) };
+
+    // sky streaks gather in one top corner
+    const corner = chance(0.65) ? 1 : -1;
+    dna.sky = [];
+    for (let i = 0; i < 120; i++) {
+      const g = Math.pow(R(), 1.6);
+      dna.sky.push({
+        x: corner > 0 ? W * (1 - g) : W * g, y: H * 0.78 * Math.pow(R(), 1.35),
+        len: rr(90, 280), w: rr(16, 46), ang: rr(-0.55, 0.12), col: pick(pal.sky),
+        a: rr(0.45, 0.95), ph: rr(0, TAU), sp: rr(0.15, 0.4)
+      });
+    }
+    dna.groundPts = [[W * rr(0.52, 0.68), H * rr(0.82, 0.88)], [W * 0.8, H * rr(0.8, 0.85)], [W * 1.06, H * rr(0.78, 0.83)], [W * 1.06, H * 1.06], [W * 0.5, H * 1.06]];
+    dna.groundStreaks = [];
+    for (let i = 0; i < 26; i++) dna.groundStreaks.push({ x: R(), y: R(), len: rr(0.15, 0.5), w: rr(8, 22), a: rr(-0.25, 0.1), l: rr(-0.18, 0.16), ph: rr(0, TAU) });
+    dna.leaves = [];
+    for (let i = 0; i < 9; i++) dna.leaves.push({ x: W * rr(-0.02, 0.22), y: H * rr(0.64, 0.98), rx: rr(46, 100), ry: rr(22, 44), rot: rr(-0.9, 0.9), s: rr(-0.18, 0.12), ph: rr(0, TAU) });
+    dna.blooms = [];
+    for (let i = 0; i < 4; i++) dna.blooms.push({ x: W * rr(0.0, 0.2), y: H * rr(0.58, 0.86), r: rr(30, 58), ph: rr(0, TAU) });
+    dna.stip = [];
+    for (let side = 0; side < 2; side++) {
+      for (let i = 0; i < 160; i++) {
+        const left = side === 0;
+        dna.stip.push({
+          x: left ? W * rr(0, 0.23) : W * rr(0.72, 1.0), y: H * (left ? rr(0.4, 0.7) : rr(0.4, 0.78)),
+          ang: rr(-1.2, 0.6), len: rr(7, 17), w: rr(3.5, 7), col: chance(left ? 0.85 : 0.6) ? INK : pal.bead,
+          ph: rr(0, TAU), sp: rr(0.6, 1.8)
+        });
+      }
+    }
+
+    // umbrella
+    const n = pick([8, 9, 10]);
+    const u = {
+      n, cx: W * rr(0.42, 0.52), cy: H * rr(0.25, 0.29), rx: W * rr(0.43, 0.48), ry: H * rr(0.16, 0.2),
+      tilt: rr(-0.2, 0.2), start: rr(0, TAU), scallop: rr(0.1, 0.24), split: ri(3, Math.ceil(n * 0.6)), off: ri(0, n - 1),
+      ax: 0, ay: 0, panels: []
+    };
+    u.ax = -u.rx * rr(-0.18, 0.2); u.ay = -u.ry * rr(0.85, 1.35);
+    for (let i = 0; i < n; i++) {
+      const roses = [];
+      const cnt = ri(1, 3);
+      for (let k = 0; k < cnt; k++) roses.push({ s: rr(0.4, 0.86), l: rr(-0.28, 0.28), r: rr(0.045, 0.07) * u.rx, ph: rr(0, TAU) });
+      const lines = [];
+      for (let k = 0; k < 3; k++) lines.push({ s0: rr(0.1, 0.3), s1: rr(0.7, 0.95), l: rr(-0.3, 0.3), w: rr(2, 4.5) });
+      u.panels.push({ roses, lines, ticks: ri(3, 5) });
+    }
+    dna.umb = u;
+
+    // stick / hand / arm
+    dna.stick = { x1: W * rr(0.28, 0.34), y1: H * rr(0.58, 0.63), x2: W * rr(0.2, 0.26), y2: H * rr(0.73, 0.78), bend: rr(-30, 30) };
+    dna.elbow = [W * rr(0.56, 0.62), H * rr(0.66, 0.7)];
+    dna.torso = { cx: W * rr(0.44, 0.5), cy: H * rr(0.63, 0.66), rx: W * rr(0.19, 0.22), ry: H * rr(0.13, 0.15), r: Array.from({ length: 10 }, () => rr(0.88, 1.12)) };
+    dna.shawl = { pts: [[W * 0.63, H * 0.5], [W * 0.73, H * 0.58], [W * rr(0.78, 0.84), H * 0.72], [W * 0.74, H * 0.88], [W * 0.66, H * rr(0.96, 1.0)], [W * 0.56, H * 0.85], [W * 0.54, H * 0.66]].map((p) => [p[0] + rr(-18, 18), p[1] + rr(-18, 18)]), streaks: [] };
+    for (let i = 0; i < 26; i++) dna.shawl.streaks.push({ x: R(), y: R(), len: rr(0.25, 0.7), w: rr(9, 26), a: rr(-1.3, -0.5), curv: rr(-0.3, 0.3), col: pick([pal.cream, pal.cream, pal.shawlDark, '#d6cfc6']), ph: rr(0, TAU) });
+    dna.lap = { net: { cx: W * rr(0.28, 0.32), cy: H * rr(0.83, 0.86), rx: W * rr(0.17, 0.2), ry: H * rr(0.11, 0.14), rot: rr(-0.4, 0.2) }, lace: { cx: W * rr(0.46, 0.5), cy: H * rr(0.86, 0.9), rx: W * rr(0.2, 0.23), ry: H * rr(0.1, 0.13), rot: rr(-0.5, -0.1), scal: ri(14, 22) } };
+
+    // head
+    dna.head = {
+      x: W * rr(0.47, 0.53), y: H * rr(0.375, 0.405), w: W * rr(0.15, 0.18), h: 0, tilt: rr(-0.14, 0.14),
+      fr: Array.from({ length: 14 }, () => rr(0.92, 1.08)), split: rr(-0.15, 0.4),
+      eyeL: pick([0, 0, 1, 2]), eyeR: pick([2, 2, 1, 0]), mouthX: rr(0.0, 0.3), mouthW: rr(0.22, 0.34),
+      blueNose: chance(0.7), lashN: ri(8, 11), hairPh: rr(0, TAU), hairBands: ri(5, 7)
+    };
+    dna.head.h = dna.head.w * rr(1.28, 1.48);
+    dna.beads = { n: ri(14, 19), ctrl: [rr(0.14, 0.26), rr(0.04, 0.1)], end: [W * rr(0.78, 0.84), H * rr(0.58, 0.64)], rings: 3 };
+    dna.neckBands = ri(3, 5);
+
+    // grain
+    const gc = document.createElement('canvas');
+    gc.width = Math.round(W / 2); gc.height = Math.round(H / 2);
+    const g = gc.getContext('2d');
+    g.fillStyle = '#808080'; g.fillRect(0, 0, gc.width, gc.height);
+    for (let i = 0; i < 9000; i++) {
+      g.fillStyle = R() < 0.5 ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)';
+      g.fillRect(R() * gc.width, R() * gc.height, rr(1, 2.2), rr(1, 2.2));
+    }
+    g.lineCap = 'round';
+    for (let i = 0; i < 260; i++) {
+      g.strokeStyle = R() < 0.5 ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.07)';
+      g.lineWidth = rr(2, 5);
+      const x = R() * gc.width, y = R() * gc.height, l = rr(40, 140), a = rr(-0.5, -0.1);
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke();
+    }
+    dna.grain = gc;
+    return dna;
+  }
+
+  // ---- geometry helpers -----------------------------------------------------
+  function warp(p) {
+    const k = Math.floor(T * D.boilFps);
+    const x = p[0], y = p[1], sx = x * 0.0055, sy = y * 0.0055, tt = T * 0.22;
+    const dx = (vn(sx + 3.1, sy + tt) - 0.5) * 2 * D.drift + (vn(x * 0.035 + k * 2.9, y * 0.035 + 17) - 0.5) * 2 * D.boil;
+    const dy = (vn(sx + 41.7, sy - tt + 9) - 0.5) * 2 * D.drift + (vn(x * 0.035 + 63, y * 0.035 + k * 3.3) - 0.5) * 2 * D.boil;
+    return [x + dx, y + dy];
+  }
+  function ell(cx, cy, rx, ry, rot, n) {
+    n = n || 11; rot = rot || 0;
+    const cr = Math.cos(rot), sr = Math.sin(rot), out = [];
+    for (let i = 0; i < n; i++) {
+      const a = i / n * TAU, x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+      out.push([cx + x * cr - y * sr, cy + x * sr + y * cr]);
+    }
+    return out;
+  }
+  function qcurve(p0, pc, p1, n) {
+    const out = [];
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, d = t * t;
+      out.push([a * p0[0] + b * pc[0] + d * p1[0], a * p0[1] + b * pc[1] + d * p1[1]]);
+    }
+    return out;
+  }
+  function spline(pts, closed) {
+    const n = pts.length, out = [];
+    const g = (i) => closed ? pts[(i + n) % n] : pts[Math.max(0, Math.min(n - 1, i))];
+    const last = closed ? n : n - 1;
+    for (let i = 0; i < last; i++) {
+      const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+      const seg = Math.max(3, Math.min(24, Math.round(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 9)));
+      for (let s = 0; s < seg; s++) {
+        const t = s / seg, t2 = t * t, t3 = t2 * t;
+        out.push([
+          0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
+          0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
+        ]);
+      }
+    }
+    if (!closed) out.push(pts[n - 1]);
+    return out;
+  }
+  function trace(poly, closed) {
+    c.beginPath();
+    for (let i = 0; i < poly.length; i++) i ? c.lineTo(poly[i][0], poly[i][1]) : c.moveTo(poly[i][0], poly[i][1]);
+    if (closed) c.closePath();
+  }
+  function bboxOf(poly) {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const p of poly) { if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0]; if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1]; }
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+  function fillPoly(poly, col) { trace(poly, true); c.fillStyle = col; c.fill(); }
+
+  // variable-width brush outline
+  function ink(poly, closed, w, col, id, taper) {
+    const n = poly.length; if (n < 2) return;
+    const k = Math.floor(T * D.boilFps), L = [], Rr = [];
+    for (let i = 0; i < n; i++) {
+      const a = poly[closed ? (i - 1 + n) % n : Math.max(0, i - 1)], b = poly[closed ? (i + 1) % n : Math.min(n - 1, i + 1)];
+      const tx = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tx, ty) || 1, nx = -ty / l, ny = tx / l;
+      let ww = w * (0.62 + 0.85 * vn(i * 0.11 + id * 5.3, k * 0.7 + id));
+      if (!closed && taper !== false) ww *= 0.3 + 0.7 * Math.pow(Math.sin(Math.PI * i / (n - 1)), 0.6);
+      const h = ww / 2;
+      L.push([poly[i][0] + nx * h, poly[i][1] + ny * h]);
+      Rr.push([poly[i][0] - nx * h, poly[i][1] - ny * h]);
+    }
+    c.fillStyle = col; c.beginPath();
+    if (closed) {
+      c.moveTo(L[0][0], L[0][1]); for (let i = 1; i < n; i++) c.lineTo(L[i][0], L[i][1]); c.closePath();
+      c.moveTo(Rr[n - 1][0], Rr[n - 1][1]); for (let i = n - 2; i >= 0; i--) c.lineTo(Rr[i][0], Rr[i][1]); c.closePath();
+      c.fill('evenodd');
+    } else {
+      c.moveTo(L[0][0], L[0][1]); for (let i = 1; i < n; i++) c.lineTo(L[i][0], L[i][1]);
+      for (let i = n - 1; i >= 0; i--) c.lineTo(Rr[i][0], Rr[i][1]);
+      c.closePath(); c.fill();
+    }
+  }
+
+  // one painted shape: fill, clipped pattern, brush outline
+  function shape(pts, o) {
+    o = o || {};
+    const id = ++SID, closed = o.closed !== false;
+    let poly = o.raw ? pts : spline(pts, closed);
+    poly = poly.map(warp);
+    if (o.fill) { trace(poly, closed); c.fillStyle = o.fill; c.fill(); }
+    if (o.pat) { c.save(); trace(poly, true); c.clip(); o.pat(bboxOf(poly)); c.restore(); }
+    const w = o.w === undefined ? 6 : o.w;
+    if (w > 0) ink(poly, closed, w, o.col || INK, id, o.taper);
+    return poly;
+  }
+  function tick(x1, y1, x2, y2, w, col) {
+    const a = warp([x1, y1]), b = warp([x2, y2]);
+    c.strokeStyle = col || INK; c.lineWidth = w; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.stroke();
+  }
+
+  // ---- clipped patterns -----------------------------------------------------
+  const patLattice = (col, sp, lw, ph) => (bb) => {
+    c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath();
+    const o = ((ph % sp) + sp) % sp;
+    for (let d = -bb.h - sp; d < bb.w + sp; d += sp) {
+      const x = bb.x + d + o;
+      c.moveTo(x, bb.y - 4); c.lineTo(x + bb.h + 8, bb.y + bb.h + 4);
+      c.moveTo(x + bb.h + 8, bb.y - 4); c.lineTo(x, bb.y + bb.h + 4);
+    }
+    c.stroke();
+  };
+  const patDots = (col, sp, r, ph) => (bb) => {
+    c.fillStyle = col; c.beginPath();
+    const o = ((ph % sp) + sp) % sp; let row = 0;
+    for (let y = bb.y - sp; y < bb.y + bb.h + sp; y += sp, row++) {
+      for (let x = bb.x - sp + (row % 2 ? sp / 2 : 0) + o; x < bb.x + bb.w + sp; x += sp) { c.moveTo(x + r, y); c.arc(x, y, r, 0, TAU); }
+    }
+    c.fill();
+  };
+  const patStripes = (col, sp, lw, ang, ph) => (bb) => {
+    c.save();
+    const d = Math.hypot(bb.w, bb.h) / 2 + sp, o = ((ph % sp) + sp) % sp;
+    c.translate(bb.x + bb.w / 2, bb.y + bb.h / 2); c.rotate(ang);
+    c.strokeStyle = col; c.lineWidth = lw; c.beginPath();
+    for (let y = -d + o; y < d; y += sp) { c.moveTo(-d, y); c.lineTo(d, y); }
+    c.stroke(); c.restore();
+  };
+
+  // ---- scene layers ---------------------------------------------------------
+  function drawSky() {
+    c.lineCap = 'round';
+    for (const s of D.sky) {
+      const ox = Math.sin(T * s.sp + s.ph) * 16, oy = Math.cos(T * s.sp * 0.8 + s.ph) * 6;
+      c.globalAlpha = s.a; c.strokeStyle = s.col; c.lineWidth = s.w;
+      c.beginPath(); c.moveTo(s.x + ox, s.y + oy); c.lineTo(s.x + ox + Math.cos(s.ang) * s.len, s.y + oy + Math.sin(s.ang) * s.len); c.stroke();
+    }
+    c.globalAlpha = 1;
+  }
+  function drawGround() {
+    shape(D.groundPts, {
+      fill: P.ground, w: 0, pat: (bb) => {
+        c.lineCap = 'round';
+        for (const s of D.groundStreaks) {
+          const x = bb.x + s.x * bb.w, y = bb.y + s.y * bb.h, l = s.len * bb.w, sw = Math.sin(T * 0.4 + s.ph) * 10;
+          c.globalAlpha = 0.16; c.strokeStyle = s.l > 0 ? '#fff0e0' : '#2a0e08'; c.lineWidth = s.w;
+          c.beginPath(); c.moveTo(x + sw, y); c.lineTo(x + sw + Math.cos(s.a) * l, y + Math.sin(s.a) * l); c.stroke();
+        }
+        c.globalAlpha = 1;
+      }
+    });
+  }
+  function drawFoliage() {
+    for (const b of D.blooms) {
+      const r = b.r * (1 + 0.05 * Math.sin(T * 0.8 + b.ph));
+      shape(ell(b.x, b.y, r, r * 0.8, 0, 9), { fill: P.flower, w: 3, pat: patDots(INK, 17, 3.4, T * 3) });
+    }
+    for (const l of D.leaves) {
+      const sw = Math.sin(T * 0.7 + l.ph) * 0.1;
+      shape(ell(l.x, l.y, l.rx, l.ry, l.rot + sw, 9), { fill: P.leaf, w: 4, pat: patDots(INK, 20, 3, T * 2 + l.ph * 5) });
+    }
+  }
+  function drawStipple() {
+    c.lineCap = 'round';
+    for (const s of D.stip) {
+      const a = s.ang + 0.3 * Math.sin(T * s.sp + s.ph), l = s.len * (0.75 + 0.35 * Math.sin(T * s.sp * 1.7 + s.ph));
+      const x = s.x + (vn(s.ph * 3, T * 0.18) - 0.5) * 18, y = s.y + (vn(s.ph * 3 + 7, T * 0.18) - 0.5) * 18;
+      c.strokeStyle = s.col; c.lineWidth = s.w;
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
+    }
+  }
+  function rose(x, y, r, col, ph) {
+    shape(ell(x, y, r, r * 0.92, ph * 0.3, 9), { fill: col, w: 3 });
+    const sw = [], turns = 2.2, steps = 26;
+    for (let i = 0; i <= steps; i++) {
+      const a = i / steps * turns * TAU + ph + T * 0.5, rad = r * 0.78 * (i / steps);
+      sw.push([x + Math.cos(a) * rad, y + Math.sin(a) * rad]);
+    }
+    shape(sw, { raw: true, closed: false, fill: null, w: 3.2, col: '#3a0a12' });
+  }
+  function drawUmbrella() {
+    const u = D.umb, n = u.n;
+    const breathe = 1 + 0.035 * Math.sin(T * 0.9), tilt = u.tilt + 0.05 * Math.sin(T * 0.37);
+    const cx = u.cx + Math.sin(T * 0.31) * 8, cy = u.cy + Math.sin(T * 0.43) * 6;
+    const ct = Math.cos(tilt), st = Math.sin(tilt), Pt = [];
+    for (let i = 0; i < n; i++) {
+      const th = u.start + i / n * TAU, wob = 1 + 0.045 * Math.sin(T * 1.1 + i * 1.9);
+      const lx = Math.cos(th) * u.rx * wob, ly = Math.sin(th) * u.ry * breathe * wob;
+      Pt.push([cx + lx * ct - ly * st, cy + lx * st + ly * ct]);
+    }
+    const A = [cx + u.ax + Math.sin(T * 0.5) * 10, cy + u.ay + Math.sin(T * 0.7) * 8];
+    const edges = [], rim = [];
+    for (let i = 0; i < n; i++) {
+      const p0 = Pt[i], p1 = Pt[(i + 1) % n], mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+      const ctl = [mid[0] + (A[0] - mid[0]) * u.scallop, mid[1] + (A[1] - mid[1]) * u.scallop];
+      const e = qcurve(p0, ctl, p1, 8); edges.push(e);
+      for (let k = 0; k < e.length - 1; k++) rim.push(e[k]);
+    }
+    for (let i = 0; i < n; i++) {
+      const isA = ((i + u.off) % n) < u.split, pn = u.panels[i];
+      shape([A].concat(edges[i]), { raw: true, fill: isA ? P.umbA : P.umbB, w: 5 });
+      const p0 = Pt[i], p1 = Pt[(i + 1) % n], mid = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+      if (isA) {
+        for (const r of pn.roses) {
+          const bx = A[0] + (mid[0] - A[0]) * r.s + (p1[0] - p0[0]) * r.l * r.s;
+          const by = A[1] + (mid[1] - A[1]) * r.s + (p1[1] - p0[1]) * r.l * r.s;
+          rose(bx, by, r.r, P.bead, r.ph);
+        }
+      } else {
+        for (const l of pn.lines) {
+          const a0 = [A[0] + (mid[0] - A[0]) * l.s0 + (p1[0] - p0[0]) * l.l * l.s0, A[1] + (mid[1] - A[1]) * l.s0 + (p1[1] - p0[1]) * l.l * l.s0];
+          const a1 = [A[0] + (mid[0] - A[0]) * l.s1 + (p1[0] - p0[0]) * l.l * l.s1, A[1] + (mid[1] - A[1]) * l.s1 + (p1[1] - p0[1]) * l.l * l.s1];
+          const am = [(a0[0] + a1[0]) / 2 + Math.sin(T * 0.8 + i) * 6, (a0[1] + a1[1]) / 2 + Math.cos(T * 0.7 + i) * 5];
+          shape([a0, am, a1], { closed: false, w: l.w, col: '#ece8e0', taper: true });
+        }
+      }
+    }
+    shape(rim, { raw: true, fill: null, w: 20, col: P.rim });
+    shape(rim, { raw: true, fill: null, w: 5 });
+    for (let i = 0; i < n; i++) {
+      const p = Pt[i], dx = p[0] - cx, dy = p[1] - cy, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l, nx = -uy, ny = ux;
+      const cnt = u.panels[i].ticks;
+      for (let k = 0; k < cnt; k++) {
+        const o = (k - (cnt - 1) / 2) * 13, len = 34 + 12 * Math.sin(T * 1.9 + i * 1.3 + k);
+        tick(p[0] + ux * 16 + nx * o, p[1] + uy * 16 + ny * o, p[0] + ux * (16 + len) + nx * o * 1.2, p[1] + uy * (16 + len) + ny * o * 1.2, 5.5);
+      }
+    }
+  }
+  function drawShawl() {
+    const s = D.shawl;
+    const pts = s.pts.map((p, i) => [p[0] + Math.sin(T * 0.5 + i) * 6, p[1] + Math.cos(T * 0.4 + i * 1.3) * 5]);
+    shape(pts, {
+      fill: P.shawl, w: 5, pat: (bb) => {
+        c.lineCap = 'round';
+        for (const k of s.streaks) {
+          const x = bb.x + k.x * bb.w + Math.sin(T * 0.4 + k.ph) * 12, y = bb.y + k.y * bb.h, l = k.len * bb.h;
+          const ex = x + Math.cos(k.a) * l, ey = y + Math.sin(k.a) * l;
+          c.strokeStyle = k.col; c.lineWidth = k.w; c.globalAlpha = 0.9;
+          c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo((x + ex) / 2 + k.curv * l, (y + ey) / 2, ex, ey); c.stroke();
+        }
+        c.globalAlpha = 1;
+      }
+    });
+  }
+  function drawTorso() {
+    const t = D.torso, pts = [];
+    for (let i = 0; i < 10; i++) {
+      const a = i / 10 * TAU, f = t.r[i] * (1 + 0.025 * Math.sin(T * 0.9 + i));
+      pts.push([t.cx + Math.cos(a) * t.rx * f, t.cy + Math.sin(a) * t.ry * f]);
+    }
+    shape(pts, {
+      fill: P.dress, w: 6, pat: (bb) => {
+        for (let r = 0; r < 3; r++) for (let q = 0; q < 4; q++) {
+          const x = bb.x + bb.w * (0.5 + 0.1 * q + (r % 2) * 0.05), y = bb.y + bb.h * (0.28 + 0.15 * r) + Math.sin(T * 1.2 + q + r) * 3;
+          const e = ell(x, y, 22, 17, 0.3, 8).map(warp); fillPoly(e, '#140e0f');
+          c.strokeStyle = '#f1e6e0'; c.lineWidth = 2; trace(e, true); c.stroke();
+          c.fillStyle = '#f1e6e0'; c.beginPath(); c.arc(x, y, 3.2, 0, TAU); c.fill();
+        }
+      }
+    });
+  }
+  function drawLap() {
+    const n = D.lap.net, l = D.lap.lace;
+    shape(ell(n.cx, n.cy, n.rx, n.ry, n.rot + Math.sin(T * 0.4) * 0.03, 10), {
+      fill: P.dress, w: 6,
+      pat: (bb) => { patLattice(INK, 30, 4.5, Math.sin(T * 0.6) * 10)(bb); patDots('#f1e6e0', 30, 3, 15)(bb); }
+    });
+    const pts = [];
+    for (let i = 0; i < 90; i++) {
+      const a = i / 90 * TAU, sc = 1 + 0.07 * Math.sin(a * l.scal + T * 0.9);
+      const x = Math.cos(a) * l.rx * sc, y = Math.sin(a) * l.ry * sc, cr = Math.cos(l.rot), sr = Math.sin(l.rot);
+      pts.push([l.cx + x * cr - y * sr, l.cy + x * sr + y * cr]);
+    }
+    shape(pts, {
+      raw: true, fill: P.cream, w: 6,
+      pat: (bb) => { patLattice(INK, 36, 3, -Math.sin(T * 0.5) * 12)(bb); patDots(P.bead, 36, 5, 18 + Math.sin(T * 0.5) * 12)(bb); }
+    });
+  }
+  function drawStick() {
+    const s = D.stick, u = D.umb;
+    const sx = u.cx + u.ax * 0.15, sy = u.cy + u.ry * 0.5;
+    const path = [[sx, sy], [(sx + s.x1) / 2 + s.bend, (sy + s.y1) / 2], [s.x1, s.y1], [s.x2 - 10, s.y2 - 10], [s.x2 - 36, s.y2 + 24], [s.x2 - 8, s.y2 + 44]];
+    const poly = spline(path.map((p, i) => [p[0] + Math.sin(T * 0.6 + i) * 3, p[1]]), false).map(warp);
+    ink(poly, false, 26, INK, ++SID, false);
+    ink(poly, false, 15, P.accent, ++SID, false);
+    for (let i = 1; i < 5; i++) {
+      const k = Math.floor(poly.length * (0.45 + i * 0.1)), a = poly[k], b = poly[Math.min(poly.length - 1, k + 1)];
+      const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
+      tick(a[0] - dy / l * 11, a[1] + dx / l * 11, a[0] + dy / l * 11, a[1] - dx / l * 11, 4);
+    }
+  }
+  function drawArm() {
+    const s = D.stick, e = D.elbow, hx = s.x1, hy = s.y1;
+    const dx = e[0] - hx, dy = e[1] - hy, l = Math.hypot(dx, dy), nx = -dy / l, ny = dx / l;
+    const sway = Math.sin(T * 0.6) * 6;
+    const sleeve = [[hx + nx * 30, hy + ny * 30], [hx + dx * 0.5 + nx * 38 + sway, hy + dy * 0.5 + ny * 38], [e[0] + nx * 40, e[1] + ny * 40], [e[0] - nx * 40, e[1] - ny * 40], [hx + dx * 0.5 - nx * 36 + sway, hy + dy * 0.5 - ny * 36], [hx - nx * 30, hy - ny * 30]];
+    shape(sleeve, { fill: P.glove, w: 6, pat: patStripes(INK, 24, 7, Math.atan2(dy, dx) + Math.PI / 2, T * 5) });
+    const ang = Math.atan2(s.y2 - s.y1, s.x2 - s.x1);
+    for (let i = 0; i < 3; i++) {
+      const fx = hx - 6 + i * 18 * Math.cos(ang + 1.57), fy = hy - 14 + i * 22 + Math.sin(T * 0.9 + i) * 3;
+      shape(ell(fx, fy, 30, 15, 0.35 + i * 0.1, 8), { fill: P.glove, w: 5, pat: patStripes(INK, 12, 4, 0.2, T * 4) });
+    }
+    shape(ell(hx + 22, hy - 54, 20, 34, 0.6, 8), { fill: P.blue, w: 5 });
+  }
+  function drawNeck(Hh, rx, ry) {
+    const nb = D.neckBands, cx = D.head.x, cy = D.head.y + D.head.h * 0.58;
+    for (let k = 0; k < nb; k++) {
+      const rxk = (rx * 1.15 + k * 24) * (1 + 0.03 * Math.sin(T * 1 + k)), ryk = ry * 0.28 + k * 14;
+      const arc = [];
+      for (let i = 0; i <= 12; i++) { const th = 0.1 * Math.PI + i / 12 * 0.8 * Math.PI; arc.push([cx + Math.cos(th) * rxk, cy + Math.sin(th) * ryk + k * 6]); }
+      shape(arc, { closed: false, w: 16, col: k % 2 ? P.cream : P.bead, taper: false });
+      shape(arc, { closed: false, w: 4, taper: false });
+    }
+    const pr = rx * 1.05, pry = ry * 0.34;
+    for (let i = 0; i < 15; i++) {
+      const th = 0.1 * Math.PI + i / 14 * 0.8 * Math.PI, sway = Math.sin(T * 0.9 + i * 0.4) * 2.5;
+      shape(ell(cx + Math.cos(th) * pr, cy + Math.sin(th) * pry + 70 + sway, 9, 9, 0, 7), { fill: '#f1ede4', w: 3 });
+    }
+  }
+  function drawHead() {
+    const h = D.head, rx = h.w / 2, ry = h.h / 2;
+    const ang = h.tilt + 0.045 * Math.sin(T * 0.45) + 0.02 * Math.sin(T * 1.3);
+    const ox = h.x + Math.sin(T * 0.5) * 7, oy = h.y + Math.sin(T * 0.62) * 5;
+    const ca = Math.cos(ang), sa = Math.sin(ang);
+    const Hh = (lx, ly) => [ox + lx * ca - ly * sa, oy + lx * sa + ly * ca];
+    drawNeck(Hh, rx, ry);
+
+    const face = [];
+    for (let i = 0; i < 14; i++) {
+      const a = i / 14 * TAU, sx = Math.cos(a), sy = Math.sin(a);
+      let k = 1; if (sy > 0.55) k = 1 - 0.32 * (sy - 0.55) / 0.45;
+      face.push(Hh(sx * rx * h.fr[i] * k, sy * ry * h.fr[i]));
+    }
+    shape(face, {
+      fill: P.cream, w: 7, pat: () => {
+        const pts = [Hh(h.split * rx, -ry * 1.3), Hh(h.split * rx * 0.3, -ry * 0.1), Hh(h.split * rx * 0.9, ry * 0.5), Hh(h.split * rx * 0.5, ry * 1.3), Hh(rx * 1.5, ry * 1.3), Hh(rx * 1.5, -ry * 1.3)];
+        fillPoly(spline(pts, true).map(warp), P.skin);
+      }
+    });
+
+    const hair = [[-1.15, -0.1], [-1.22, -0.65], [-0.65, -1.15], [0.0, -1.28], [0.7, -1.12], [1.2, -0.55], [1.12, -0.05], [0.55, -0.5], [0, -0.66], [-0.55, -0.48]].map((p) => Hh(p[0] * rx, p[1] * ry));
+    shape(hair, {
+      fill: P.hair, w: 6, pat: () => {
+        c.lineCap = 'round';
+        for (let j = 0; j < h.hairBands; j++) {
+          const y0 = -ry * (1.22 - j * 0.11), seg = [];
+          for (let q = 0; q <= 34; q++) {
+            const x = -rx * 1.3 + q / 34 * rx * 2.6, y = y0 + 11 * Math.sin(x * 0.075 + T * 1.4 + j * 1.2 + h.hairPh);
+            seg.push(warp(Hh(x, y)));
+          }
+          trace(seg, false); c.strokeStyle = P.hairLine; c.lineWidth = 9; c.stroke();
+          trace(seg.map((p) => [p[0], p[1] + 9]), false); c.strokeStyle = INK; c.lineWidth = 3; c.stroke();
+        }
+      }
+    });
+
+    const lk = [(vn(T * 0.35 + 3, 1.5) - 0.5) * 2, (vn(T * 0.3 + 8, 4.5) - 0.5) * 2];
+    drawEye(Hh, h.eyeL, -rx * 0.42, -ry * 0.12, rx * 0.3, lk);
+    drawEye(Hh, h.eyeR, rx * 0.38, -ry * 0.02, rx * 0.2, lk);
+
+    const nose = [Hh(-rx * 0.02, -ry * 0.02), Hh(-rx * 0.07, ry * 0.18), Hh(rx * 0.14, ry * 0.3), Hh(rx * 0.02, ry * 0.33)];
+    if (h.blueNose) shape(ell(...Hh(-rx * 0.26, ry * 0.12), rx * 0.2, ry * 0.15, ang, 8), { fill: P.blue, w: 3 });
+    shape(nose, { closed: false, w: 7 });
+
+    const mw = h.mouthW * rx * 2.4 * 0.5, mh = (7 + 9 * (0.5 + 0.5 * Math.sin(T * 0.9))) * 1.0, mx = h.mouthX * rx, my = ry * 0.58;
+    const lips = [[-mw, 0], [-mw * 0.45, -mh], [mw * 0.1, -mh * 0.8], [mw, -mh * 0.1], [mw * 0.5, mh * 1.1], [-mw * 0.3, mh]].map((p) => Hh(mx + p[0], my + p[1]));
+    shape(lips, {
+      fill: '#c4182b', w: 5, pat: () => {
+        const t = [Hh(mx - mw * 0.55, -1 + my), Hh(mx + mw * 0.6, -1 + my), Hh(mx + mw * 0.45, my + mh * 0.5), Hh(mx - mw * 0.4, my + mh * 0.5)];
+        fillPoly(t.map(warp), '#f6f1e7');
+      }
+    });
+  }
+  function drawEye(Hh, kind, lx, ly, s, lk) {
+    const lash = (n, a0, a1, r0, rv) => {
+      for (let j = 0; j < n; j++) {
+        const a = a0 + (a1 - a0) * j / Math.max(1, n - 1), r1 = s * (rv + 0.22 * Math.sin(T * 2.1 + j * 1.3));
+        const p0 = Hh(lx + Math.cos(a) * s * r0, ly + Math.sin(a) * s * r0), p1 = Hh(lx + Math.cos(a) * r1, ly + Math.sin(a) * r1);
+        tick(p0[0], p0[1], p1[0], p1[1], 3.2);
+      }
+    };
+    if (kind === 0) {
+      [1, 0.7, 0.44, 0.2].forEach((f, i) => {
+        const c0 = Hh(lx + lk[0] * s * 0.12 * (1 - f), ly + lk[1] * s * 0.12 * (1 - f));
+        shape(ell(c0[0], c0[1], s * f, s * f * 0.95, 0, 10), { fill: i % 2 ? INK : '#f6f1e7', w: i === 0 ? 5 : 3 });
+      });
+      lash(D.head.lashN, -Math.PI * 0.95, -Math.PI * 0.05, 1.08, 1.45);
+    } else if (kind === 1) {
+      const c0 = Hh(lx, ly);
+      shape(ell(c0[0], c0[1], s * 1.0, s * 1.0, 0, 10), { fill: P.accent, w: 6 });
+      const c1 = Hh(lx + s * 0.1 + lk[0] * s * 0.1, ly + s * 0.2 + lk[1] * s * 0.08);
+      shape(ell(c1[0], c1[1], s * 0.5, s * 0.42, 0.5, 8), { fill: P.blue, w: 3 });
+      const c2 = Hh(lx - s * 0.15, ly - s * 0.1);
+      shape(ell(c2[0], c2[1], s * 0.14, s * 0.14, 0, 6), { fill: INK, w: 0 });
+    } else {
+      const pts = [[-1.1, 0], [-0.4, -0.55], [0.5, -0.5], [1.1, 0.05], [0.4, 0.5], [-0.5, 0.45]].map((p) => Hh(lx + p[0] * s, ly + p[1] * s));
+      shape(pts, {
+        fill: '#f6f1e7', w: 5, pat: () => {
+          const ic = warp(Hh(lx + lk[0] * s * 0.35, ly + lk[1] * s * 0.12));
+          fillPoly(ell(ic[0], ic[1], s * 0.42, s * 0.42, 0, 10), INK);
+          fillPoly(ell(ic[0] - s * 0.12, ic[1] - s * 0.14, s * 0.1, s * 0.1, 0, 6), '#f6f1e7');
+        }
+      });
+      lash(6, -Math.PI * 0.9, -Math.PI * 0.1, 0.62, 1.15);
+    }
+  }
+  function drawBeads() {
+    const b = D.beads, h = D.head;
+    const p0 = [h.x + h.w * 0.55, h.y - h.h * 0.05], p1 = b.end;
+    const ctl = [p0[0] + W * b.ctrl[0], p0[1] + H * b.ctrl[1]];
+    for (let k = 0; k < b.n + b.rings; k++) {
+      const t = k / (b.n + b.rings - 1), a = 1 - t;
+      const x = a * a * p0[0] + 2 * a * t * ctl[0] + t * t * p1[0] + Math.sin(T * 1.1 + k * 0.35) * 5 * t;
+      const y = a * a * p0[1] + 2 * a * t * ctl[1] + t * t * p1[1] + Math.cos(T * 0.9 + k * 0.3) * 4 * t;
+      const ring = k >= b.n;
+      shape(ell(x, y + (ring ? 14 : 0), ring ? 17 : 12, ring ? 17 : 12, 0, 8), { fill: ring ? null : P.bead, w: ring ? 5 : 3 });
+    }
+  }
+  function drawGrain() {
+    c.save();
+    c.globalCompositeOperation = 'overlay'; c.globalAlpha = 0.55;
+    c.drawImage(D.grain, 0, 0, W, H);
+    c.restore();
+  }
+
+  // ---- p5 shell -------------------------------------------------------------
+  const seedHud = document.getElementById('seed-hud');
+
+  const seriesTitle = (seed) => {
+    const base = `Picabia Machine · ${seed >>> 0}`;
+    return FORMAT ? `${base} · ${FORMAT} ${CANVAS_W}×${CANVAS_H}` : base;
+  };
+
+  const updateSeedHud = (extra) => {
+    const label = seriesTitle(activeSeed);
+    seedHud.textContent = extra ? `${label} · ${extra}` : label;
+    document.title = label;
+  };
+
+  function setSeed(s) {
+    activeSeed = s >>> 0;
+    D = buildDNA(activeSeed); P = D.P;
+    const u = new URL(location.href); u.searchParams.set('seed', String(activeSeed));
+    try { history.replaceState(null, '', u); } catch (e) { /* file:// */ }
+    updateSeedHud();
+  }
+
+  // same as smoke-wisps reset(false) / august-29 rebirth(t0, activeSeed):
+  // back to the start of the cycle, keep the seed you are on
+  const rebirth = (t, nextSeed) => {
+    setSeed(nextSeed ?? activeSeed);
+    animStart = t;
+    tBase = 0;
+    paused = false;
+  };
+
+  const CanvasRecorder = (getCanvas, getAudioStream) => {
+    let active = false;
+    let abort = false;
+    let frameIndex = 0;
+    let totalFrames = 0;
+    let compositeCanvas = null;
+    let compositeCtx = null;
+    let videoTrack = null;
+    let mediaStream = null;
+    let recW = 0;
+    let recH = 0;
+
+    const pickMime = () => {
+      const types = [
+        'video/webm;codecs=vp9,opus',
+        'video/webm;codecs=vp8,opus',
+        'video/webm;codecs=vp9',
+        'video/webm;codecs=vp8',
+        'video/webm',
+        'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+        'video/mp4;codecs=avc1,mp4a.40.2',
+        'video/mp4',
+      ];
+      return types.find((t) =>
+        typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(t)
+      ) || '';
+    };
+
+    const recExt = (mt) => (mt.startsWith('video/mp4') ? 'mp4' : 'webm');
+
+    const setRecHint = (on, sticky) => {
+      const hint = document.getElementById('hint');
+      if (hint) hint.dataset.rec = on ? '1' : '';
+      if (sticky != null) updateSeedHud(sticky);
+    };
+
+    const ensureComposite = () => {
+      const src = getCanvas();
+      const d = displaySize();
+      const w = FORMAT ? CANVAS_W : (src?.width || d.w);
+      const h = FORMAT ? CANVAS_H : (src?.height || d.h);
+      if (!compositeCanvas) {
+        compositeCanvas = document.createElement('canvas');
+        compositeCanvas.setAttribute('aria-hidden', 'true');
+        compositeCanvas.style.cssText =
+          'position:fixed;left:0;top:0;opacity:0;pointer-events:none;z-index:-1';
+        document.body.appendChild(compositeCanvas);
+      }
+      if (compositeCanvas.width !== w || compositeCanvas.height !== h) {
+        compositeCanvas.width = w;
+        compositeCanvas.height = h;
+        compositeCtx = compositeCanvas.getContext('2d');
+      } else if (!compositeCtx) {
+        compositeCtx = compositeCanvas.getContext('2d');
+      }
+      recW = w;
+      recH = h;
+    };
+
+    const notifyFrame = () => {
+      if (!active || !compositeCtx || !compositeCanvas) return;
+      const src = getCanvas();
+      if (!src) return;
+      compositeCtx.fillStyle = '#ffffff';
+      compositeCtx.fillRect(0, 0, recW, recH);
+      compositeCtx.drawImage(src, 0, 0, recW, recH);
+      if (videoTrack && videoTrack.requestFrame) videoTrack.requestFrame();
+    };
+
+    const start = async () => {
+      if (active) return false;
+      const canvas = getCanvas();
+      if (!canvas) return false;
+
+      const mimeType = pickMime();
+      if (!mimeType) {
+        setRecHint(false, 'MediaRecorder not supported — use Chrome');
+        return false;
+      }
+
+      const ext = recExt(mimeType);
+      const fmt = FORMAT || 'viewport';
+      let filename = `picabia-machine-${fmt}-seed${activeSeed}-60fps-${RECORD_SECONDS}s.${ext}`;
+
+      let saveHandle = null;
+      if (typeof window.showSaveFilePicker === 'function') {
+        try {
+          saveHandle = await window.showSaveFilePicker({
+            suggestedName: filename,
+            types: [{
+              description: ext === 'mp4' ? 'MP4 video' : 'WebM video',
+              accept: ext === 'mp4'
+                ? { 'video/mp4': ['.mp4'] }
+                : { 'video/webm': ['.webm'] },
+            }],
+          });
+        } catch (e) {
+          if (e && e.name === 'AbortError') {
+            setRecHint(false, 'Save dialog cancelled — no file');
+            return false;
+          }
+          throw e;
+        }
+      }
+      if (!saveHandle) {
+        setRecHint(false, 'Chrome Save dialog required — use Chrome');
+        return false;
+      }
+      filename = saveHandle.name || filename;
+
+      abort = false;
+      active = true;
+      liveLoop = false;
+      totalFrames = RECORD_SECONDS * RECORD_FPS;
+      frameIndex = 0;
+      setRecHint(true, `recording 0/${totalFrames} → ${filename}`);
+
+      // same as smoke-wisps reset(false): back to start, keep the seed you agreed on
+      const t0 = performance.now();
+      rebirth(t0, activeSeed);
+      ensureComposite();
+      renderOneFrame(t0);
+      notifyFrame();
+
+      let writable = null;
+      let recorder = null;
+      let writeChain = Promise.resolve();
+      let payloadBytes = 0;
+      let recErr = null;
+
+      try {
+        writable = await saveHandle.createWritable({ keepExistingData: false });
+        const videoOnly = compositeCanvas.captureStream(0);
+        const audioStream = await getAudioStream();
+        mediaStream = new MediaStream([
+          ...videoOnly.getVideoTracks(),
+          ...audioStream.getAudioTracks(),
+        ]);
+        videoTrack = mediaStream.getVideoTracks()[0] || null;
+        recorder = new MediaRecorder(mediaStream, {
+          mimeType,
+          videoBitsPerSecond: 40_000_000,
+        });
+        recorder.ondataavailable = (e) => {
+          if (!e.data || !e.data.size) return;
+          payloadBytes += e.data.size;
+          const blob = e.data;
+          writeChain = writeChain.then(() => writable.write({ type: 'write', data: blob }));
+        };
+        recorder.onerror = (e) => {
+          recErr = e.error || new Error('MediaRecorder error');
+        };
+
+        recorder.start(500);
+        if (videoTrack && videoTrack.requestFrame) videoTrack.requestFrame();
+
+        const dtMs = 1000 / RECORD_FPS;
+        for (let i = 0; i < totalFrames; i++) {
+          if (abort) break;
+          if (recErr) throw recErr;
+          frameIndex = i;
+          const t = t0 + i * dtMs;
+          renderOneFrame(t);
+          notifyFrame();
+          if (videoTrack && videoTrack.requestFrame) videoTrack.requestFrame();
+          setRecHint(
+            true,
+            `recording ${i + 1}/${totalFrames}  ${(payloadBytes / 1e6).toFixed(1)} MB → ${filename}`
+          );
+          await new Promise((r) => requestAnimationFrame(r));
+        }
+
+        await new Promise((resolve, reject) => {
+          recorder.onstop = resolve;
+          recorder.onerror = (e) => reject(e.error || new Error('MediaRecorder error'));
+          try { if (recorder.state === 'recording') recorder.requestData(); } catch (_) {}
+          recorder.stop();
+        });
+        await writeChain;
+        await writable.close();
+        writable = null;
+        setRecHint(
+          false,
+          abort
+            ? `stopped — file may be incomplete · ${filename}`
+            : `saved ${filename}  ${(payloadBytes / 1e6).toFixed(1)} MB · ${totalFrames}f`
+        );
+      } catch (err) {
+        console.error(err);
+        setRecHint(false, String(err && err.message ? err.message : err));
+        if (writable) { try { await writable.close(); } catch (_) {} }
+      } finally {
+        try { if (recorder && recorder.state !== 'inactive') recorder.stop(); } catch (_) {}
+        try { mediaStream && mediaStream.getTracks().forEach((t) => t.stop()); } catch (_) {}
+        videoTrack = null;
+        mediaStream = null;
+        active = false;
+        frameIndex = 0;
+        totalFrames = 0;
+        liveLoop = true;
+        requestAnimationFrame(frame);
+      }
+      return true;
+    };
+
+    const stop = () => {
+      if (active) abort = true;
+    };
+
+    const toggle = async () => {
+      if (active) {
+        stop();
+        return false;
+      }
+      return start();
+    };
+
+    return {
+      toggle,
+      isActive: () => active,
+      notifyFrame,
+      frameIndex: () => frameIndex,
+      totalFrames: () => totalFrames,
+    };
+  };
+
+  // video-only: stub audio (same stub as august-29 when there is no sound)
+  const rec = CanvasRecorder(() => mainCanvas, async () => new MediaStream());
+
+  let liveLoop = true;
+  let showHint = true;
+
+  function paintScene() {
+    SID = 0;
+    // art is composed in a fixed 1080×1350 stage; centered (never stretched) in the export size
+    const s = Math.min(CW / W, CH / H), ox = (CW - W * s) / 2, oy = (CH - H * s) / 2;
+    c.save();
+    c.fillStyle = P.cream; c.fillRect(0, 0, CW, CH);
+    c.translate(ox, oy); c.scale(s, s);
+    c.beginPath(); c.rect(0, 0, W, H); c.clip();
+    c.fillStyle = P.cream; c.fillRect(0, 0, W, H);
+    drawSky(); drawGround(); drawStipple(); drawFoliage();
+    drawUmbrella(); drawShawl(); drawTorso(); drawLap(); drawStick(); drawArm(); drawHead(); drawBeads();
+    drawGrain();
+    c.restore();
+  }
+
+  function renderOneFrame(t) {
+    lastT = t;
+    T = paused ? frozenT : tBase + (t - animStart) / 1000 * speed;
+    paintScene();
+  }
+
+  function frame(t) {
+    if (!liveLoop) return;
+    renderOneFrame(t);
+    requestAnimationFrame(frame);
+  }
+
+  document.addEventListener('keydown', async (e) => {
+    if (e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'h') {
+      showHint = !showHint;
+      document.getElementById('hint').style.opacity = showHint ? '1' : '0';
+    }
+    if (k === 'r') { await rec.toggle(); return; }
+    if (rec.isActive()) return;
+    if (k === 'n' || k === 'arrowright') setSeed(activeSeed + 1);
+    else if (k === 'p' || k === 'arrowleft') setSeed(activeSeed - 1);
+    else if (k === ' ') {
+      e.preventDefault();
+      paused = !paused;
+      if (paused) frozenT = T; else { tBase = frozenT; animStart = lastT; }
+    }
+    else if (k === 's') saveCanvas(mainCanvas, 'picabia-machine-' + activeSeed, 'png');
+  });
+
+  function setup() {
+    pixelDensity(FORMAT ? 1 : Math.min(2, window.devicePixelRatio || 1));
+    const cv = createCanvas(CW, CH); cv.parent('stage');
+    mainCanvas = cv.elt;
+    c = drawingContext;
+    noLoop();
+    const sp = new URLSearchParams(location.search), q = sp.get('seed');
+    tBase = parseFloat(sp.get('t')) || 0; speed = parseFloat(sp.get('speed')) || 1;
+    animStart = performance.now();
+    const sd = q !== null && /^\d+$/.test(q) ? parseInt(q, 10) : (Date.now() % 1000000);
+    setSeed(sd);
+    requestAnimationFrame(frame);
+  }
+  </script>
+</body>
+</html>
