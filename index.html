@@ -200,7 +200,7 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 
 <!-- HERO -->
 <section class="hero dark" aria-labelledby="hero-title">
-  <canvas id="field" role="img" aria-label="Live generative light field: vertical rods of light breathing slowly, never repeating"></canvas>
+  <canvas id="field" role="img" aria-label="Live generative light field: vertical rods of light breathing slowly, never repeating. The light leans toward the pointer; click or tap to send a pulse."></canvas>
   <div class="wrap">
     <p class="hero-tag">Mark Walhimer · Artist</p>
     <h1 id="hero-title">Some things <em>feel like home.</em></h1>
@@ -406,6 +406,23 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
   /* Light field — rods of light breathing at a resting pace. */
   function field(canvas, opts) {
     var ctx = canvas.getContext('2d'), noise = makeNoise(), w = 0, h = 0, rods = [];
+    var px = 0, presence = 0, presenceTarget = 0, ripples = [];
+
+    /* Interaction: the light leans toward whoever is near; a click or tap sends a pulse across the field. */
+    if (opts.interactive && !reduce) {
+      var host = canvas.parentNode;
+      var at = function (e) { return e.clientX - canvas.getBoundingClientRect().left; };
+      host.addEventListener('pointermove', function (e) { px = at(e); presenceTarget = 1; });
+      host.addEventListener('pointerleave', function () { presenceTarget = 0; });
+      host.addEventListener('pointerdown', function (e) {
+        if (e.target.closest && e.target.closest('a, button')) return;
+        px = at(e); presenceTarget = 1;
+        ripples.push({ x: px, t0: performance.now() / 1000 });
+        if (ripples.length > 6) ripples.shift();
+      });
+      host.addEventListener('pointercancel', function () { presenceTarget = 0; });
+    }
+
     function layout() {
       var s = sizeCanvas(canvas, ctx); w = s.w; h = s.h; rods = [];
       var gap = Math.max(opts.gap, w / opts.maxRods);
@@ -419,12 +436,26 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
       var s = time / 1000;
       ctx.fillStyle = opts.bg; ctx.fillRect(0, 0, w, h);
       var breath = 0.5 + 0.5 * Math.sin(s * (2 * Math.PI / 6.5));
+      presence += (presenceTarget - presence) * 0.07;
+      if (ripples.length && s - ripples[0].t0 > 3.2) ripples.shift();
       for (var i = 0; i < rods.length; i++) {
         var r = rods[i];
         var wave = 0.5 + 0.5 * Math.sin(s * 0.55 - r.x / w * 5.5 + r.phase);
         var drift = noise(s * 0.08 + i * 0.37);
-        var glow = (0.18 + 0.82 * wave * (0.55 + 0.45 * breath)) * r.depth * (0.75 + 0.25 * drift);
-        var bottom = opts.top + r.len * (0.97 + 0.03 * breath);
+        var infl = 0;
+        if (opts.interactive && !reduce) {
+          var dx = (r.x - px) / (w * 0.13);
+          infl = presence * Math.exp(-dx * dx);
+          for (var k = 0; k < ripples.length; k++) {
+            var age = s - ripples[k].t0;
+            if (age < 0 || age > 3.2) continue;
+            var rd = (Math.abs(r.x - ripples[k].x) - age * w * 0.38) / (w * 0.05);
+            infl += Math.exp(-rd * rd) * (1 - age / 3.2);
+          }
+          infl = Math.min(1.4, infl);
+        }
+        var glow = (0.18 + 0.82 * wave * (0.55 + 0.45 * breath)) * r.depth * (0.75 + 0.25 * drift) + infl * 0.8 * r.depth;
+        var bottom = opts.top + r.len * (0.97 + 0.03 * breath) + infl * h * 0.2 * r.depth;
         var g = ctx.createLinearGradient(0, opts.top, 0, bottom);
         g.addColorStop(0, 'rgba(201,168,76,' + (0.06 * r.depth).toFixed(3) + ')');
         g.addColorStop(1, 'rgba(243,217,138,' + Math.min(1, glow).toFixed(3) + ')');
@@ -482,7 +513,7 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
   }
 
   var hero = document.getElementById('field');
-  if (hero) field(hero, { gap: 14, maxRods: 110, minLen: 0.28, maxLen: 0.62, top: 0, rodW: 2.2, bg: '#0E1822' });
+  if (hero) field(hero, { gap: 14, maxRods: 110, minLen: 0.28, maxLen: 0.62, top: 0, rodW: 2.2, bg: '#0E1822', interactive: true });
   var g = document.getElementById('ground');
   if (g) ground(g);
 })();
