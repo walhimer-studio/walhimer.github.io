@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mark Walhimer — Site-Specific Light &amp; Generative Art Commissions</title>
-<meta name="description" content="Live, code-driven light installations for lobbies, hospitals, universities and public buildings. Designed, engineered and delivered by artist and museum planner Mark Walhimer. Reply within 48 hours.">
+<title>Mark Walhimer — Living Artworks for Shared Places</title>
+<meta name="description" content="Mark Walhimer makes living, code-driven artworks for lobbies, hospitals, schools and public buildings — suspended light and glass, LED walls, façades and projection rooms. Different every day.">
 <link rel="canonical" href="https://mark-walhimer.com/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mark Walhimer — Light &amp; Generative Art Commissions">
-<meta property="og:description" content="Site-specific, live light works for public buildings. Thirty years planning museums; every work built to keep running.">
+<meta property="og:title" content="Mark Walhimer — Living Artworks for Shared Places">
+<meta property="og:description" content="Some things feel like home. Living artworks for the places people return to — different every day.">
 <meta property="og:image" content="https://mark-walhimer.com/img/og-commissions.jpg">
 <meta property="og:url" content="https://mark-walhimer.com/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@WalhimerArt">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -20,10 +21,10 @@
   "name": "Mark Walhimer",
   "url": "https://mark-walhimer.com/",
   "email": "mailto:mark@walhimer.com",
-  "jobTitle": ["Artist", "Museum planner"],
-  "description": "Artist making site-specific, real-time generative light installations for public buildings; managing partner of Museum Planning, LLC.",
+  "jobTitle": "Artist",
+  "description": "Artist making living, real-time generative artworks for rooms, walls and façades of public buildings: suspended light and glass, LED walls and projection rooms.",
   "alumniOf": ["Pratt Institute", "Skidmore College"],
-  "sameAs": ["https://www.museumplanning.com/"]
+  "sameAs": ["https://www.instagram.com/markwalhimer/", "https://x.com/WalhimerArt", "https://www.museumplanning.com/"]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,7 +54,8 @@ h3 { font-size: 23px; margin-bottom: 8px; }
 .lede { font-size: 20px; color: var(--mid); max-width: 40em; }
 .dark { background: var(--deep); color: #fff; }
 .dark .lede, .dark p { color: var(--on-dark); }
-section { padding: 108px 0; }
+.cream { background: var(--cream); }
+section { padding: 96px 0; }
 .btn { display: inline-block; font-family: var(--mono); font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none;
   padding: 16px 26px; border: 1px solid var(--gold); transition: background .2s, color .2s; }
 .btn-solid { background: var(--gold); color: var(--deep); }
@@ -62,11 +64,10 @@ section { padding: 108px 0; }
 .btn-line:hover { background: rgba(201,168,76,.12); }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-/* ---------- nav ---------- */
+/* nav */
 .nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
 .brand { font-family: var(--serif); font-size: 21px; color: #fff; text-decoration: none; }
-.brand em { color: var(--gold); font-style: normal; }
 .nav ul { list-style: none; display: flex; gap: 30px; align-items: center; }
 .nav ul a { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--on-dark); text-decoration: none; }
 .nav ul a:hover { color: #fff; }
@@ -74,83 +75,36 @@ section { padding: 108px 0; }
 @media (max-width: 860px) { .nav ul li:not(:last-child) { display: none; } }
 @media (max-width: 480px) { .brand { font-size: 17px; } .nav .btn { padding: 9px 12px; font-size: 11px; letter-spacing: 1px; } }
 
-/* ---------- hero ---------- */
+/* hero */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; padding: 0; display: flex; align-items: flex-end; overflow: hidden; }
 #field { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,24,34,.55) 0%, rgba(14,24,34,0) 30%, rgba(14,24,34,.25) 55%, rgba(14,24,34,.96) 100%); pointer-events: none; }
-.hero .wrap { position: relative; z-index: 2; padding-bottom: 92px; width: 100%; }
+.hero .wrap { position: relative; z-index: 2; padding-bottom: 88px; width: 100%; }
 .hero h1 { font-size: clamp(40px, 6.2vw, 78px); max-width: 13em; margin-bottom: 22px; }
 .hero h1 em { font-style: italic; color: var(--gold); }
-.hero .lede { color: var(--on-dark); font-size: clamp(18px, 1.8vw, 22px); max-width: 34em; margin-bottom: 34px; }
+.hero .lede { color: var(--on-dark); font-size: clamp(18px, 1.8vw, 22px); max-width: 32em; margin-bottom: 18px; }
+.hero .mediums { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; }
 .hero .ctas { display: flex; gap: 16px; flex-wrap: wrap; }
 .hero-tag { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; color: var(--on-dark-dim); margin-bottom: 18px; text-transform: uppercase; }
 
-/* ---------- proof strip ---------- */
-.proof { padding: 0; background: var(--deep); border-top: 1px solid rgba(255,255,255,.08); }
-.proof .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
-.proof div { padding: 34px 24px 36px 0; border-right: 1px solid rgba(255,255,255,.08); }
-.proof div:last-child { border-right: 0; }
-.proof .v { font-family: var(--serif); font-size: 40px; color: var(--gold); line-height: 1.1; }
-.proof .l { font-size: 15px; color: var(--on-dark); margin-top: 4px; }
-@media (max-width: 860px) { .proof .wrap { grid-template-columns: 1fr 1fr; } .proof div { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.08); padding-left: 0; } }
+/* story */
+.story .inner { max-width: 40em; }
+.story .tell { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.45; margin-bottom: 16px; }
+.story .tell.turn { color: var(--sea); }
+.story .big { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 34px); line-height: 1.3; margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--rule); max-width: 26em; }
+.story .big em { color: var(--sea); }
 
-/* ---------- intro statement ---------- */
-.statement p.big { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 38px); line-height: 1.3; max-width: 26em; color: var(--ink); }
-.statement p.big em { color: var(--sea); }
-.statement .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 44px; }
-.statement .cols p { color: var(--mid); }
-@media (max-width: 860px) { .statement .cols { grid-template-columns: 1fr; gap: 18px; } }
-
-/* ---------- commissions ---------- */
-.offers { background: var(--cream); }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 46px; }
-.card { background: #fff; border: 1px solid var(--rule); padding: 34px 30px 30px; display: flex; flex-direction: column; }
-.card .n { font-family: var(--mono); font-size: 13px; color: #8A6E22; letter-spacing: 1.5px; margin-bottom: 18px; }
-.card p { color: var(--mid); font-size: 17px; }
-.card ul { list-style: none; margin-top: 16px; border-top: 1px solid var(--rule); }
-.card li { font-size: 15px; color: var(--mid); padding: 9px 0; border-bottom: 1px solid var(--rule); }
-.card li strong { color: var(--ink); font-weight: 700; }
-@media (max-width: 960px) { .cards { grid-template-columns: 1fr; } }
-
-/* ---------- concept feature ---------- */
-.feature .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
-.feature figure { border: 1px solid rgba(255,255,255,.12); background: var(--deep-2); }
-.feature figure canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
-.feature figcaption { font-family: var(--mono); font-size: 13px; color: var(--on-dark-dim); padding: 12px 16px; border-top: 1px solid rgba(255,255,255,.12); }
-.feature ul { list-style: none; margin-top: 22px; }
-.feature li { padding: 12px 0 12px 26px; border-top: 1px solid rgba(255,255,255,.12); position: relative; color: var(--on-dark); font-size: 17px; }
-.feature li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
-.feature li strong { color: #fff; }
-@media (max-width: 960px) { .feature .grid { grid-template-columns: 1fr; gap: 32px; } }
-
-/* ---------- process ---------- */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--rule); }
-.step { padding: 30px 28px 34px 0; border-bottom: 1px solid var(--rule); }
-.step:not(:nth-child(3n)) { border-right: 1px solid var(--rule); }
-.step:not(:nth-child(3n+1)) { padding-left: 28px; }
-.step .n { font-family: var(--mono); font-size: 14px; color: #8A6E22; margin-bottom: 10px; }
-.step p { color: var(--mid); font-size: 17px; }
-@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } .step { border-right: 0 !important; padding-left: 0 !important; } }
-
-/* ---------- built to last ---------- */
-.last { background: var(--cream); }
-.last .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; }
-.last dl { border-top: 1px solid var(--rule); }
-.last dt { font-family: var(--serif); font-size: 21px; font-weight: 700; padding-top: 18px; }
-.last dd { color: var(--mid); padding: 4px 0 18px; border-bottom: 1px solid var(--rule); font-size: 17px; }
-@media (max-width: 960px) { .last .grid { grid-template-columns: 1fr; gap: 24px; } }
-
-/* ---------- work ---------- */
-.series { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 46px; }
+/* work */
+.series { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 36px; }
 .work { text-decoration: none; display: block; }
-.work .thumb { aspect-ratio: 4 / 3; border: 1px solid rgba(255,255,255,.1); overflow: hidden; position: relative; }
+.work .thumb { aspect-ratio: 4 / 3; border: 1px solid var(--rule); overflow: hidden; position: relative; }
 .work .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .work .thumb .ph { position: absolute; inset: 0; }
-.work h3 { font-size: 22px; margin: 16px 0 4px; color: #fff; }
+.work h3 { font-size: 22px; margin: 14px 0 4px; }
 .work h3 em { font-style: italic; }
-.work .meta { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
-.work p { font-size: 16px; color: var(--on-dark); }
-a.work:hover h3 { color: var(--gold-soft); }
+.work .meta { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; color: #8A6E22; text-transform: uppercase; margin-bottom: 4px; }
+.work p { font-size: 16px; color: var(--mid); }
+a.work:hover h3 { color: var(--sea); }
 .ph-il { background: radial-gradient(120% 90% at 30% 20%, rgba(233,212,154,.55), transparent 55%), repeating-linear-gradient(90deg, rgba(201,168,76,.22) 0 2px, transparent 2px 14px), #152230; }
 .ph-bl { background: radial-gradient(60% 60% at 50% 55%, rgba(201,168,76,.6), transparent 70%), radial-gradient(30% 30% at 25% 30%, rgba(42,107,107,.8), transparent 70%), #101b26; }
 .ph-sm { background: conic-gradient(from 40deg at 50% 50%, #152230, rgba(201,168,76,.45), #152230 30%, rgba(42,107,107,.6), #152230 70%); }
@@ -160,31 +114,62 @@ a.work:hover h3 { color: var(--gold-soft); }
 @media (max-width: 960px) { .series { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 600px) { .series { grid-template-columns: 1fr; } }
 
-/* ---------- for whom ---------- */
-.who .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 40px; border-top: 1px solid var(--rule); }
-.who .grid div { padding: 22px 18px 24px 0; border-bottom: 1px solid var(--rule); }
-.who .grid strong { display: block; font-family: var(--serif); font-size: 19px; margin-bottom: 4px; }
-.who .grid span { color: var(--mid); font-size: 15px; }
-@media (max-width: 960px) { .who .grid { grid-template-columns: 1fr 1fr; } }
+/* two lives */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+.life { border: 1px solid var(--rule); padding: 32px 30px; }
+.life .when { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #8A6E22; margin-bottom: 12px; }
+.life p { color: var(--mid); font-size: 17px; }
+.life.after { background: var(--deep); border-color: var(--deep); }
+.life.after h3 { color: #fff; }
+.life.after p { color: var(--on-dark); }
+.life.after .when { color: var(--gold); }
+.note { margin-top: 20px; font-size: 16px; color: var(--mid); }
+@media (max-width: 860px) { .pair { grid-template-columns: 1fr; } }
 
-/* ---------- about ---------- */
+/* shared ground */
+.shared .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.shared figure { border: 1px solid rgba(255,255,255,.12); background: #0f1a24; }
+.shared figure canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
+.shared p { margin-bottom: 14px; }
+.shared .care { margin: 20px 0 22px; padding-left: 18px; border-left: 3px solid var(--gold); color: #fff; }
+.shared a.more { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); }
+@media (max-width: 960px) { .shared .grid { grid-template-columns: 1fr; gap: 32px; } .shared figure { order: -1; } }
+
+/* practice */
+.practice .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; }
+.practice blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3; color: var(--sea); border-left: 3px solid var(--gold); padding-left: 20px; }
+.practice p { color: var(--mid); font-size: 17px; margin-bottom: 14px; }
+.practice strong { color: var(--ink); }
+.practice .tech { font-family: var(--mono); font-size: 13px; letter-spacing: 1px; color: #8A6E22; padding-top: 14px; border-top: 1px solid var(--rule); }
+@media (max-width: 960px) { .practice .grid { grid-template-columns: 1fr; gap: 24px; } }
+
+/* built to last */
+.last .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; }
+.last dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; border-top: 1px solid var(--rule); }
+.last dl div { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.last dt { font-family: var(--serif); font-size: 19px; font-weight: 700; }
+.last dd { color: var(--mid); font-size: 16px; }
+@media (max-width: 960px) { .last .grid { grid-template-columns: 1fr; gap: 20px; } }
+@media (max-width: 600px) { .last dl { grid-template-columns: 1fr; } }
+
+/* about */
 .about .grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; }
 .about .portrait { aspect-ratio: 4 / 5; background: var(--deep-2); border: 1px solid var(--rule); }
 .about .portrait img { width: 100%; height: 100%; object-fit: cover; }
-.about blockquote { font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1.3; color: var(--sea); border-left: 3px solid var(--gold); padding-left: 20px; margin: 26px 0; }
+.about blockquote { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.3; color: var(--sea); border-left: 3px solid var(--gold); padding-left: 20px; margin: 22px 0; }
 .about p { color: var(--mid); margin-bottom: 14px; }
-.about .facts { list-style: none; margin-top: 22px; border-top: 1px solid var(--rule); }
-.about .facts li { font-size: 16px; color: var(--mid); padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.about .facts { list-style: none; margin-top: 18px; border-top: 1px solid var(--rule); }
+.about .facts li { font-size: 16px; color: var(--mid); padding: 9px 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; }
+.about .facts li span:last-child { font-family: var(--mono); font-size: 13px; color: #8A6E22; text-align: right; }
+.about a.cv { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sea); }
 @media (max-width: 960px) { .about .grid { grid-template-columns: 1fr; gap: 28px; } .about .portrait { max-width: 380px; } }
 
-/* ---------- contact ---------- */
-.contact { text-align: left; }
+/* contact */
 .contact .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: end; }
 .contact h2 { font-size: clamp(34px, 4.6vw, 56px); }
-.contact .box { border: 1px solid rgba(255,255,255,.16); padding: 30px; }
-.contact .box p { margin-bottom: 8px; }
+.contact .box { border: 1px solid rgba(255,255,255,.16); padding: 28px; }
 .contact .box a { color: #fff; }
-.contact .box .k { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-top: 14px; }
+.contact .box .k { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-top: 12px; }
 @media (max-width: 960px) { .contact .grid { grid-template-columns: 1fr; gap: 30px; } }
 
 footer { background: #0A1219; color: var(--on-dark-dim); padding: 36px 0; font-size: 14px; }
@@ -198,14 +183,14 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="/">Mark Walhimer <em>Studio</em></a>
+    <a class="brand" href="/">Mark Walhimer</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#commissions">Commissions</a></li>
-        <li><a href="#process">Process</a></li>
         <li><a href="#work">Work</a></li>
+        <li><a href="#lives">Commissions</a></li>
+        <li><a href="#shared-ground">Shared Ground</a></li>
         <li><a href="#about">About</a></li>
-        <li><a class="btn btn-line" href="#contact">Start a commission</a></li>
+        <li><a class="btn btn-line" href="#contact">Get in touch</a></li>
       </ul>
     </nav>
   </div>
@@ -217,185 +202,132 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 <section class="hero dark" aria-labelledby="hero-title">
   <canvas id="field" role="img" aria-label="Live generative light field: vertical rods of light breathing slowly, never repeating"></canvas>
   <div class="wrap">
-    <p class="hero-tag">Site-specific light &amp; generative art commissions</p>
-    <h1 id="hero-title">Living light, built for the <em>buildings people return to.</em></h1>
-    <p class="lede">I make artworks out of code that run live — light installations for lobbies, hospitals, universities and public spaces, designed, engineered and delivered by an artist who has spent thirty years planning museums.</p>
+    <p class="hero-tag">Mark Walhimer · Artist</p>
+    <h1 id="hero-title">Some things <em>feel like home.</em></h1>
+    <p class="lede">I make living artworks for the places people return to — lobbies, hospitals, schools and public buildings. Different every day, and open to the people who pass them.</p>
+    <p class="mediums">Suspended light &amp; glass · LED walls &amp; façades · Projection rooms</p>
     <div class="ctas">
-      <a class="btn btn-solid" href="#contact">Start a commission</a>
-      <a class="btn btn-line" href="#process">How a commission works</a>
+      <a class="btn btn-solid" href="#work">See the work</a>
+      <a class="btn btn-line" href="#contact">Get in touch</a>
     </div>
   </div>
 </section>
 
-<!-- PROOF -->
-<div class="proof dark" aria-label="Experience">
+<!-- STORY -->
+<section class="story">
   <div class="wrap">
-    <div><p class="v">30 yrs</p><p class="l">planning museums and the buildings they are in</p></div>
-    <div><p class="v">40+</p><p class="l">museum projects — openings, expansions, master plans</p></div>
-    <div><p class="v">Live</p><p class="l">real-time generative — no loop, no repeat, ever</p></div>
-    <div><p class="v">48 hrs</p><p class="l">reply to every commission inquiry, direct from the studio</p></div>
+    <div class="inner">
+      <p class="eyebrow">A money clip</p>
+      <p class="tell">My sister gave me a money clip. I carry it every day. It feels like home — someone cared enough to give me something that was part of them, and now it's part of me.</p>
+      <p class="tell turn">That's what a work in a lobby, a hospital or a school can be for the people who pass it every day.</p>
+    </div>
+    <p class="big">Not a video on a loop. Not a screen on a wall. A living system written for one place, that never shows the same moment twice — <em>and belongs to everyone who passes it.</em></p>
   </div>
-</div>
+</section>
 
-<!-- STATEMENT -->
-<section class="statement">
+<!-- WORK -->
+<section class="cream" id="work">
   <div class="wrap">
-    <p class="eyebrow">The work</p>
-    <p class="big">Not a video on a loop. Not a screen on a wall. A system of light, written for one place, that keeps generating <em>for as long as the building stands.</em></p>
-    <div class="cols">
-      <p>Each work is a set of rules I write in code. The rules are fixed; the outcome never is. Light, form and motion build, shift and dissolve in real time, so the people who pass through every day — staff, students, patients, visitors — never see the same moment twice.</p>
-      <p>The principle comes from the installation artist Judy Pfaff, whose studio I worked in as a student: <strong>the room is the art.</strong> Every commission starts with the room — its light, its height, who moves through it and why — and ends with a work that could only exist there.</p>
+    <p class="eyebrow">Work</p>
+    <h2>Six series, <em>one way of building.</em></h2>
+    <div class="series">
+      <!-- Replace each .ph div with <img src="/img/…webp" alt="…" loading="lazy" width="800" height="600"> when stills are ready -->
+      <article class="work"><div class="thumb"><div class="ph ph-il"></div></div><h3><em>Invisible Layer</em></h3><p class="meta">Suspended light · lobbies</p><p>Making visible the air, light and time passing through a room.</p></article>
+      <a class="work" href="/sketches/bloom/bloom-four-walls.html"><div class="thumb"><div class="ph ph-bl"></div></div><h3><em>Bloom / Release</em></h3><p class="meta">Projection room · piano</p><p>Growth, full bloom, then release across four walls. View live →</p></a>
+      <a class="work" href="/installations/surrender-machines.html"><div class="thumb"><div class="ph ph-sm"></div></div><h3><em>Surrender Machines</em></h3><p class="meta">LED wall · interactive</p><p>A machine driven by anger, ego and attachment. View live →</p></a>
+      <article class="work"><div class="thumb"><div class="ph ph-ce"></div></div><h3><em>Centered</em></h3><p class="meta">Waiting rooms</p><p>Quiet and meditative, for rooms where people wait.</p></article>
+      <article class="work"><div class="thumb"><div class="ph ph-af"></div></div><h3><em>Artificial Flowers</em></h3><p class="meta">Healthcare · hospitality</p><p>Growth, bloom and color for warm public rooms.</p></article>
+      <article class="work"><div class="thumb"><div class="ph ph-wm"></div></div><h3><em>Witness Mirror</em></h3><p class="meta">Civic · memorial</p><p>Presence and reflection — a work about being seen.</p></article>
     </div>
   </div>
 </section>
 
-<!-- COMMISSIONS -->
-<section class="offers" id="commissions">
+<!-- TWO LIVES -->
+<section id="lives">
   <div class="wrap">
     <p class="eyebrow">Commissions</p>
-    <h2>Three ways <em>to commission a work.</em></h2>
-    <p class="lede">Every commission is site-specific and delivered as a complete system — artwork, hardware, engineering, installation and a plan to keep it running.</p>
-    <div class="cards">
-      <article class="card">
-        <p class="n">01 · Public art</p>
-        <h3>Suspended &amp; architectural light</h3>
-        <p>Permanent light installations for atriums, lobbies and corners of public buildings — glass, metal and LED, driven by live code. For percent-for-art programs, universities and civic buildings.</p>
-        <ul>
-          <li><strong>Form:</strong> suspended, wall-mounted or integrated</li>
-          <li><strong>With:</strong> structural engineer, fabricator, installer</li>
-          <li><strong>Through:</strong> open calls, RFQs and direct invitation</li>
-        </ul>
+    <h2>One work, <em>two lives.</em></h2>
+    <div class="pair">
+      <article class="life">
+        <p class="when">By day</p>
+        <h3>The room runs on its own</h3>
+        <p>Calm, and a little different every day, for everyone who walks through.</p>
       </article>
-      <article class="card">
-        <p class="n">02 · Lobby &amp; media walls</p>
-        <h3>Live works for LED walls</h3>
-        <p>Site-specific generative content for corporate, residential and hospitality media walls — written for the wall's size, pixel pitch and light, not scaled up from a file.</p>
-        <ul>
-          <li><strong>Form:</strong> LED wall, projection or display array</li>
-          <li><strong>With:</strong> AV integrators, architects, developers</li>
-          <li><strong>Includes:</strong> remote monitoring and care plan</li>
-        </ul>
-      </article>
-      <article class="card">
-        <p class="n">03 · Rooms</p>
-        <h3>Immersive installations</h3>
-        <p>Room-size works — light, projection and sound across walls — for museums, festivals and cultural spaces, where visitors stand inside the system rather than in front of it.</p>
-        <ul>
-          <li><strong>Form:</strong> projection, light and sound across a room</li>
-          <li><strong>With:</strong> museums, festivals, curators</li>
-          <li><strong>Runs:</strong> temporary, touring or permanent</li>
-        </ul>
+      <article class="life after">
+        <p class="when">After school</p>
+        <h3>The room belongs to the kids</h3>
+        <p>Neighborhood kids — especially kids who learn differently — take control of color, pace and rules. When they leave, the work carries a trace of their afternoon.</p>
       </article>
     </div>
+    <p class="note">Planned with local schools for each site. Kids control the rules, never the system.</p>
   </div>
 </section>
 
-<!-- FEATURE: CONCEPT -->
-<section class="feature dark">
+<!-- SHARED GROUND -->
+<section class="shared dark" id="shared-ground">
   <div class="wrap grid">
-    <figure>
-      <canvas id="concept" role="img" aria-label="Animated concept: a field of suspended glass rods lit from within, light moving at the pace of resting breath"></canvas>
-      <figcaption>Concept study · suspended light field for a two-story lobby · <em>Invisible Layer</em> series</figcaption>
-    </figure>
     <div>
-      <p class="eyebrow">In development</p>
-      <h2>A building <em>that breathes.</em></h2>
-      <p>A field of frosted glass rods, each lit from within, hangs from a light canopy through a two-story glass corner. Light moves slowly through the field at the pace of a body at rest. By day it reads as sculpture; at night the whole corner glows and breathes for the street.</p>
-      <ul>
-        <li><strong>Engineered to the site</strong> — load spread across many ceiling points, stamped by a licensed structural engineer.</li>
-        <li><strong>Calm by design</strong> — flicker-free drivers, no sound, slow continuous motion. Suitable for hospitals and waiting spaces.</li>
-        <li><strong>Visible from outside</strong> — a landmark that says what happens inside the building.</li>
-      </ul>
+      <p class="eyebrow">Shared Ground</p>
+      <h2>Same ground. <em>Different eyes.</em></h2>
+      <p>Each visitor carries one thread of a local archive. Apart, the histories drift to opposite walls. Together, the photographs that belong to both surface between them.</p>
+      <p>Someone looking at ancestors who were enslaved, and a grandparent showing grandchildren the town they grew up in, stand on the same floor and see different histories. The work doesn't choose between them.</p>
+      <p class="care">Made from a town's, a company's or a university's archive — with the communities in it deciding what appears.</p>
+      <a class="more" href="/installations/shared-ground/index.html">See Shared Ground →</a>
     </div>
+    <figure>
+      <canvas id="ground" role="img" aria-label="Animated study: two drifting threads of light; where they come close, photograph frames surface between them"></canvas>
+    </figure>
   </div>
 </section>
 
-<!-- PROCESS -->
-<section id="process">
-  <div class="wrap">
-    <p class="eyebrow">Process</p>
-    <h2>From first call <em>to a work that keeps running.</em></h2>
-    <p class="lede">I have sat on the client's side of the table for thirty years. This is the process I would want from an artist: clear steps, a single point of contact, and nothing left to chance.</p>
-    <div class="steps">
-      <div class="step"><p class="n">01</p><h3>Site &amp; brief</h3><p>Site visit, measurements, light study, and who uses the space. Constraints from the architect and engineer confirmed up front.</p></div>
-      <div class="step"><p class="n">02</p><h3>Concept</h3><p>Concept narrative, renderings and a live preview of the code running at the site's scale. Indicative budget and schedule.</p></div>
-      <div class="step"><p class="n">03</p><h3>Prototype &amp; engineering</h3><p>A physical prototype is tested in real light. Structural, electrical and lighting engineering, with stamped drawings.</p></div>
-      <div class="step"><p class="n">04</p><h3>Fabrication &amp; test</h3><p>Fabricated with specialist partners. The complete system — hardware, code, power — is assembled and tested together before it ships.</p></div>
-      <div class="step"><p class="n">05</p><h3>Install &amp; calibrate</h3><p>I am on site for installation. Color, brightness and pace are calibrated in the room's actual light and signed off by the client.</p></div>
-      <div class="step"><p class="n">06</p><h3>Handover &amp; care</h3><p>Drawings, user guide, maintenance plan and source-code archive. Remote monitoring and support through the warranty period.</p></div>
+<!-- PRACTICE -->
+<section class="practice cream" id="practice">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Practice</p>
+      <blockquote>“I use code and real-time systems as a lens for acceptance, control, and agency.”</blockquote>
+    </div>
+    <div>
+      <p>I call the method <strong>Machine DNA</strong>: one seed of code, many bodies — a screen, a wall of light, a room.</p>
+      <p>It began with <strong>Surrender Machines</strong> and a question: could a machine surrender for us? It has become a question about who gets control — the machine, or the people around it.</p>
+      <p class="tech">p5.js · WebGL · GLSL · every work runs live, offline, in real time</p>
     </div>
   </div>
 </section>
 
 <!-- BUILT TO LAST -->
-<section class="last">
+<section class="last" id="process">
   <div class="wrap grid">
     <div>
       <p class="eyebrow">Built to last</p>
-      <h2>A public work has to survive <em>the second year.</em></h2>
-      <p class="lede">Boards change, staff change, power goes out, software updates arrive overnight. Every work is designed for all of it.</p>
+      <h2>Made to survive <em>the second year.</em></h2>
+      <p class="lede">I'm on site from the first visit to the final calibration.</p>
     </div>
     <dl>
-      <dt>It starts itself</dt>
-      <dd>On power-up and after a power cut, the work starts and recovers on its own. No one has to log in or press play.</dd>
-      <dt>It never changes overnight</dt>
-      <dd>Runs offline on a dedicated controller. No automatic updates — any change is made by the artist, tested, and installed by agreement.</dd>
-      <dt>It can be maintained by your team</dt>
-      <dd>Replaceable modules, a one-page check for staff, and a clear list of who to call.</dd>
-      <dt>It outlives its first hardware</dt>
-      <dd>Source code archived, hardware specified, drawings kept. If a component is replaced, the work is reinstalled from the archive — not remade from memory.</dd>
+      <div><dt>It starts itself</dt><dd>After a power cut, no one has to press play.</dd></div>
+      <div><dt>It never changes overnight</dt><dd>Runs offline. No surprise updates.</dd></div>
+      <div><dt>It's safe to hand over</dt><dd>People control the rules, not the system.</dd></div>
+      <div><dt>It outlives its hardware</dt><dd>Code archived; reinstalled, never remade.</dd></div>
     </dl>
   </div>
 </section>
 
-<!-- WORK -->
-<section class="dark" id="work">
-  <div class="wrap">
-    <p class="eyebrow">Work</p>
-    <h2>Six series, <em>one way of building.</em></h2>
-    <p class="lede">Every series is a live system with its own rules. Each can be adapted to a wall, a room or a building.</p>
-    <div class="series">
-      <!-- Replace each .ph div with <img src="/img/…webp" alt="…" loading="lazy" width="800" height="600"> when stills are ready -->
-      <article class="work"><div class="thumb"><div class="ph ph-il"></div></div><h3><em>Invisible Layer</em></h3><p class="meta">Lobbies · public walls · suspended light</p><p>Layers of light and motion that make visible the air, light and time passing through a room.</p></article>
-      <a class="work" href="/sketches/bloom/bloom-four-walls.html"><div class="thumb"><div class="ph ph-bl"></div></div><h3><em>Bloom / Release</em></h3><p class="meta">Room-size · four walls · piano</p><p>A lifecycle across four walls — growth, full bloom, then release as the piano plays backwards. View live →</p></a>
-      <a class="work" href="/installations/surrender-machines.html"><div class="thumb"><div class="ph ph-sm"></div></div><h3><em>Surrender Machines</em></h3><p class="meta">Large wall · interactive</p><p>A machine driven by anger, ego and attachment — it stops when it decides to. View live →</p></a>
-      <article class="work"><div class="thumb"><div class="ph ph-ce"></div></div><h3><em>Centered</em></h3><p class="meta">Waiting &amp; contemplative spaces</p><p>Quiet, centered, meditative — for rooms where people wait and need calm.</p></article>
-      <article class="work"><div class="thumb"><div class="ph ph-af"></div></div><h3><em>Artificial Flowers</em></h3><p class="meta">Healthcare · hospitality</p><p>Growth, bloom and color, made for warm public rooms.</p></article>
-      <article class="work"><div class="thumb"><div class="ph ph-wm"></div></div><h3><em>Witness Mirror</em></h3><p class="meta">Civic · memorial spaces</p><p>Presence and reflection — a work about being seen.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- WHO -->
-<section class="who">
-  <div class="wrap">
-    <p class="eyebrow">Who I work with</p>
-    <h2>The people who <em>shape public buildings.</em></h2>
-    <div class="grid">
-      <div><strong>Public art programs</strong><span>Percent-for-art, open calls and RFQs</span></div>
-      <div><strong>Architects &amp; designers</strong><span>From master planning and design development</span></div>
-      <div><strong>Universities &amp; hospitals</strong><span>Lobbies, atriums and waiting spaces</span></div>
-      <div><strong>Developers &amp; HQs</strong><span>Corporate, residential and hospitality lobbies</span></div>
-      <div><strong>Museums &amp; festivals</strong><span>Immersive rooms and light festivals</span></div>
-    </div>
-  </div>
-</section>
-
 <!-- ABOUT -->
-<section class="about" id="about" style="padding-top:20px;">
+<section class="about cream" id="about">
   <div class="wrap grid">
     <div class="portrait"><!-- <img src="/img/mark-walhimer-studio.webp" alt="Mark Walhimer in the studio" width="800" height="1000" loading="lazy"> --></div>
     <div>
       <p class="eyebrow">About</p>
-      <h2>Artist, <em>and the person who plans the rooms.</em></h2>
-      <p>Mark Walhimer is a generative artist who makes live, code-based works in light for walls, rooms and buildings. For thirty years he has also planned museums — more than 40 museum projects as managing partner of Museum Planning, LLC, founded in 1999.</p>
-      <blockquote>“The room is the art. The pieces get assembled in the room.”</blockquote>
-      <p>He trained in the studios of Judy Pfaff and Donald Lipski and holds a Master of Industrial Design from Pratt Institute. He knows, from the client's side, what a public work has to survive — budgets, boards, contractors, maintenance staff, and the second year — and builds every work for it.</p>
+      <h2>Mark <em>Walhimer</em></h2>
+      <p>Mark Walhimer trained in the studios of Judy Pfaff and Donald Lipski, studied at Skidmore College and Pratt Institute, and has spent many years planning museums as managing partner of Museum Planning, LLC.</p>
+      <blockquote>“The room is the art.”</blockquote>
       <ul class="facts">
-        <li>Former Executive Director, Museum of Arts &amp; Sciences, Macon, Georgia</li>
-        <li>Design consultant to the Smithsonian Institution · Fulbright Specialist</li>
-        <li>Author, <em>Museums 101</em> and <em>Designing Museum Experiences</em></li>
+        <li><span><em>Technical Objects Exist</em> — Surrender Machine 77823</span><span>ICA Miami · 2026</span></li>
+        <li><span><em>Miradas Tangentes</em></span><span>Madrid · 2026</span></li>
+        <li><span><em>The Wrong Biennale</em> — Eclipse</span><span>Online · 2026</span></li>
+        <li><span><em>Async Museum</em> — Bloom / Release</span><span>Online · 2026</span></li>
       </ul>
+      <a class="cv" href="/bio/index.html">Full CV →</a>
     </div>
   </div>
 </section>
@@ -404,15 +336,14 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 <section class="contact dark" id="contact">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow">Start a commission</p>
+      <p class="eyebrow">Get in touch</p>
       <h2>Tell me about <em>the room.</em></h2>
-      <p class="lede">Send the site, the timeline and, if you have one, the budget or the RFP. You will hear back from me — not an assistant — within 48 hours.</p>
-      <p style="margin-top:30px;"><a class="btn btn-solid" href="mailto:mark@walhimer.com?subject=Commission%20inquiry">Email the studio</a></p>
+      <p class="lede">Where it is — inside or out — and who passes through it every day.</p>
+      <p style="margin-top:28px;"><a class="btn btn-solid" href="mailto:mark@walhimer.com?subject=About%20a%20room">Email the studio</a></p>
     </div>
     <div class="box">
       <p class="k">Email</p><p><a href="mailto:mark@walhimer.com">mark@walhimer.com</a></p>
       <p class="k">Phone</p><p><a href="tel:+14157945252">415-794-5252</a></p>
-      <p class="k">Helpful to include</p><p>Site and photos · ceiling height or wall size · opening date · budget range · who uses the space</p>
     </div>
   </div>
 </section>
@@ -421,81 +352,26 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Mark Walhimer Studio</span>
+    <span>© 2026 Mark Walhimer</span>
     <nav aria-label="Footer">
-      <a href="#commissions">Commissions</a>
-      <a href="#work">Work</a>
       <a href="/editions/">Editions &amp; studies</a>
+      <a href="/bio/index.html">Full CV</a>
+      <a href="https://www.instagram.com/markwalhimer/" rel="noopener">Instagram</a>
       <a href="https://www.museumplanning.com/">Museum Planning, LLC</a>
     </nav>
   </div>
 </footer>
 
 <script>
-/* Live light fields — rods of light breathing at a resting pace. Pauses off-screen; static for reduced motion. */
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function field(canvas, opts) {
-    var ctx = canvas.getContext('2d');
-    var w = 0, h = 0, dpr = 1, rods = [], visible = true, raf = null;
-    var seed = Math.random() * 1000;
-
-    function noise(x) { // smooth 1D value noise
-      var i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
-      function r(n) { var s = Math.sin((n + seed) * 127.1) * 43758.5453; return s - Math.floor(s); }
-      return r(i) * (1 - u) + r(i + 1) * u;
-    }
-
-    function layout() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = canvas.clientWidth; h = canvas.clientHeight;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      rods = [];
-      var gap = Math.max(opts.gap, w / opts.maxRods);
-      for (var x = gap * 0.5; x < w; x += gap) {
-        var t = x / w;
-        var len = h * (opts.minLen + (opts.maxLen - opts.minLen) * (0.5 + 0.5 * Math.sin(t * Math.PI * 2.3 + 0.6)) * (0.7 + 0.3 * noise(t * 9)));
-        rods.push({ x: x, len: len, phase: noise(t * 4 + 3) * Math.PI * 2, depth: 0.45 + 0.55 * noise(t * 13 + 7) });
-      }
-    }
-
-    function draw(time) {
-      var s = time / 1000;
-      ctx.clearRect(0, 0, w, h);
-      if (opts.bg) { ctx.fillStyle = opts.bg; ctx.fillRect(0, 0, w, h); }
-      // canopy
-      ctx.strokeStyle = 'rgba(201,168,76,0.35)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(0, opts.top); ctx.lineTo(w, opts.top); ctx.stroke();
-      var breath = 0.5 + 0.5 * Math.sin(s * (2 * Math.PI / 6.5)); // ~6.5 s per breath
-      for (var i = 0; i < rods.length; i++) {
-        var r = rods[i];
-        var wave = 0.5 + 0.5 * Math.sin(s * 0.55 - r.x / w * 5.5 + r.phase);
-        var drift = noise(s * 0.08 + i * 0.37);
-        var glow = (0.18 + 0.82 * wave * (0.55 + 0.45 * breath)) * r.depth * (0.75 + 0.25 * drift);
-        var bottom = opts.top + r.len * (0.97 + 0.03 * breath);
-        var g = ctx.createLinearGradient(0, opts.top, 0, bottom);
-        g.addColorStop(0, 'rgba(201,168,76,' + (0.06 * r.depth).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(243,217,138,' + Math.min(1, glow).toFixed(3) + ')');
-        ctx.strokeStyle = g; ctx.lineWidth = opts.rodW * (0.7 + 0.5 * r.depth); ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(r.x, opts.top); ctx.lineTo(r.x, bottom); ctx.stroke();
-        // bead of light travelling down
-        var by = opts.top + ((s * 0.06 + r.phase / 6.283) % 1) * (bottom - opts.top);
-        ctx.fillStyle = 'rgba(255,241,196,' + (0.55 * glow).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(r.x, by, opts.rodW * 1.1, 0, Math.PI * 2); ctx.fill();
-        // tip
-        ctx.fillStyle = 'rgba(255,241,196,' + Math.min(1, glow * 1.1).toFixed(3) + ')';
-        ctx.shadowColor = 'rgba(243,217,138,0.9)'; ctx.shadowBlur = 14 * glow;
-        ctx.beginPath(); ctx.arc(r.x, bottom, opts.rodW * 1.25, 0, Math.PI * 2); ctx.fill();
-        ctx.shadowBlur = 0;
-      }
-      if (!reduce && visible) raf = requestAnimationFrame(draw);
-    }
-
-    function start() { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
-    layout();
-    draw(4000); // first frame immediately, even before it scrolls into view
+  /* Runs draw(time) only while the canvas is on screen and the tab is visible. */
+  function animate(canvas, layout, draw) {
+    var raf = null, visible = true;
+    function frame(t) { draw(t); if (!reduce && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+    function start() { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+    layout(); draw(4000);
     if (!reduce) start();
     window.addEventListener('resize', function () { layout(); if (reduce) draw(4000); });
     if ('IntersectionObserver' in window) {
@@ -510,10 +386,105 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
     });
   }
 
+  function makeNoise() {
+    var seed = Math.random() * 1000;
+    return function (x) {
+      var i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
+      function r(n) { var s = Math.sin((n + seed) * 127.1) * 43758.5453; return s - Math.floor(s); }
+      return r(i) * (1 - u) + r(i + 1) * u;
+    };
+  }
+
+  function sizeCanvas(canvas, ctx) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: w, h: h };
+  }
+
+  /* Light field — rods of light breathing at a resting pace. */
+  function field(canvas, opts) {
+    var ctx = canvas.getContext('2d'), noise = makeNoise(), w = 0, h = 0, rods = [];
+    function layout() {
+      var s = sizeCanvas(canvas, ctx); w = s.w; h = s.h; rods = [];
+      var gap = Math.max(opts.gap, w / opts.maxRods);
+      for (var x = gap * 0.5; x < w; x += gap) {
+        var t = x / w;
+        var len = h * (opts.minLen + (opts.maxLen - opts.minLen) * (0.5 + 0.5 * Math.sin(t * Math.PI * 2.3 + 0.6)) * (0.7 + 0.3 * noise(t * 9)));
+        rods.push({ x: x, len: len, phase: noise(t * 4 + 3) * Math.PI * 2, depth: 0.45 + 0.55 * noise(t * 13 + 7) });
+      }
+    }
+    function draw(time) {
+      var s = time / 1000;
+      ctx.fillStyle = opts.bg; ctx.fillRect(0, 0, w, h);
+      var breath = 0.5 + 0.5 * Math.sin(s * (2 * Math.PI / 6.5));
+      for (var i = 0; i < rods.length; i++) {
+        var r = rods[i];
+        var wave = 0.5 + 0.5 * Math.sin(s * 0.55 - r.x / w * 5.5 + r.phase);
+        var drift = noise(s * 0.08 + i * 0.37);
+        var glow = (0.18 + 0.82 * wave * (0.55 + 0.45 * breath)) * r.depth * (0.75 + 0.25 * drift);
+        var bottom = opts.top + r.len * (0.97 + 0.03 * breath);
+        var g = ctx.createLinearGradient(0, opts.top, 0, bottom);
+        g.addColorStop(0, 'rgba(201,168,76,' + (0.06 * r.depth).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(243,217,138,' + Math.min(1, glow).toFixed(3) + ')');
+        ctx.strokeStyle = g; ctx.lineWidth = opts.rodW * (0.7 + 0.5 * r.depth); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(r.x, opts.top); ctx.lineTo(r.x, bottom); ctx.stroke();
+        var by = opts.top + ((s * 0.06 + r.phase / 6.283) % 1) * (bottom - opts.top);
+        ctx.fillStyle = 'rgba(255,241,196,' + (0.55 * glow).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(r.x, by, opts.rodW * 1.1, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(255,241,196,' + Math.min(1, glow * 1.1).toFixed(3) + ')';
+        ctx.shadowColor = 'rgba(243,217,138,0.9)'; ctx.shadowBlur = 14 * glow;
+        ctx.beginPath(); ctx.arc(r.x, bottom, opts.rodW * 1.25, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+    }
+    animate(canvas, layout, draw);
+  }
+
+  /* Shared Ground study — two threads drift; where they come close, frames surface between them. */
+  function ground(canvas) {
+    var ctx = canvas.getContext('2d'), noise = makeNoise(), w = 0, h = 0, frames = [];
+    function layout() {
+      var s = sizeCanvas(canvas, ctx); w = s.w; h = s.h; frames = [];
+      for (var i = 0; i < 14; i++) frames.push({ ox: noise(i * 3.1) - 0.5, oy: noise(i * 5.7 + 2) - 0.5, ar: 0.65 + 0.5 * noise(i * 1.9 + 9), k: i / 14 });
+    }
+    function thread(cx, cy, s, off, color) {
+      for (var i = 0; i < 46; i++) {
+        var a = i * 2.399 + s * 0.15 + off, r = Math.sqrt(i) * w * 0.022 * (0.8 + 0.4 * noise(s * 0.3 + i));
+        ctx.fillStyle = color.replace('A', (0.25 + 0.6 * noise(s * 0.5 + i * 0.7 + off)).toFixed(3));
+        ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1.6 + 1.4 * noise(i + off), 0, Math.PI * 2); ctx.fill();
+      }
+    }
+    function draw(time) {
+      var s = time / 1000;
+      ctx.fillStyle = '#0f1a24'; ctx.fillRect(0, 0, w, h);
+      var near = 0.5 + 0.5 * Math.sin(s * (2 * Math.PI / 40) - 1.2); // ~40 s approach and retreat
+      var spread = 0.06 + 0.3 * (1 - near);
+      var ax = w * (0.5 - spread) + w * 0.04 * (noise(s * 0.1) - 0.5), ay = h * (0.45 + 0.15 * (noise(s * 0.07 + 4) - 0.5));
+      var bx = w * (0.5 + spread) + w * 0.04 * (noise(s * 0.1 + 8) - 0.5), by = h * (0.55 + 0.15 * (noise(s * 0.07 + 11) - 0.5));
+      var mx = (ax + bx) / 2, my = (ay + by) / 2;
+      var surface = Math.max(0, (near - 0.45) / 0.55);
+      for (var i = 0; i < frames.length; i++) {
+        var f = frames[i], vis = Math.max(0, Math.min(1, surface * 1.6 - f.k));
+        if (vis <= 0) continue;
+        var fw = w * 0.11, fh = fw * f.ar;
+        var x = mx + f.ox * w * 0.42 - fw / 2, y = my + f.oy * h * 0.5 - fh / 2;
+        ctx.fillStyle = 'rgba(201,180,140,' + (0.1 * vis).toFixed(3) + ')';
+        ctx.fillRect(x, y, fw, fh);
+        ctx.strokeStyle = 'rgba(233,212,154,' + (0.55 * vis).toFixed(3) + ')';
+        ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, fw, fh);
+      }
+      thread(ax, ay, s, 0, 'rgba(233,212,154,A)');
+      thread(bx, by, s, 3.3, 'rgba(110,190,185,A)');
+    }
+    animate(canvas, layout, draw);
+  }
+
   var hero = document.getElementById('field');
   if (hero) field(hero, { gap: 14, maxRods: 110, minLen: 0.28, maxLen: 0.62, top: 0, rodW: 2.2, bg: '#0E1822' });
-  var concept = document.getElementById('concept');
-  if (concept) field(concept, { gap: 9, maxRods: 70, minLen: 0.32, maxLen: 0.7, top: 18, rodW: 1.8, bg: '#152230' });
+  var g = document.getElementById('ground');
+  if (g) ground(g);
 })();
 </script>
 </body>
