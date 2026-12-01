@@ -100,6 +100,18 @@ section { padding: 96px 0; }
 .work .thumb { aspect-ratio: 4 / 3; border: 1px solid var(--rule); overflow: hidden; position: relative; }
 .work .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .work .thumb .ph { position: absolute; inset: 0; }
+.work .live-thumb { isolation: isolate; }
+.work .thumb iframe.live-art { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; border: 0; background: #fff; pointer-events: none; }
+.work .live-thumb { cursor: pointer; }
+.work .live-thumb:fullscreen { aspect-ratio: auto; width: 100%; height: 100%; border: 0; cursor: default; background: #fff; }
+.work .live-thumb:fullscreen iframe.live-art { pointer-events: auto; }
+.work .live-thumb:fullscreen .live-tag { display: none; }
+.work .live-thumb.fs { position: fixed; inset: 0; z-index: 9999; aspect-ratio: auto; width: 100%; height: 100%; border: 0; cursor: default; background: #fff; }
+.work .live-thumb.fs iframe.live-art { pointer-events: auto; }
+.work .live-thumb.fs .live-tag { display: none; }
+.live-close { display: none; position: fixed; top: 14px; right: 14px; z-index: 10000; font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-soft); background: rgba(14,24,34,.88); border: 1px solid var(--gold); padding: 9px 14px; cursor: pointer; }
+.live-thumb.fs .live-close { display: block; }
+.work .live-tag { position: absolute; top: 10px; right: 10px; z-index: 2; transform: translateZ(0); pointer-events: none; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-soft); background: rgba(14,24,34,.82); padding: 5px 9px; }
 .work h3 { font-size: 22px; margin: 14px 0 4px; }
 .work h3 em { font-style: italic; }
 .work .meta { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; color: #8A6E22; text-transform: uppercase; margin-bottom: 4px; }
@@ -237,7 +249,7 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
     <h2>Six series, <em>one way of building.</em></h2>
     <div class="series">
       <!-- Replace each .ph div with <img src="/img/…webp" alt="…" loading="lazy" width="800" height="600"> when stills are ready -->
-      <article class="work"><div class="thumb"><div class="ph ph-il"></div></div><h3><em>Invisible Layer</em></h3><p class="meta">Suspended light · lobbies</p><p>Making visible the air, light and time passing through a room.</p></article>
+      <article class="work"><div class="thumb live-thumb" id="il-thumb" role="button" tabindex="0" aria-label="Invisible Layer — live artwork. Click for full screen."><iframe class="live-art" id="il-frame" src="/sketches/invisible-layer/invisible-layer-august-29-2026.html" title="Invisible Layer — live artwork" loading="lazy" allow="fullscreen"></iframe><span class="live-tag">Live &middot; click for full screen</span><button type="button" class="live-close" id="il-close">Close &times;</button></div><h3><em>Invisible Layer</em></h3><p class="meta">Suspended light · lobbies</p><p>Making visible the air, light and time passing through a room.</p></article>
       <a class="work" href="/sketches/bloom/bloom-four-walls.html"><div class="thumb"><div class="ph ph-bl"></div></div><h3><em>Bloom / Release</em></h3><p class="meta">Projection room · piano</p><p>Growth, full bloom, then release across four walls. View live →</p></a>
       <a class="work" href="/installations/surrender-machines.html"><div class="thumb"><div class="ph ph-sm"></div></div><h3><em>Surrender Machines</em></h3><p class="meta">LED wall · interactive</p><p>A machine driven by anger, ego and attachment. View live →</p></a>
       <article class="work"><div class="thumb"><div class="ph ph-ce"></div></div><h3><em>Centered</em></h3><p class="meta">Waiting rooms</p><p>Quiet and meditative, for rooms where people wait.</p></article>
@@ -523,6 +535,43 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
     }
     animate(canvas, layout, draw);
   }
+
+  /* Invisible Layer — live artwork in its card. Inert in the card (page scrolling is never trapped);
+     click opens it full screen, where it is fully interactive. */
+  (function () {
+    var thumb = document.getElementById('il-thumb'), frame = document.getElementById('il-frame'), closeBtn = document.getElementById('il-close');
+    if (!thumb || !frame) return;
+    var canFs = !!(thumb.requestFullscreen || thumb.webkitRequestFullscreen);
+    function isFs() { return document.fullscreenElement === thumb || document.webkitFullscreenElement === thumb || thumb.classList.contains('fs'); }
+    function focusArt() { try { frame.contentWindow.focus(); } catch (e) {} }
+    function enter() {
+      if (isFs()) return;
+      if (canFs) {
+        var p = (thumb.requestFullscreen || thumb.webkitRequestFullscreen).call(thumb);
+        if (p && p.then) p.then(focusArt, function () { fallbackOn(); });
+        else focusArt();
+      } else { fallbackOn(); }
+    }
+    function fallbackOn() { thumb.classList.add('fs'); document.documentElement.style.overflow = 'hidden'; focusArt(); }
+    function fallbackOff() { thumb.classList.remove('fs'); document.documentElement.style.overflow = ''; }
+    function exit() {
+      if (thumb.classList.contains('fs')) { fallbackOff(); return; }
+      if (document.fullscreenElement === thumb && document.exitFullscreen) document.exitFullscreen();
+    }
+    thumb.addEventListener('click', function (e) { if (e.target === closeBtn) return; enter(); });
+    thumb.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === thumb) { e.preventDefault(); enter(); } });
+    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); exit(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && thumb.classList.contains('fs')) fallbackOff(); });
+    document.addEventListener('fullscreenchange', focusArt);
+    frame.addEventListener('load', function () {
+      try {
+        var w = frame.contentWindow, d = frame.contentDocument;
+        /* Use the piece's own H key to hide its on-screen control text inside the small card. */
+        setTimeout(function () { d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'h' })); }, 400);
+        d.addEventListener('keydown', function (e) { if (e.key === 'Escape') exit(); });
+      } catch (e) {}
+    });
+  })();
 
   var hero = document.getElementById('field');
   if (hero) field(hero, { gap: 14, maxRods: 110, minLen: 0.28, maxLen: 0.62, top: 0, rodW: 2.2, bg: '#0E1822', interactive: true });
