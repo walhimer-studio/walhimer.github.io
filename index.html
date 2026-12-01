@@ -1,941 +1,519 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mark Walhimer Art Studio — Generative Art Directly from the Studio</title>
-  <meta name="description" content="Mark Walhimer Art Studio sells generative art, pen-plotter drawings and live digital installations directly to collectors, museums and public spaces.">
-  <link rel="canonical" href="https://mark-walhimer.com/">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mark Walhimer — Site-Specific Light &amp; Generative Art Commissions</title>
+<meta name="description" content="Live, code-driven light installations for lobbies, hospitals, universities and public buildings. Designed, engineered and delivered by artist and museum planner Mark Walhimer. Reply within 48 hours.">
+<link rel="canonical" href="https://mark-walhimer.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mark Walhimer — Light &amp; Generative Art Commissions">
+<meta property="og:description" content="Site-specific, live light works for public buildings. Thirty years planning museums; every work built to keep running.">
+<meta property="og:image" content="https://mark-walhimer.com/img/og-commissions.jpg">
+<meta property="og:url" content="https://mark-walhimer.com/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mark Walhimer",
+  "url": "https://mark-walhimer.com/",
+  "email": "mailto:mark@walhimer.com",
+  "jobTitle": ["Artist", "Museum planner"],
+  "description": "Artist making site-specific, real-time generative light installations for public buildings; managing partner of Museum Planning, LLC.",
+  "alumniOf": ["Pratt Institute", "Skidmore College"],
+  "sameAs": ["https://www.museumplanning.com/"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep: #0E1822; --deep-2: #152230; --gold: #C9A84C; --gold-soft: #E9D49A; --cream: #F8F4EC; --ink: #1A1A1A;
+  --mid: #4F4F4F; --rule: #D4C8B0; --sea: #2a6b6b; --on-dark: rgba(255,255,255,.78); --on-dark-dim: rgba(255,255,255,.55);
+  --serif: 'Playfair Display', Georgia, serif; --mono: 'DM Mono', ui-monospace, monospace; --sans: 'Lato', system-ui, sans-serif;
+  --wrap: 1160px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: var(--sans); font-size: 18px; line-height: 1.6; color: var(--ink); background: #fff; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #8A6E22; margin-bottom: 14px; }
+.dark .eyebrow { color: var(--gold); }
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.12; }
+h2 { font-size: clamp(30px, 4vw, 46px); margin-bottom: 18px; }
+h2 em { font-style: italic; color: var(--sea); }
+.dark h2 em { color: var(--gold); }
+h3 { font-size: 23px; margin-bottom: 8px; }
+.lede { font-size: 20px; color: var(--mid); max-width: 40em; }
+.dark { background: var(--deep); color: #fff; }
+.dark .lede, .dark p { color: var(--on-dark); }
+section { padding: 108px 0; }
+.btn { display: inline-block; font-family: var(--mono); font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none;
+  padding: 16px 26px; border: 1px solid var(--gold); transition: background .2s, color .2s; }
+.btn-solid { background: var(--gold); color: var(--deep); }
+.btn-solid:hover { background: var(--gold-soft); }
+.btn-line { color: #fff; }
+.btn-line:hover { background: rgba(201,168,76,.12); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Mark Walhimer Art Studio">
-  <meta property="og:title" content="Mark Walhimer Art Studio — Generative Art Directly from the Studio">
-  <meta property="og:description" content="Generative art, pen-plotter drawings and live digital installations, directly from the studio.">
-  <meta property="og:image" content="https://mark-walhimer.com/images/homepage-featured/001.png">
-  <meta property="og:image:alt" content="Bloom / Four Walls, live generative installation by Mark Walhimer">
-  <meta property="og:url" content="https://mark-walhimer.com/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mark Walhimer Art Studio — Generative Art Directly from the Studio">
-  <meta name="twitter:description" content="Generative art, pen-plotter drawings and live digital installations, directly from the studio.">
-  <meta name="twitter:image" content="https://mark-walhimer.com/images/homepage-featured/001.png">
-  <meta name="theme-color" content="#f8f7f4">
+/* ---------- nav ---------- */
+.nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+.brand { font-family: var(--serif); font-size: 21px; color: #fff; text-decoration: none; }
+.brand em { color: var(--gold); font-style: normal; }
+.nav ul { list-style: none; display: flex; gap: 30px; align-items: center; }
+.nav ul a { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--on-dark); text-decoration: none; }
+.nav ul a:hover { color: #fff; }
+.nav .btn { padding: 11px 18px; font-size: 12px; color: #fff; }
+@media (max-width: 860px) { .nav ul li:not(:last-child) { display: none; } }
+@media (max-width: 480px) { .brand { font-size: 17px; } .nav .btn { padding: 9px 12px; font-size: 11px; letter-spacing: 1px; } }
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Mark Walhimer",
-    "url": "https://mark-walhimer.com/",
-    "email": "mark@walhimer.com",
-    "jobTitle": ["Artist", "Museum planner"],
-    "worksFor": {"@type": "Organization", "name": "Mark Walhimer Art Studio", "url": "https://mark-walhimer.com/"},
-    "description": "Generative artist and digital installation artist. Live code-based artworks, pen-plotter drawings and installations, sold directly from the studio. Series: Surrender Machines, Centered, Invisible Layer, Witness Mirror, Artificial Flowers, Bloom.",
-    "knowsAbout": ["generative art", "digital installation art", "immersive digital art", "new media art", "pen-plotter drawing", "Machine DNA", "p5.js", "WebGL", "GLSL", "museum planning"],
-    "sameAs": [
-      "https://www.instagram.com/markwalhimer/",
-      "https://x.com/WalhimerArt",
-      "https://www.raster.art/artist/mark-walhimer/about",
-      "https://www.museumplanning.com/"
-    ]
-  }
-  </script>
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; padding: 0; display: flex; align-items: flex-end; overflow: hidden; }
+#field { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,24,34,.55) 0%, rgba(14,24,34,0) 30%, rgba(14,24,34,.25) 55%, rgba(14,24,34,.96) 100%); pointer-events: none; }
+.hero .wrap { position: relative; z-index: 2; padding-bottom: 92px; width: 100%; }
+.hero h1 { font-size: clamp(40px, 6.2vw, 78px); max-width: 13em; margin-bottom: 22px; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero .lede { color: var(--on-dark); font-size: clamp(18px, 1.8vw, 22px); max-width: 34em; margin-bottom: 34px; }
+.hero .ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero-tag { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; color: var(--on-dark-dim); margin-bottom: 18px; text-transform: uppercase; }
 
-  <!-- Google tag (gtag.js) — same measurement ID as the rest of the site -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVXX0YPGCN"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-TVXX0YPGCN');
-  </script>
+/* ---------- proof strip ---------- */
+.proof { padding: 0; background: var(--deep); border-top: 1px solid rgba(255,255,255,.08); }
+.proof .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+.proof div { padding: 34px 24px 36px 0; border-right: 1px solid rgba(255,255,255,.08); }
+.proof div:last-child { border-right: 0; }
+.proof .v { font-family: var(--serif); font-size: 40px; color: var(--gold); line-height: 1.1; }
+.proof .l { font-size: 15px; color: var(--on-dark); margin-top: 4px; }
+@media (max-width: 860px) { .proof .wrap { grid-template-columns: 1fr 1fr; } .proof div { border-right: 0; border-bottom: 1px solid rgba(255,255,255,.08); padding-left: 0; } }
 
-  <style>
-    :root { --bg:#f8f7f4; --text:#141414; --muted:#5e5e5e; --line:#e2e0d8; --accent:#1a3a6c; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-    a { color:inherit; }
-    .wrap { max-width:960px; margin:0 auto; padding:0 1.25rem; }
-    .banner { background:var(--text); color:var(--bg); font-size:.85rem; padding:.6rem 1.25rem; text-align:center; }
-    header { padding:2rem 0 1rem; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.5rem; }
-    header strong { font-size:1.3rem; font-weight:600; letter-spacing:.01em; }
-    header nav { display:flex; align-items:center; flex-wrap:wrap; gap:1rem; }
-    header nav a { font-size:.9rem; text-decoration:none; }
-    header form.search { margin:0; }
-    header form.search input { width:9rem; padding:.35rem .55rem; border:1px solid var(--line); font-size:.85rem; background:#fff; }
-    h1 { font-size:clamp(1.8rem,5vw,2.6rem); font-weight:500; line-height:1.15; margin:2rem 0 1rem; }
-    h2 { font-size:1.4rem; font-weight:500; margin-bottom:1.25rem; }
-    section { padding:3rem 0; border-top:1px solid var(--line); }
-    .lead { color:var(--muted); max-width:56ch; font-size:1.05rem; margin-bottom:1.5rem; }
-    .card { position:relative; background:#fff; border:1px solid var(--line); display:grid; grid-template-columns:1fr 1fr; }
-    .card-link { position:absolute; inset:0; z-index:1; }
-    .card .buy .btn { position:relative; z-index:2; }
-    .card img { width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; background:#e9e7e0; display:block; }
-    #marfa-live { display:block; width:100%; height:auto; aspect-ratio:1/1; background:#fff; }
-    @media (min-width:701px) { .card.live { grid-template-columns:1.6fr 1fr; } }
-    .card div { padding:1.75rem; display:flex; flex-direction:column; gap:.5rem; }
-    @media (max-width:700px) { .card { grid-template-columns:1fr; } }
-    .card h3 { font-size:1.4rem; font-weight:500; }
-    .meta { font-size:.85rem; color:var(--muted); }
-    .buy { margin-top:auto; padding-top:.8rem; display:flex; justify-content:space-between; align-items:center; }
-    .price { font-weight:600; }
-    .btn { background:var(--text); color:var(--bg); padding:.65rem 1.1rem; text-decoration:none; font-size:.9rem; border:0; cursor:pointer; }
-    .btn:hover { background:var(--accent); }
-    .events td { padding:.7rem 0; border-bottom:1px solid var(--line); vertical-align:top; }
-    .events td:first-child { color:var(--muted); width:30%; }
-    .events { width:100%; border-collapse:collapse; }
-    form { display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem; }
-    input[type=email] { flex:1; min-width:220px; padding:.65rem; border:1px solid var(--line); font-size:1rem; }
-    #list { text-align:center; }
-    #list form { justify-content:center; }
-    #list input[type=email] { flex:0 1 240px; min-width:0; padding:.5rem .65rem; font-size:.95rem; }
-    ul.info { list-style:none; display:grid; gap:.5rem; color:var(--muted); }
-    footer.wrap { text-align:center; padding:2rem 1.25rem 2.5rem; font-size:.85rem; color:var(--muted); border-top:1px solid var(--line); }
-  </style>
+/* ---------- intro statement ---------- */
+.statement p.big { font-family: var(--serif); font-size: clamp(26px, 3.2vw, 38px); line-height: 1.3; max-width: 26em; color: var(--ink); }
+.statement p.big em { color: var(--sea); }
+.statement .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 44px; }
+.statement .cols p { color: var(--mid); }
+@media (max-width: 860px) { .statement .cols { grid-template-columns: 1fr; gap: 18px; } }
+
+/* ---------- commissions ---------- */
+.offers { background: var(--cream); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 46px; }
+.card { background: #fff; border: 1px solid var(--rule); padding: 34px 30px 30px; display: flex; flex-direction: column; }
+.card .n { font-family: var(--mono); font-size: 13px; color: #8A6E22; letter-spacing: 1.5px; margin-bottom: 18px; }
+.card p { color: var(--mid); font-size: 17px; }
+.card ul { list-style: none; margin-top: 16px; border-top: 1px solid var(--rule); }
+.card li { font-size: 15px; color: var(--mid); padding: 9px 0; border-bottom: 1px solid var(--rule); }
+.card li strong { color: var(--ink); font-weight: 700; }
+@media (max-width: 960px) { .cards { grid-template-columns: 1fr; } }
+
+/* ---------- concept feature ---------- */
+.feature .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+.feature figure { border: 1px solid rgba(255,255,255,.12); background: var(--deep-2); }
+.feature figure canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
+.feature figcaption { font-family: var(--mono); font-size: 13px; color: var(--on-dark-dim); padding: 12px 16px; border-top: 1px solid rgba(255,255,255,.12); }
+.feature ul { list-style: none; margin-top: 22px; }
+.feature li { padding: 12px 0 12px 26px; border-top: 1px solid rgba(255,255,255,.12); position: relative; color: var(--on-dark); font-size: 17px; }
+.feature li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+.feature li strong { color: #fff; }
+@media (max-width: 960px) { .feature .grid { grid-template-columns: 1fr; gap: 32px; } }
+
+/* ---------- process ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--rule); }
+.step { padding: 30px 28px 34px 0; border-bottom: 1px solid var(--rule); }
+.step:not(:nth-child(3n)) { border-right: 1px solid var(--rule); }
+.step:not(:nth-child(3n+1)) { padding-left: 28px; }
+.step .n { font-family: var(--mono); font-size: 14px; color: #8A6E22; margin-bottom: 10px; }
+.step p { color: var(--mid); font-size: 17px; }
+@media (max-width: 860px) { .steps { grid-template-columns: 1fr; } .step { border-right: 0 !important; padding-left: 0 !important; } }
+
+/* ---------- built to last ---------- */
+.last { background: var(--cream); }
+.last .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; }
+.last dl { border-top: 1px solid var(--rule); }
+.last dt { font-family: var(--serif); font-size: 21px; font-weight: 700; padding-top: 18px; }
+.last dd { color: var(--mid); padding: 4px 0 18px; border-bottom: 1px solid var(--rule); font-size: 17px; }
+@media (max-width: 960px) { .last .grid { grid-template-columns: 1fr; gap: 24px; } }
+
+/* ---------- work ---------- */
+.series { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 46px; }
+.work { text-decoration: none; display: block; }
+.work .thumb { aspect-ratio: 4 / 3; border: 1px solid rgba(255,255,255,.1); overflow: hidden; position: relative; }
+.work .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.work .thumb .ph { position: absolute; inset: 0; }
+.work h3 { font-size: 22px; margin: 16px 0 4px; color: #fff; }
+.work h3 em { font-style: italic; }
+.work .meta { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; color: var(--gold); text-transform: uppercase; margin-bottom: 6px; }
+.work p { font-size: 16px; color: var(--on-dark); }
+a.work:hover h3 { color: var(--gold-soft); }
+.ph-il { background: radial-gradient(120% 90% at 30% 20%, rgba(233,212,154,.55), transparent 55%), repeating-linear-gradient(90deg, rgba(201,168,76,.22) 0 2px, transparent 2px 14px), #152230; }
+.ph-bl { background: radial-gradient(60% 60% at 50% 55%, rgba(201,168,76,.6), transparent 70%), radial-gradient(30% 30% at 25% 30%, rgba(42,107,107,.8), transparent 70%), #101b26; }
+.ph-sm { background: conic-gradient(from 40deg at 50% 50%, #152230, rgba(201,168,76,.45), #152230 30%, rgba(42,107,107,.6), #152230 70%); }
+.ph-ce { background: radial-gradient(circle at 50% 50%, rgba(233,212,154,.75) 0 6%, transparent 7% 18%, rgba(201,168,76,.35) 19% 20%, transparent 21%), #0f1a24; }
+.ph-af { background: radial-gradient(35% 35% at 35% 40%, rgba(201,120,90,.55), transparent 70%), radial-gradient(30% 30% at 65% 60%, rgba(201,168,76,.55), transparent 70%), #121e2a; }
+.ph-wm { background: linear-gradient(90deg, #121e2a 49.6%, rgba(233,212,154,.6) 50%, #121e2a 50.4%), radial-gradient(40% 60% at 30% 50%, rgba(42,107,107,.6), transparent 70%), radial-gradient(40% 60% at 70% 50%, rgba(42,107,107,.6), transparent 70%), #121e2a; }
+@media (max-width: 960px) { .series { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .series { grid-template-columns: 1fr; } }
+
+/* ---------- for whom ---------- */
+.who .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 40px; border-top: 1px solid var(--rule); }
+.who .grid div { padding: 22px 18px 24px 0; border-bottom: 1px solid var(--rule); }
+.who .grid strong { display: block; font-family: var(--serif); font-size: 19px; margin-bottom: 4px; }
+.who .grid span { color: var(--mid); font-size: 15px; }
+@media (max-width: 960px) { .who .grid { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- about ---------- */
+.about .grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; }
+.about .portrait { aspect-ratio: 4 / 5; background: var(--deep-2); border: 1px solid var(--rule); }
+.about .portrait img { width: 100%; height: 100%; object-fit: cover; }
+.about blockquote { font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 1.3; color: var(--sea); border-left: 3px solid var(--gold); padding-left: 20px; margin: 26px 0; }
+.about p { color: var(--mid); margin-bottom: 14px; }
+.about .facts { list-style: none; margin-top: 22px; border-top: 1px solid var(--rule); }
+.about .facts li { font-size: 16px; color: var(--mid); padding: 9px 0; border-bottom: 1px solid var(--rule); }
+@media (max-width: 960px) { .about .grid { grid-template-columns: 1fr; gap: 28px; } .about .portrait { max-width: 380px; } }
+
+/* ---------- contact ---------- */
+.contact { text-align: left; }
+.contact .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: end; }
+.contact h2 { font-size: clamp(34px, 4.6vw, 56px); }
+.contact .box { border: 1px solid rgba(255,255,255,.16); padding: 30px; }
+.contact .box p { margin-bottom: 8px; }
+.contact .box a { color: #fff; }
+.contact .box .k { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-top: 14px; }
+@media (max-width: 960px) { .contact .grid { grid-template-columns: 1fr; gap: 30px; } }
+
+footer { background: #0A1219; color: var(--on-dark-dim); padding: 36px 0; font-size: 14px; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
+footer a { color: var(--on-dark); text-decoration: none; }
+footer a:hover { color: #fff; }
+footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
+</style>
 </head>
 <body>
 
-  <!-- REPLACE with Marfa or Miami venue + dates -->
-  <div class="banner">Invisible Layer — Available Miami Art Week, Nov 30 – Dec 6, 2026</div>
-
+<header class="nav">
   <div class="wrap">
-    <header>
-      <strong>Mark Walhimer Art Studio</strong>
-      <nav>
-        <a href="/sketches/index.html">Catalog</a>
-        <a href="/about/">About</a>
-      </nav>
-    </header>
-
-    <h1>Generative Art<br>Directly from the Studio</h1>
-    <p class="lead">Live generative art, pen-plotter drawings and digital art installations for collectors, museums and public spaces. Commissions welcome.</p>
-
-    <section id="works">
-      <h2>Available Now: Marfa 2026</h2>
-      <article class="card live">
-        <a class="card-link" href="/marfa-2026/" aria-label="Marfa 2026 — open the live page"></a>
-        <canvas id="marfa-live" width="2160" height="2160" role="img" aria-label="Invisible Layer, Marfa 2026 — live generative art, a pen-plotter line drawing in blue ink, by Mark Walhimer">Invisible Layer, Marfa 2026 — live generative art by Mark Walhimer.</canvas>
-        <div>
-          <h3>Invisible Layer — Marfa 2026</h3>
-          <p class="meta">4 × 6 in · Archival ink on cotton paper · Signed 1/1</p>
-          <p class="meta">Signed, with certificate of authenticity. Ships in 1 day, US and international.</p>
-          <!-- REPLACE href with Shopify / Stripe checkout link -->
-          <p class="buy"><span class="price">$350</span><a class="btn" href="#checkout-plotter">Buy</a></p>
-        </div>
-      </article>
-    </section>
-
-    <section id="list">
-      <h2>Get first access to new drops</h2>
-      <!-- REPLACE action with your email service form URL (Mailchimp, Buttondown, etc.) -->
-      <form action="#REPLACE-email-service" method="post">
-        <input type="email" name="email" placeholder="Your email" required aria-label="Email address">
-        <button class="btn" type="submit">Join</button>
-      </form>
-    </section>
-
+    <a class="brand" href="/">Mark Walhimer <em>Studio</em></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#commissions">Commissions</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a class="btn btn-line" href="#contact">Start a commission</a></li>
+      </ul>
+    </nav>
   </div>
+</header>
 
-  <footer class="wrap">Mark Walhimer Art Studio · <a href="mailto:mark@walhimer.com">mark@walhimer.com</a> · <a href="https://www.instagram.com/markwalhimer/" target="_blank" rel="noopener">Instagram @markwalhimer</a> · <a href="https://x.com/WalhimerArt" target="_blank" rel="noopener">X @WalhimerArt</a></footer>
+<main>
+
+<!-- HERO -->
+<section class="hero dark" aria-labelledby="hero-title">
+  <canvas id="field" role="img" aria-label="Live generative light field: vertical rods of light breathing slowly, never repeating"></canvas>
+  <div class="wrap">
+    <p class="hero-tag">Site-specific light &amp; generative art commissions</p>
+    <h1 id="hero-title">Living light, built for the <em>buildings people return to.</em></h1>
+    <p class="lede">I make artworks out of code that run live — light installations for lobbies, hospitals, universities and public spaces, designed, engineered and delivered by an artist who has spent thirty years planning museums.</p>
+    <div class="ctas">
+      <a class="btn btn-solid" href="#contact">Start a commission</a>
+      <a class="btn btn-line" href="#process">How a commission works</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<div class="proof dark" aria-label="Experience">
+  <div class="wrap">
+    <div><p class="v">30 yrs</p><p class="l">planning museums and the buildings they are in</p></div>
+    <div><p class="v">40+</p><p class="l">museum projects — openings, expansions, master plans</p></div>
+    <div><p class="v">Live</p><p class="l">real-time generative — no loop, no repeat, ever</p></div>
+    <div><p class="v">48 hrs</p><p class="l">reply to every commission inquiry, direct from the studio</p></div>
+  </div>
+</div>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="wrap">
+    <p class="eyebrow">The work</p>
+    <p class="big">Not a video on a loop. Not a screen on a wall. A system of light, written for one place, that keeps generating <em>for as long as the building stands.</em></p>
+    <div class="cols">
+      <p>Each work is a set of rules I write in code. The rules are fixed; the outcome never is. Light, form and motion build, shift and dissolve in real time, so the people who pass through every day — staff, students, patients, visitors — never see the same moment twice.</p>
+      <p>The principle comes from the installation artist Judy Pfaff, whose studio I worked in as a student: <strong>the room is the art.</strong> Every commission starts with the room — its light, its height, who moves through it and why — and ends with a work that could only exist there.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMMISSIONS -->
+<section class="offers" id="commissions">
+  <div class="wrap">
+    <p class="eyebrow">Commissions</p>
+    <h2>Three ways <em>to commission a work.</em></h2>
+    <p class="lede">Every commission is site-specific and delivered as a complete system — artwork, hardware, engineering, installation and a plan to keep it running.</p>
+    <div class="cards">
+      <article class="card">
+        <p class="n">01 · Public art</p>
+        <h3>Suspended &amp; architectural light</h3>
+        <p>Permanent light installations for atriums, lobbies and corners of public buildings — glass, metal and LED, driven by live code. For percent-for-art programs, universities and civic buildings.</p>
+        <ul>
+          <li><strong>Form:</strong> suspended, wall-mounted or integrated</li>
+          <li><strong>With:</strong> structural engineer, fabricator, installer</li>
+          <li><strong>Through:</strong> open calls, RFQs and direct invitation</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="n">02 · Lobby &amp; media walls</p>
+        <h3>Live works for LED walls</h3>
+        <p>Site-specific generative content for corporate, residential and hospitality media walls — written for the wall's size, pixel pitch and light, not scaled up from a file.</p>
+        <ul>
+          <li><strong>Form:</strong> LED wall, projection or display array</li>
+          <li><strong>With:</strong> AV integrators, architects, developers</li>
+          <li><strong>Includes:</strong> remote monitoring and care plan</li>
+        </ul>
+      </article>
+      <article class="card">
+        <p class="n">03 · Rooms</p>
+        <h3>Immersive installations</h3>
+        <p>Room-size works — light, projection and sound across walls — for museums, festivals and cultural spaces, where visitors stand inside the system rather than in front of it.</p>
+        <ul>
+          <li><strong>Form:</strong> projection, light and sound across a room</li>
+          <li><strong>With:</strong> museums, festivals, curators</li>
+          <li><strong>Runs:</strong> temporary, touring or permanent</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE: CONCEPT -->
+<section class="feature dark">
+  <div class="wrap grid">
+    <figure>
+      <canvas id="concept" role="img" aria-label="Animated concept: a field of suspended glass rods lit from within, light moving at the pace of resting breath"></canvas>
+      <figcaption>Concept study · suspended light field for a two-story lobby · <em>Invisible Layer</em> series</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">In development</p>
+      <h2>A building <em>that breathes.</em></h2>
+      <p>A field of frosted glass rods, each lit from within, hangs from a light canopy through a two-story glass corner. Light moves slowly through the field at the pace of a body at rest. By day it reads as sculpture; at night the whole corner glows and breathes for the street.</p>
+      <ul>
+        <li><strong>Engineered to the site</strong> — load spread across many ceiling points, stamped by a licensed structural engineer.</li>
+        <li><strong>Calm by design</strong> — flicker-free drivers, no sound, slow continuous motion. Suitable for hospitals and waiting spaces.</li>
+        <li><strong>Visible from outside</strong> — a landmark that says what happens inside the building.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2>From first call <em>to a work that keeps running.</em></h2>
+    <p class="lede">I have sat on the client's side of the table for thirty years. This is the process I would want from an artist: clear steps, a single point of contact, and nothing left to chance.</p>
+    <div class="steps">
+      <div class="step"><p class="n">01</p><h3>Site &amp; brief</h3><p>Site visit, measurements, light study, and who uses the space. Constraints from the architect and engineer confirmed up front.</p></div>
+      <div class="step"><p class="n">02</p><h3>Concept</h3><p>Concept narrative, renderings and a live preview of the code running at the site's scale. Indicative budget and schedule.</p></div>
+      <div class="step"><p class="n">03</p><h3>Prototype &amp; engineering</h3><p>A physical prototype is tested in real light. Structural, electrical and lighting engineering, with stamped drawings.</p></div>
+      <div class="step"><p class="n">04</p><h3>Fabrication &amp; test</h3><p>Fabricated with specialist partners. The complete system — hardware, code, power — is assembled and tested together before it ships.</p></div>
+      <div class="step"><p class="n">05</p><h3>Install &amp; calibrate</h3><p>I am on site for installation. Color, brightness and pace are calibrated in the room's actual light and signed off by the client.</p></div>
+      <div class="step"><p class="n">06</p><h3>Handover &amp; care</h3><p>Drawings, user guide, maintenance plan and source-code archive. Remote monitoring and support through the warranty period.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILT TO LAST -->
+<section class="last">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Built to last</p>
+      <h2>A public work has to survive <em>the second year.</em></h2>
+      <p class="lede">Boards change, staff change, power goes out, software updates arrive overnight. Every work is designed for all of it.</p>
+    </div>
+    <dl>
+      <dt>It starts itself</dt>
+      <dd>On power-up and after a power cut, the work starts and recovers on its own. No one has to log in or press play.</dd>
+      <dt>It never changes overnight</dt>
+      <dd>Runs offline on a dedicated controller. No automatic updates — any change is made by the artist, tested, and installed by agreement.</dd>
+      <dt>It can be maintained by your team</dt>
+      <dd>Replaceable modules, a one-page check for staff, and a clear list of who to call.</dd>
+      <dt>It outlives its first hardware</dt>
+      <dd>Source code archived, hardware specified, drawings kept. If a component is replaced, the work is reinstalled from the archive — not remade from memory.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="dark" id="work">
+  <div class="wrap">
+    <p class="eyebrow">Work</p>
+    <h2>Six series, <em>one way of building.</em></h2>
+    <p class="lede">Every series is a live system with its own rules. Each can be adapted to a wall, a room or a building.</p>
+    <div class="series">
+      <!-- Replace each .ph div with <img src="/img/…webp" alt="…" loading="lazy" width="800" height="600"> when stills are ready -->
+      <article class="work"><div class="thumb"><div class="ph ph-il"></div></div><h3><em>Invisible Layer</em></h3><p class="meta">Lobbies · public walls · suspended light</p><p>Layers of light and motion that make visible the air, light and time passing through a room.</p></article>
+      <a class="work" href="/sketches/bloom/bloom-four-walls.html"><div class="thumb"><div class="ph ph-bl"></div></div><h3><em>Bloom / Release</em></h3><p class="meta">Room-size · four walls · piano</p><p>A lifecycle across four walls — growth, full bloom, then release as the piano plays backwards. View live →</p></a>
+      <a class="work" href="/installations/surrender-machines.html"><div class="thumb"><div class="ph ph-sm"></div></div><h3><em>Surrender Machines</em></h3><p class="meta">Large wall · interactive</p><p>A machine driven by anger, ego and attachment — it stops when it decides to. View live →</p></a>
+      <article class="work"><div class="thumb"><div class="ph ph-ce"></div></div><h3><em>Centered</em></h3><p class="meta">Waiting &amp; contemplative spaces</p><p>Quiet, centered, meditative — for rooms where people wait and need calm.</p></article>
+      <article class="work"><div class="thumb"><div class="ph ph-af"></div></div><h3><em>Artificial Flowers</em></h3><p class="meta">Healthcare · hospitality</p><p>Growth, bloom and color, made for warm public rooms.</p></article>
+      <article class="work"><div class="thumb"><div class="ph ph-wm"></div></div><h3><em>Witness Mirror</em></h3><p class="meta">Civic · memorial spaces</p><p>Presence and reflection — a work about being seen.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="who">
+  <div class="wrap">
+    <p class="eyebrow">Who I work with</p>
+    <h2>The people who <em>shape public buildings.</em></h2>
+    <div class="grid">
+      <div><strong>Public art programs</strong><span>Percent-for-art, open calls and RFQs</span></div>
+      <div><strong>Architects &amp; designers</strong><span>From master planning and design development</span></div>
+      <div><strong>Universities &amp; hospitals</strong><span>Lobbies, atriums and waiting spaces</span></div>
+      <div><strong>Developers &amp; HQs</strong><span>Corporate, residential and hospitality lobbies</span></div>
+      <div><strong>Museums &amp; festivals</strong><span>Immersive rooms and light festivals</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about" style="padding-top:20px;">
+  <div class="wrap grid">
+    <div class="portrait"><!-- <img src="/img/mark-walhimer-studio.webp" alt="Mark Walhimer in the studio" width="800" height="1000" loading="lazy"> --></div>
+    <div>
+      <p class="eyebrow">About</p>
+      <h2>Artist, <em>and the person who plans the rooms.</em></h2>
+      <p>Mark Walhimer is a generative artist who makes live, code-based works in light for walls, rooms and buildings. For thirty years he has also planned museums — more than 40 museum projects as managing partner of Museum Planning, LLC, founded in 1999.</p>
+      <blockquote>“The room is the art. The pieces get assembled in the room.”</blockquote>
+      <p>He trained in the studios of Judy Pfaff and Donald Lipski and holds a Master of Industrial Design from Pratt Institute. He knows, from the client's side, what a public work has to survive — budgets, boards, contractors, maintenance staff, and the second year — and builds every work for it.</p>
+      <ul class="facts">
+        <li>Former Executive Director, Museum of Arts &amp; Sciences, Macon, Georgia</li>
+        <li>Design consultant to the Smithsonian Institution · Fulbright Specialist</li>
+        <li>Author, <em>Museums 101</em> and <em>Designing Museum Experiences</em></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact dark" id="contact">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Start a commission</p>
+      <h2>Tell me about <em>the room.</em></h2>
+      <p class="lede">Send the site, the timeline and, if you have one, the budget or the RFP. You will hear back from me — not an assistant — within 48 hours.</p>
+      <p style="margin-top:30px;"><a class="btn btn-solid" href="mailto:mark@walhimer.com?subject=Commission%20inquiry">Email the studio</a></p>
+    </div>
+    <div class="box">
+      <p class="k">Email</p><p><a href="mailto:mark@walhimer.com">mark@walhimer.com</a></p>
+      <p class="k">Phone</p><p><a href="tel:+14157945252">415-794-5252</a></p>
+      <p class="k">Helpful to include</p><p>Site and photos · ceiling height or wall size · opening date · budget range · who uses the space</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Mark Walhimer Studio</span>
+    <nav aria-label="Footer">
+      <a href="#commissions">Commissions</a>
+      <a href="#work">Work</a>
+      <a href="/editions/">Editions &amp; studies</a>
+      <a href="https://www.museumplanning.com/">Museum Planning, LLC</a>
+    </nav>
+  </div>
+</footer>
 
 <script>
-/* Marfa 2026, card 1, seed 1 — drawing code from sketches/marfa-2026/marfa-2026-screen.html.
-   Plumbing only removed: URL params, seed box, N / R keys, recorder. */
+/* Live light fields — rods of light breathing at a resting pace. Pauses off-screen; static for reduced motion. */
 (function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/**
- * Marfa 2026 — pen lines. Same Canvas2D layers and scanners as marfa-2026.html,
- * stroked. N writes ?format=square&seconds=60&seed=
- */
-const { floor, min, max, ceil } = Math;
+  function field(canvas, opts) {
+    var ctx = canvas.getContext('2d');
+    var w = 0, h = 0, dpr = 1, rods = [], visible = true, raf = null;
+    var seed = Math.random() * 1000;
 
-
-const FORMAT_SIZES = {
-  portrait: [2160, 3840],
-  landscape: [3840, 2160],
-  square: [2160, 2160],
-};
-
-const FORMAT = 'square';
-const CANVAS_W = FORMAT ? FORMAT_SIZES[FORMAT][0] : null;
-const CANVAS_H = FORMAT ? FORMAT_SIZES[FORMAT][1] : null;
-
-const displaySize = () => {
-  if (FORMAT) return { w: CANVAS_W, h: CANVAS_H };
-  return { w: Math.floor(window.innerWidth), h: Math.floor(window.innerHeight) };
-};
-
-const FIELD_W = 256;
-const FIELD_H = 384;
-const INCH_W = 4;
-const INCH_H = 6;
-const INK = '#0044ff';
-const MAP = 160;
-const FIELD = FORMAT === 'landscape'
-  ? [floor(MAP * 16 / 9), MAP]
-  : FORMAT === 'portrait'
-    ? [MAP, floor(MAP * 16 / 9)]
-    : [MAP, MAP];
-const ART = { x: 10, y: 12, w: 236 * FIELD[0] / MAP, h: 236 * FIELD[1] / MAP };
-const CARD_NAME = 'Mark Walhimer';
-const CARD_URL = 'https://mark-walhimer.com/marfa-2026';
-const CARD_IG = 'https://www.instagram.com/markwalhimer/';
-const CARD_LINES = [
-  ['Mark Walhimer', 2.4],
-  ['mark-walhimer.com', 1.85],
-  ['/marfa-2026', 1.85],
-  ['@markwalhimer', 1.85],
-];
-
-// vertical, horizontal, vertical down, horizontal right
-const TURN = [[0, -1], [1, 0], [0, 1], [1, 0]];
-
-const FONT = {
-  ' ': ['00000', '00000', '00000', '00000', '00000', '00000', '00000'],
-  M: ['10001', '11011', '10101', '10001', '10001', '10001', '10001'],
-  W: ['10001', '10001', '10001', '10101', '10101', '11011', '10001'],
-  a: ['00000', '00000', '01110', '00001', '01111', '10001', '01111'],
-  c: ['00000', '00000', '01111', '10000', '10000', '10000', '01111'],
-  e: ['00000', '00000', '01110', '10001', '11111', '10000', '01110'],
-  f: ['00110', '01001', '01000', '11100', '01000', '01000', '01000'],
-  g: ['00000', '01111', '10001', '10001', '01111', '00001', '01110'],
-  h: ['10000', '10000', '10110', '11001', '10001', '10001', '10001'],
-  i: ['00100', '00000', '01100', '00100', '00100', '00100', '01110'],
-  k: ['10000', '10010', '10100', '11000', '10100', '10010', '10001'],
-  l: ['01100', '00100', '00100', '00100', '00100', '00100', '01110'],
-  m: ['00000', '00000', '11010', '10101', '10101', '10001', '10001'],
-  n: ['00000', '00000', '10110', '11001', '10001', '10001', '10001'],
-  o: ['00000', '00000', '01110', '10001', '10001', '10001', '01110'],
-  p: ['00000', '01110', '10001', '10001', '11110', '10000', '10000'],
-  r: ['00000', '00000', '10110', '11001', '10000', '10000', '10000'],
-  s: ['00000', '00000', '01111', '10000', '01110', '00001', '11110'],
-  t: ['01000', '01000', '11100', '01000', '01000', '01001', '00110'],
-  w: ['00000', '00000', '10001', '10101', '10101', '10101', '01010'],
-  ':': ['00000', '00100', '00100', '00000', '00100', '00100', '00000'],
-  '/': ['00001', '00010', '00100', '00100', '00100', '01000', '10000'],
-  '@': ['01110', '10001', '10111', '10101', '10111', '10000', '01110'],
-  '.': ['00000', '00000', '00000', '00000', '00000', '01100', '01100'],
-  '-': ['00000', '00000', '00000', '01110', '00000', '00000', '00000'],
-  d: ['00001', '00001', '01111', '10001', '10001', '10001', '01111'],
-  '0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'],
-  '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
-  '2': ['01110', '10001', '00001', '00110', '01000', '10000', '11111'],
-  '3': ['01110', '10001', '00001', '00110', '00001', '10001', '01110'],
-  '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'],
-  '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
-  '6': ['01110', '10000', '10000', '11110', '10001', '10001', '01110'],
-  '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
-  '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'],
-  '9': ['01110', '10001', '10001', '01111', '00001', '10001', '01110'],
-  I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
-  L: ['10000', '10000', '10000', '10000', '10000', '10000', '11111'],
-  b: ['10000', '10000', '11110', '10001', '10001', '10001', '11110'],
-  u: ['00000', '00000', '10001', '10001', '10001', '10001', '01111'],
-  v: ['00000', '00000', '10001', '10001', '10001', '01010', '00100'],
-  y: ['00000', '00000', '10001', '10001', '01111', '00001', '01110'],
-  '(': ['00010', '00100', '01000', '01000', '01000', '00100', '00010'],
-  ')': ['01000', '00100', '00010', '00010', '00010', '00100', '01000'],
-  '—': ['00000', '00000', '00000', '11111', '00000', '00000', '00000'],
-};
-
-const ACTIVE_SEED = 1;
-
-const splitmix32 = (a) => () => {
-  a = (a + 0x9e3779b9) | 0;
-  let t = a ^ (a >>> 16);
-  t = Math.imul(t, 0x21f0aaad);
-  t ^= t >>> 15;
-  t = Math.imul(t, 0x735a2d97);
-  t ^= t >>> 15;
-  return t >>> 0;
-};
-const sfc32 = (a, b, c, d) => () => {
-  a |= 0; b |= 0; c |= 0; d |= 0;
-  const t = (((a + b) | 0) + d) | 0;
-  d = (d + 1) | 0;
-  a = b ^ (b >>> 9);
-  b = (c + (c << 3)) | 0;
-  c = (c << 21) | (c >>> 11);
-  c = (c + t) | 0;
-  return (t >>> 0) / 4294967296;
-};
-const makeSeededRandom = (seed) => {
-  const mix = splitmix32(seed >>> 0);
-  const rand = sfc32(mix(), mix(), mix(), mix());
-  for (let i = 0; i < 15; i++) rand();
-  return rand;
-};
-
-const clamp = (v, lo, hi) => min(hi, max(lo, v));
-
-const clipPoly = (pts, box) => {
-  const L = box.x;
-  const T = box.y;
-  const R = box.x + box.w;
-  const B = box.y + box.h;
-  const inside = (p) => p[0] >= L && p[0] <= R && p[1] >= T && p[1] <= B;
-  const cut = (a, b) => {
-    const vertical = a[0] === b[0];
-    if (vertical) {
-      if (a[0] < L || a[0] > R) return null;
-      const y0 = clamp(a[1], T, B);
-      const y1 = clamp(b[1], T, B);
-      if (y0 === y1) return null;
-      return [[a[0], y0], [a[0], y1]];
+    function noise(x) { // smooth 1D value noise
+      var i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
+      function r(n) { var s = Math.sin((n + seed) * 127.1) * 43758.5453; return s - Math.floor(s); }
+      return r(i) * (1 - u) + r(i + 1) * u;
     }
-    if (a[1] < T || a[1] > B) return null;
-    const x0 = clamp(a[0], L, R);
-    const x1 = clamp(b[0], L, R);
-    if (x0 === x1) return null;
-    return [[x0, a[1]], [x1, a[1]]];
-  };
-  const paths = [];
-  let cur = [];
-  const flush = () => {
-    if (cur.length > 1) paths.push(cur);
-    cur = [];
-  };
-  for (let i = 0; i < pts.length - 1; i++) {
-    const a = pts[i];
-    const b = pts[i + 1];
-    if (inside(a) && inside(b)) {
-      if (!cur.length) cur.push(a);
-      cur.push(b);
-      continue;
-    }
-    const seg = cut(a, b);
-    if (!seg) {
-      flush();
-      continue;
-    }
-    if (!cur.length) cur.push(seg[0]);
-    else {
-      const last = cur[cur.length - 1];
-      if (last[0] !== seg[0][0] || last[1] !== seg[0][1]) {
-        flush();
-        cur.push(seg[0]);
+
+    function layout() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth; h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rods = [];
+      var gap = Math.max(opts.gap, w / opts.maxRods);
+      for (var x = gap * 0.5; x < w; x += gap) {
+        var t = x / w;
+        var len = h * (opts.minLen + (opts.maxLen - opts.minLen) * (0.5 + 0.5 * Math.sin(t * Math.PI * 2.3 + 0.6)) * (0.7 + 0.3 * noise(t * 9)));
+        rods.push({ x: x, len: len, phase: noise(t * 4 + 3) * Math.PI * 2, depth: 0.45 + 0.55 * noise(t * 13 + 7) });
       }
     }
-    cur.push(seg[1]);
-    if (!inside(b)) flush();
-  }
-  flush();
-  return paths;
-};
 
-const along = (dist, seg) => {
-  let d = dist;
-  let x = 0;
-  let y = 0;
-  let n = 0;
-  while (d > 0.01 && n < 64) {
-    const [dx, dy] = TURN[n % 4];
-    const step = min(seg, d);
-    x += dx * step;
-    y += dy * step;
-    d -= step;
-    n += 1;
-  }
-  return [x, y];
-};
-
-const swirl = (x0, y0, count, gap, seg, steps) => {
-  const lines = [];
-  const span = steps * seg;
-  for (let i = 0; i < count; i++) {
-    const phase = i * gap;
-    const pts = [along(phase, seg)];
-    const firstCorner = ceil(phase / seg) * seg;
-    for (let d = firstCorner; d < phase + span; d += seg) pts.push(along(d, seg));
-    pts.push(along(phase + span, seg));
-    lines.push(pts.map(([x, y]) => [x0 + x, y0 + y + i * gap]));
-  }
-  return lines;
-};
-
-const hatch = (x, y, w, h, gap, vertical) => {
-  const lines = [];
-  if (vertical) {
-    for (let px = x; px <= x + w; px += gap) lines.push([[px, y], [px, y + h]]);
-  } else {
-    for (let py = y; py <= y + h; py += gap) lines.push([[x, py], [x + w, py]]);
-  }
-  return lines;
-};
-
-const textWidth = (text, s) => text.length * 6 * s;
-
-const fontPaths = (text, y, s, align) => {
-  const paths = [];
-  const ink = (text.length - 1) * 6 * s + 5 * s;
-  const x0 = align === 'right'
-    ? ART.x + ART.w - ink
-    : align === 'left'
-      ? ART.x
-      : (FIELD_W - textWidth(text, s)) / 2;
-  let x = x0;
-  for (const ch of text) {
-    const rows = FONT[ch] || FONT[' '];
-    const h = rows.length;
-    const w = rows[0].length;
-    for (let ry = 0; ry < h; ry++) {
-      let run = -1;
-      for (let rx = 0; rx <= w; rx++) {
-        const on = rx < w && rows[ry][rx] === '1';
-        if (on && run < 0) run = rx;
-        if (!on && run >= 0) {
-          paths.push({
-            closed: false,
-            kind: 'letter',
-            weight: s * 0.92,
-            pts: [
-              [x + run * s, y + (ry + 0.5) * s],
-              [x + rx * s, y + (ry + 0.5) * s],
-            ],
-          });
-          run = -1;
-        }
+    function draw(time) {
+      var s = time / 1000;
+      ctx.clearRect(0, 0, w, h);
+      if (opts.bg) { ctx.fillStyle = opts.bg; ctx.fillRect(0, 0, w, h); }
+      // canopy
+      ctx.strokeStyle = 'rgba(201,168,76,0.35)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(0, opts.top); ctx.lineTo(w, opts.top); ctx.stroke();
+      var breath = 0.5 + 0.5 * Math.sin(s * (2 * Math.PI / 6.5)); // ~6.5 s per breath
+      for (var i = 0; i < rods.length; i++) {
+        var r = rods[i];
+        var wave = 0.5 + 0.5 * Math.sin(s * 0.55 - r.x / w * 5.5 + r.phase);
+        var drift = noise(s * 0.08 + i * 0.37);
+        var glow = (0.18 + 0.82 * wave * (0.55 + 0.45 * breath)) * r.depth * (0.75 + 0.25 * drift);
+        var bottom = opts.top + r.len * (0.97 + 0.03 * breath);
+        var g = ctx.createLinearGradient(0, opts.top, 0, bottom);
+        g.addColorStop(0, 'rgba(201,168,76,' + (0.06 * r.depth).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(243,217,138,' + Math.min(1, glow).toFixed(3) + ')');
+        ctx.strokeStyle = g; ctx.lineWidth = opts.rodW * (0.7 + 0.5 * r.depth); ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(r.x, opts.top); ctx.lineTo(r.x, bottom); ctx.stroke();
+        // bead of light travelling down
+        var by = opts.top + ((s * 0.06 + r.phase / 6.283) % 1) * (bottom - opts.top);
+        ctx.fillStyle = 'rgba(255,241,196,' + (0.55 * glow).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(r.x, by, opts.rodW * 1.1, 0, Math.PI * 2); ctx.fill();
+        // tip
+        ctx.fillStyle = 'rgba(255,241,196,' + Math.min(1, glow * 1.1).toFixed(3) + ')';
+        ctx.shadowColor = 'rgba(243,217,138,0.9)'; ctx.shadowBlur = 14 * glow;
+        ctx.beginPath(); ctx.arc(r.x, bottom, opts.rodW * 1.25, 0, Math.PI * 2); ctx.fill();
+        ctx.shadowBlur = 0;
       }
+      if (!reduce && visible) raf = requestAnimationFrame(draw);
     }
-    for (let rx = 0; rx < w; rx++) {
-      let run = -1;
-      for (let ry = 0; ry <= h; ry++) {
-        const on = ry < h && rows[ry][rx] === '1';
-        if (on && run < 0) run = ry;
-        if (!on && run >= 0) {
-          paths.push({
-            closed: false,
-            kind: 'letter',
-            weight: s * 0.92,
-            pts: [
-              [x + (rx + 0.5) * s, y + run * s],
-              [x + (rx + 0.5) * s, y + ry * s],
-            ],
-          });
-          run = -1;
-        }
-      }
+
+    function start() { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    layout();
+    draw(4000); // first frame immediately, even before it scrolls into view
+    if (!reduce) start();
+    window.addEventListener('resize', function () { layout(); if (reduce) draw(4000); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        visible = e[0].isIntersecting;
+        if (visible && !reduce) start(); else if (raf) { cancelAnimationFrame(raf); raf = null; }
+      }).observe(canvas);
     }
-    x += 6 * s;
-  }
-  return paths;
-};
-
-const fitArt = (pts) => {
-  let minX = Infinity;
-  let minY = Infinity;
-  let maxX = -Infinity;
-  let maxY = -Infinity;
-  for (const [x, y] of pts) {
-    if (x < minX) minX = x;
-    if (y < minY) minY = y;
-    if (x > maxX) maxX = x;
-    if (y > maxY) maxY = y;
-  }
-  const pad = 8;
-  const bw = maxX - minX || 1;
-  const bh = maxY - minY || 1;
-  const s = min((ART.w - pad * 2) / bw, (ART.h - pad * 2) / bh);
-  const ox = ART.x + (ART.w - bw * s) / 2;
-  const oy = ART.y + (ART.h - bh * s) / 2;
-  return pts.map(([x, y]) => [ox + (x - minX) * s, oy + (y - minY) * s]);
-};
-
-const PINGS = 18;
-
-const layerPoly = (rnd, x, y, w, h, grid, width, height) => {
-  const pts = [[x, y]];
-  let yp = y;
-  let xp = x + w;
-  const edgeX = () => {
-    const s = 1 + floor(rnd() * 3);
-    const xs = Array.from({ length: s }, () => floor(rnd() * (w - grid) / grid) * grid).sort((a, b) => a - b);
-    for (let i = 0; i < s; i++) {
-      pts.push([x + xs[i], yp]);
-      yp += rnd() < 0.5 ? grid : -grid;
-      pts.push([x + xs[i], yp]);
-    }
-  };
-  const edgeY = (reverse) => {
-    const s = 1 + floor(rnd() * 3);
-    const ys = Array.from({ length: s }, () => floor(rnd() * (h - grid) / grid) * grid)
-      .sort((a, b) => (reverse ? b - a : a - b));
-    for (let i = 0; i < s; i++) {
-      pts.push([xp, y + ys[i]]);
-      xp += rnd() < 0.5 ? grid : -grid;
-      pts.push([xp, y + ys[i]]);
-    }
-  };
-  if (y !== 0) edgeX();
-  pts.push([x + w, yp]);
-  xp = x + w;
-  if (x + w !== width) edgeY(false);
-  pts.push([xp, y + h]);
-  yp = y + h;
-  if (y + h !== height) {
-    const s = 1 + floor(rnd() * 3);
-    const xs = Array.from({ length: s }, () => floor(rnd() * (w - grid) / grid) * grid).sort((a, b) => b - a);
-    for (let i = 0; i < s; i++) {
-      pts.push([x + xs[i], yp]);
-      yp += rnd() < 0.5 ? grid : -grid;
-      pts.push([x + xs[i], yp]);
-    }
-  }
-  pts.push([x, yp]);
-  xp = x;
-  if (x !== 0) {
-    edgeY(true);
-    pts[0] = [xp, y];
-  }
-  return pts;
-};
-
-const spawnField = (rnd, W, H) => {
-  const grid = 16;
-  const layers = [];
-  let guard = 0;
-  while (layers.length < 4 && guard < 500) {
-    guard += 1;
-    if (rnd() >= 0.1) continue;
-    const cols = floor(W / grid);
-    const rows = floor(H / grid);
-    const vert = rnd() < 0.5;
-    const w = vert ? floor(cols * (0.2 + rnd() * 0.5)) * grid : W;
-    const h = vert ? H : floor(rows * (0.2 + rnd() * 0.5)) * grid;
-    let lx = rnd() < 0.5 ? 0 : W - w;
-    let ly = rnd() < 0.5 ? 0 : H - h;
-    if (rnd() < 0.3) {
-      lx = floor(rnd() * floor((W - w) / grid)) * grid;
-      ly = floor(rnd() * floor((H - h) / grid)) * grid;
-    }
-    const red = 2 ** floor(rnd() * 6);
-    layers.push({ pts: layerPoly(rnd, lx, ly, w, h, grid, W, H), red });
-  }
-  const cell = 16;
-  const scanners = [];
-  const cap = floor(Math.sqrt(floor(W / cell) * floor(H / cell)) * 0.4);
-  guard = 0;
-  while (scanners.length < cap && guard < 400) {
-    guard += 1;
-    if (rnd() >= 0.14) continue;
-    const x = floor(rnd() * floor((W - cell) / cell)) * cell;
-    const y = floor(rnd() * floor((H - cell) / cell)) * cell;
-    const dir = rnd() < 0.5 ? [floor(rnd() * 2) * 2 - 1, 0] : [0, floor(rnd() * 2) * 2 - 1];
-    const speed = 2 ** floor(rnd() * 2);
-    const stride = 2 ** floor(rnd() * 2);
-    const g = [1, 2, 4][floor(rnd() * 3)];
-    const n = dir[0]
-      ? 1 + floor(rnd() * ((dir[0] < 0 ? y : H - y) / (cell * stride)))
-      : 1 + floor(rnd() * ((dir[1] < 0 ? x : W - x) / (cell * stride)));
-    for (let i = 0; i < n; i++) {
-      scanners.push({
-        x: x + dir[1] * stride * cell * i,
-        y: y + dir[0] * stride * cell * i,
-        size: cell,
-        d: [dir[0], dir[1]],
-        speed,
-        g,
-      });
-    }
-  }
-  return { layers, scanners };
-};
-
-const stepScanners = (scanners, W, H) => {
-  for (const s of scanners) {
-    s.x += s.d[0] * s.speed;
-    s.y += s.d[1] * s.speed;
-    if (s.d[0]) {
-      if (s.x < 0 || s.x > W - s.size) {
-        s.x = s.x < 0 ? 0 : W - s.size;
-        s.y += s.size * s.d[0];
-        s.d[0] *= -1;
-      }
-    }
-    if (s.d[1]) {
-      if (s.y < 0 || s.y > H - s.size) {
-        s.y = s.y < 0 ? 0 : H - s.size;
-        s.x += s.size * s.d[1];
-        s.d[1] *= -1;
-      }
-    }
-  }
-};
-
-const motionBytes = (layers, scanners, W, H) => {
-  const cvs = document.createElement('canvas');
-  cvs.width = W;
-  cvs.height = H;
-  const ctx = cvs.getContext('2d', { willReadFrequently: true });
-  ctx.clearRect(0, 0, W, H);
-  ctx.globalCompositeOperation = 'source-over';
-  for (const s of scanners) {
-    ctx.fillStyle = `rgba(0,${s.g},0,1)`;
-    ctx.fillRect(s.x, s.y, s.size, s.size);
-  }
-  ctx.globalCompositeOperation = 'lighter';
-  for (const layer of layers) {
-    ctx.fillStyle = `rgb(${layer.red},0,0)`;
-    ctx.beginPath();
-    ctx.moveTo(layer.pts[0][0], layer.pts[0][1]);
-    for (let i = 1; i < layer.pts.length; i++) ctx.lineTo(layer.pts[i][0], layer.pts[i][1]);
-    ctx.closePath();
-    ctx.fill();
-  }
-  const img = ctx.getImageData(0, 0, W, H);
-  const data = new Uint8Array(W * H * 4);
-  for (let y = 0; y < H; y++) {
-    const src = (H - 1 - y) * W * 4;
-    data.set(img.data.subarray(src, src + W * 4), y * W * 4);
-  }
-  return data;
-};
-
-const toMap = (pts, H) => pts.map(([x, y]) => [x, H - 1 - y]);
-
-let chuteGpu = null;
-
-const ChuteGpu = () => {
-  const canvas = document.createElement('canvas');
-  const gl = canvas.getContext('webgl2', { antialias: false });
-  if (!gl) return null;
-  const VS = `#version 300 es
-uniform mat4 uOrtho;
-in vec3 pos;
-out vec2 vUv;
-void main() {
-  vUv = 0.5 * (pos.xy + 1.0);
-  gl_Position = uOrtho * vec4(pos.xy, 0.0, 1.0);
-}`;
-  const FS = `#version 300 es
-precision highp float;
-uniform sampler2D buf, img, mot;
-uniform float time;
-uniform vec2 dims;
-uniform int doRaster;
-uniform int doSpectrum;
-uniform vec3 specA, specB, specInk;
-uniform float specAlphaAB, specAlphaInk, paletteVeil;
-in vec2 vUv;
-out vec4 frag;
-void main() {
-  vec2 pos = floor(vUv * dims);
-  vec3 col = texture(buf, vUv).rgb;
-  vec4 m = texture(mot, vUv);
-  float dr = floor(m.r * 255.0 + 0.5);
-  float dg = floor(m.g * 255.0 + 0.5);
-  vec2 o = vec2(0.0);
-  if (doRaster == 1) {
-    if (mod(dr, 2.0) >= 1.0) o += vec2(0.0, 1.0 / dims.y);
-    if (mod(dr, 4.0) >= 2.0) o += vec2(1.0 / dims.x, 0.0);
-    if (mod(dr, 8.0) >= 4.0) o -= vec2(0.0, 1.0 / dims.y);
-    if (mod(dr, 16.0) >= 8.0) o -= vec2(1.0 / dims.x, 0.0);
-    if (mod(dr, 32.0) >= 16.0) o += vec2(0.0, 2.0 / dims.y);
-    if (mod(dr, 64.0) >= 32.0) o += vec2(2.0 / dims.x, 0.0);
-    if (mod(dr, 128.0) >= 64.0) o -= vec2(0.0, 2.0 / dims.y);
-    if (mod(dr, 256.0) >= 128.0) o -= vec2(2.0 / dims.x, 0.0);
-    col = texture(buf, vUv + o).rgb;
-  }
-  if (doSpectrum == 1) {
-    if (mod(dg, 2.0) >= 1.0) {
-      vec2 bUv = mod(pos, 16.0) / 16.0;
-      vec4 tile = texture(img, bUv);
-      col = mix(col, tile.rgb, tile.a * paletteVeil);
-    }
-    if (mod(dg, 4.0) >= 2.0) {
-      vec3 spec = mix(specA, specB, fract(time * 0.14));
-      col = mix(col, spec, specAlphaAB);
-    }
-    if (mod(dg, 8.0) >= 4.0) col = mix(col, specInk, specAlphaInk);
-  }
-  frag = vec4(col, 1.0);
-}`;
-  const compile = (type, src) => {
-    const s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return s;
-  };
-  const prog = gl.createProgram();
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VS));
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FS));
-  gl.linkProgram(prog);
-  const vBuf = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, vBuf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, 1, 0, -1, -1, 0, 1, 1, 0, 1, -1, 0]), gl.STATIC_DRAW);
-  const tex = () => {
-    const t = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, t);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    return t;
-  };
-  const fboTex = (t) => {
-    const f = gl.createFramebuffer();
-    gl.bindFramebuffer(gl.FRAMEBUFFER, f);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
-    return f;
-  };
-  const bufTex = [tex(), tex()];
-  const fbos = [fboTex(bufTex[0]), fboTex(bufTex[1])];
-  const motTex = tex();
-  const imgTex = tex();
-  gl.bindTexture(gl.TEXTURE_2D, imgTex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 16, 16, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(16 * 16 * 4));
-  const read = new Uint8Array(FIELD[0] * FIELD[1] * 4);
-  let which = 0;
-
-  const ping = (motion, polys, W, H) => {
-    const buf = new Uint8Array(W * H * 4);
-    buf.fill(255);
-    const ids = polys.map((poly) => poly.map(() => 0));
-    let n = 1;
-    polys.forEach((poly, pi) => {
-      poly.forEach(([x, y], vi) => {
-        const px = clamp(floor(x), 0, W - 1);
-        const py = clamp(floor(y), 0, H - 1);
-        const i = (py * W + px) * 4;
-        buf[i] = n;
-        buf[i + 1] = 0;
-        buf[i + 2] = 64;
-        buf[i + 3] = 255;
-        ids[pi][vi] = n;
-        n += 1;
-      });
-    });
-    which ^= 1;
-    const prev = 1 - which;
-    gl.bindTexture(gl.TEXTURE_2D, bufTex[prev]);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, buf);
-    gl.bindTexture(gl.TEXTURE_2D, motTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, motion);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, fbos[which]);
-    gl.viewport(0, 0, W, H);
-    gl.useProgram(prog);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, bufTex[prev]);
-    gl.activeTexture(gl.TEXTURE1);
-    gl.bindTexture(gl.TEXTURE_2D, imgTex);
-    gl.activeTexture(gl.TEXTURE2);
-    gl.bindTexture(gl.TEXTURE_2D, motTex);
-    gl.uniform1i(gl.getUniformLocation(prog, 'buf'), 0);
-    gl.uniform1i(gl.getUniformLocation(prog, 'img'), 1);
-    gl.uniform1i(gl.getUniformLocation(prog, 'mot'), 2);
-    gl.uniform1f(gl.getUniformLocation(prog, 'time'), 0);
-    gl.uniform2f(gl.getUniformLocation(prog, 'dims'), W, H);
-    gl.uniform1i(gl.getUniformLocation(prog, 'doRaster'), 1);
-    gl.uniform1i(gl.getUniformLocation(prog, 'doSpectrum'), 0);
-    gl.uniform3f(gl.getUniformLocation(prog, 'specA'), 0, 0, 0);
-    gl.uniform3f(gl.getUniformLocation(prog, 'specB'), 0, 0, 0);
-    gl.uniform3f(gl.getUniformLocation(prog, 'specInk'), 0, 0, 0);
-    gl.uniform1f(gl.getUniformLocation(prog, 'paletteVeil'), 0);
-    gl.uniform1f(gl.getUniformLocation(prog, 'specAlphaAB'), 0);
-    gl.uniform1f(gl.getUniformLocation(prog, 'specAlphaInk'), 0);
-    gl.uniformMatrix4fv(gl.getUniformLocation(prog, 'uOrtho'), false, new Float32Array([
-      1, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1,
-    ]));
-    const loc = gl.getAttribLocation(prog, 'pos');
-    gl.enableVertexAttribArray(loc);
-    gl.bindBuffer(gl.ARRAY_BUFFER, vBuf);
-    gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, read);
-    const found = new Map();
-    for (let y = 0; y < H; y++) {
-      for (let x = 0; x < W; x++) {
-        const i = (y * W + x) * 4;
-        const r = read[i];
-        const g = read[i + 1];
-        const b = read[i + 2];
-        if (g < 8 && b > 40 && b < 90 && r > 0 && r < 250) found.set(r, [x, y]);
-      }
-    }
-    return ids.map((row, pi) => row.map((id, vi) => found.get(id) || polys[pi][vi]));
-  };
-
-  return { ping };
-};
-
-const chuteLines = (rnd) => {
-  if (!chuteGpu) chuteGpu = ChuteGpu();
-  if (!chuteGpu) return [];
-  const W = MAP;
-  const H = MAP;
-  const { layers, scanners } = spawnField(rnd, W, H);
-  let polys = layers.map((layer) => toMap(layer.pts, H));
-  const scale = ART.w / W;
-  const place = (pts) => pts.map(([x, y]) => [ART.x + x * scale, ART.y + (H - 1 - y) * scale]);
-  const out = [];
-  for (let n = 0; n < PINGS; n++) {
-    for (const pts of polys) {
-      for (const part of clipPoly(place(pts), ART)) out.push(part);
-    }
-    stepScanners(scanners, W, H);
-    const motion = motionBytes(layers, scanners, W, H);
-    polys = chuteGpu.ping(motion, polys, W, H);
-  }
-  return out;
-};
-
-
-const SQUARE = {
-  closed: true,
-  pts: [
-    [ART.x, ART.y],
-    [ART.x + ART.w, ART.y],
-    [ART.x + ART.w, ART.y + ART.h],
-    [ART.x, ART.y + ART.h],
-  ],
-};
-
-let run = null;
-
-const layerLife = (rnd) => (8 + floor(rnd() * 16)) * 32;
-const scannerLife = (rnd) => (14 + floor(rnd() * 20)) * 32;
-
-const spawnLayer = (rnd, W, H) => {
-  const grid = 16;
-  const cols = floor(W / grid);
-  const rows = floor(H / grid);
-  const vert = rnd() < 0.5;
-  const w = vert ? floor(cols * (0.2 + rnd() * 0.5)) * grid : W;
-  const h = vert ? H : floor(rows * (0.2 + rnd() * 0.5)) * grid;
-  let lx = rnd() < 0.5 ? 0 : W - w;
-  let ly = rnd() < 0.5 ? 0 : H - h;
-  if (rnd() < 0.3) {
-    lx = floor(rnd() * floor((W - w) / grid)) * grid;
-    ly = floor(rnd() * floor((H - h) / grid)) * grid;
-  }
-  const red = 2 ** floor(rnd() * 6);
-  return { pts: layerPoly(rnd, lx, ly, w, h, grid, W, H), red, life: layerLife(rnd) };
-};
-
-const spawnScanners = (rnd, W, H) => {
-  const cell = 16;
-  const x = floor(rnd() * floor((W - cell) / cell)) * cell;
-  const y = floor(rnd() * floor((H - cell) / cell)) * cell;
-  const dir = rnd() < 0.5 ? [floor(rnd() * 2) * 2 - 1, 0] : [0, floor(rnd() * 2) * 2 - 1];
-  const speed = 2 ** floor(rnd() * 2);
-  const stride = 2 ** floor(rnd() * 2);
-  const g = [1, 2, 4][floor(rnd() * 3)];
-  const n = dir[0]
-    ? 1 + floor(rnd() * ((dir[0] < 0 ? y : H - y) / (cell * stride)))
-    : 1 + floor(rnd() * ((dir[1] < 0 ? x : W - x) / (cell * stride)));
-  const life = scannerLife(rnd);
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    out.push({
-      x: x + dir[1] * stride * cell * i,
-      y: y + dir[0] * stride * cell * i,
-      size: cell,
-      d: [dir[0], dir[1]],
-      speed,
-      g,
-      life,
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = null; } }
+      else if (visible && !reduce) start();
     });
   }
-  return out;
-};
 
-const startRun = (seed) => {
-  if (!chuteGpu) chuteGpu = ChuteGpu();
-  if (!chuteGpu) return;
-  const rnd = makeSeededRandom(seed);
-  const life = makeSeededRandom((seed ^ 0x9e3779b9) >>> 0);
-  const W = FIELD[0];
-  const H = FIELD[1];
-  const { layers, scanners } = spawnField(rnd, W, H);
-  for (const layer of layers) {
-    layer.life = layerLife(life);
-    layer.poly = toMap(layer.pts, H);
-  }
-  for (const s of scanners) s.life = scannerLife(life);
-  run = { seed, W, H, layers, scanners, life, passes: [] };
-};
-
-const pass = () => {
-  if (!run) return;
-  const { W, H, life } = run;
-  const scale = ART.w / W;
-  const place = (pts) => pts.map(([x, y]) => [ART.x + x * scale, ART.y + (H - 1 - y) * scale]);
-  const out = [];
-  for (const layer of run.layers) {
-    for (const part of clipPoly(place(layer.poly), ART)) out.push(part);
-  }
-  run.passes.push(out);
-  if (run.passes.length > PINGS) run.passes.shift();
-
-  stepScanners(run.scanners, W, H);
-  run.scanners = run.scanners.filter((s) => --s.life > 0);
-  run.layers = run.layers.filter((layer) => --layer.life > 0);
-  const cap = floor(Math.sqrt(floor(W / 16) * floor(H / 16)) * 0.4);
-  if (run.scanners.length < cap && life() < 0.14) run.scanners.push(...spawnScanners(life, W, H));
-  if (run.layers.length < 4 && life() < 0.1) {
-    const layer = spawnLayer(life, W, H);
-    layer.poly = toMap(layer.pts, H);
-    run.layers.push(layer);
-  }
-
-  const motion = motionBytes(run.layers, run.scanners, W, H);
-  const polys = chuteGpu.ping(motion, run.layers.map((layer) => layer.poly), W, H);
-  run.layers.forEach((layer, i) => {
-    layer.poly = polys[i];
-  });
-};
-
-const canvas = document.getElementById('marfa-live');
-const ctx = canvas.getContext('2d');
-
-const render = () => {
-  const dpr = FORMAT ? 1 : min(2, window.devicePixelRatio || 1);
-  const d = displaySize();
-  const vw = d.w;
-  const vh = d.h;
-  if (canvas.width !== floor(vw * dpr) || canvas.height !== floor(vh * dpr)) {
-    canvas.width = floor(vw * dpr);
-    canvas.height = floor(vh * dpr);
-  }
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  ctx.fillStyle = '#fff';
-  ctx.fillRect(0, 0, vw, vh);
-  const margin = 28;
-  const sizeW = ART.w + ART.x * 2;
-  const sizeH = ART.h + ART.x * 2;
-  const scale = min((vw - margin * 2) / sizeW, (vh - margin * 2) / sizeH);
-  const ox = (vw - sizeW * scale) / 2;
-  const oy = (vh - sizeH * scale) / 2;
-  ctx.save();
-  ctx.translate(ox, oy + (ART.x - ART.y) * scale);
-  ctx.scale(scale, scale);
-  ctx.strokeStyle = INK;
-  ctx.lineJoin = 'miter';
-  ctx.lineCap = 'square';
-  ctx.lineWidth = 1.05;
-  const paths = [SQUARE];
-  if (run) for (const out of run.passes) for (const pts of out) paths.push({ closed: false, pts });
-  for (const path of paths) {
-    ctx.beginPath();
-    ctx.moveTo(path.pts[0][0], path.pts[0][1]);
-    for (let i = 1; i < path.pts.length; i++) ctx.lineTo(path.pts[i][0], path.pts[i][1]);
-    if (path.closed) ctx.closePath();
-    ctx.stroke();
-  }
-  ctx.restore();
-};
-
-let liveLoop = true;
-
-function frame() {
-  if (!liveLoop) return;
-  pass();
-  render();
-  requestAnimationFrame(frame);
-}
-
-startRun(ACTIVE_SEED);
-requestAnimationFrame(frame);
+  var hero = document.getElementById('field');
+  if (hero) field(hero, { gap: 14, maxRods: 110, minLen: 0.28, maxLen: 0.62, top: 0, rodW: 2.2, bg: '#0E1822' });
+  var concept = document.getElementById('concept');
+  if (concept) field(concept, { gap: 9, maxRods: 70, minLen: 0.32, maxLen: 0.7, top: 18, rodW: 1.8, bg: '#152230' });
 })();
 </script>
 </body>
