@@ -101,6 +101,8 @@ section { padding: 96px 0; }
 .work .thumb img { width: 100%; height: 100%; object-fit: cover; }
 .work .thumb .ph { position: absolute; inset: 0; }
 .work .live-thumb { isolation: isolate; }
+.work .thumb iframe.lazy-live { opacity: 0; transition: opacity .6s ease; }
+.work .thumb iframe.lazy-live.ready { opacity: 1; }
 .work .thumb iframe.live-art { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; border: 0; background: #fff; pointer-events: none; }
 .work .live-thumb { cursor: pointer; }
 .work .live-thumb:fullscreen { aspect-ratio: auto; width: 100%; height: 100%; border: 0; cursor: default; background: #fff; }
@@ -250,8 +252,8 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
     <div class="series">
       <!-- Replace each .ph div with <img src="/img/…webp" alt="…" loading="lazy" width="800" height="600"> when stills are ready -->
       <article class="work"><div class="thumb live-thumb" id="il-thumb" role="button" tabindex="0" aria-label="Invisible Layer — live artwork. Click for full screen."><iframe class="live-art" id="il-frame" src="/sketches/invisible-layer/invisible-layer-august-29-2026.html" title="Invisible Layer — live artwork" loading="lazy" allow="fullscreen"></iframe><span class="live-tag">Live &middot; click for full screen</span><button type="button" class="live-close" id="il-close">Close &times;</button></div><h3><em>Invisible Layer</em></h3><p class="meta">Lobbies · Immersive Environments</p><p>Using the computer's "Invisible Layer" to translate RGB to XYZ.</p></article>
-      <a class="work" href="/sketches/bloom/bloom-four-walls.html"><div class="thumb"><div class="ph ph-bl"></div></div><h3><em>Bloom / Release</em></h3><p class="meta">Projection room · piano</p><p>Growth, full bloom, then release across four walls. View live →</p></a>
-      <a class="work" href="/installations/surrender-machines.html"><div class="thumb"><div class="ph ph-sm"></div></div><h3><em>Surrender Machines</em></h3><p class="meta">LED wall · interactive</p><p>A machine driven by anger, ego and attachment. View live →</p></a>
+      <a class="work" href="/sketches/bloom/bloom-four-walls.html"><div class="thumb"><div class="ph ph-bl"></div><iframe class="live-art lazy-live" data-src="/sketches/bloom/bloom-four-walls.html?embed=1" data-silence="1" title="Bloom / Release — live preview" tabindex="-1" aria-hidden="true"></iframe></div><h3><em>Bloom / Release</em></h3><p class="meta">Projection room · piano</p><p>Growth, full bloom, then release across four walls. View live →</p></a>
+      <a class="work" href="/installations/surrender-machines.html"><div class="thumb"><div class="ph ph-sm"></div><iframe class="live-art lazy-live" data-src="/installations/surrender-machines.html?embed=1" title="Surrender Machines — live preview" tabindex="-1" aria-hidden="true"></iframe></div><h3><em>Surrender Machines</em></h3><p class="meta">LED wall · interactive</p><p>A machine driven by anger, ego and attachment. View live →</p></a>
       <article class="work"><div class="thumb"><div class="ph ph-ce"></div></div><h3><em>Centered</em></h3><p class="meta">Waiting rooms</p><p>Quiet and meditative, for rooms where people wait.</p></article>
       <article class="work"><div class="thumb"><div class="ph ph-af"></div></div><h3><em>Artificial Flowers</em></h3><p class="meta">Healthcare · hospitality</p><p>Growth, bloom and color for warm public rooms.</p></article>
       <article class="work"><div class="thumb"><div class="ph ph-wm"></div></div><h3><em>Witness Mirror</em></h3><p class="meta">Civic · memorial</p><p>Presence and reflection — a work about being seen.</p></article>
@@ -571,6 +573,32 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
         d.addEventListener('keydown', function (e) { if (e.key === 'Escape') exit(); });
       } catch (e) {}
     });
+  })();
+
+  /* Live previews inside linked cards (Bloom / Release, Surrender Machines). The card link stays the click target.
+     Each preview loads only near the viewport and unloads when far away, so few WebGL pieces run at once. */
+  (function () {
+    var frames = [].slice.call(document.querySelectorAll('iframe.lazy-live'));
+    if (!frames.length) return;
+    function silence(f) {
+      /* A preview should never make sound: suspend the piece's audio engine if it started one. */
+      function run() { try { f.contentWindow.eval("if (typeof actx !== 'undefined' && actx && actx.state === 'running') actx.suspend();"); } catch (e) {} }
+      run(); setTimeout(run, 1500); setTimeout(run, 4000);
+    }
+    function load(f) { if (f.getAttribute('src') !== f.getAttribute('data-src')) f.setAttribute('src', f.getAttribute('data-src')); }
+    function unload(f) { f.classList.remove('ready'); f.setAttribute('src', 'about:blank'); }
+    frames.forEach(function (f) {
+      f.addEventListener('load', function () {
+        if (f.getAttribute('src') !== f.getAttribute('data-src')) return;
+        f.classList.add('ready');
+        if (f.hasAttribute('data-silence')) silence(f);
+      });
+    });
+    if (!('IntersectionObserver' in window)) { frames.forEach(load); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) load(en.target); else if (en.target.getAttribute('src')) unload(en.target); });
+    }, { rootMargin: '200px 0px' });
+    frames.forEach(function (f) { io.observe(f); });
   })();
 
   var hero = document.getElementById('field');
