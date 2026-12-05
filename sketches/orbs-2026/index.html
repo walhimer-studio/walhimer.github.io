@@ -264,6 +264,18 @@
       object-fit: cover;
       background: var(--paper);
     }
+    /* live preview: the token page itself, shown once it has loaded */
+    .edition-grid a.cell iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--paper);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .edition-grid a.cell iframe.live { opacity: 1; }
     .edition-grid a.cell .cap {
       position: absolute;
       left: 0;
@@ -511,6 +523,28 @@
 
   const thumbUrl = (n) => './thumbs/' + pad2(n) + '.png';
 
+  const tokenUrl = (n) => './orbs-2026-' + n + '.html';
+
+  // live tiles load only while on screen and are unloaded when scrolled away
+  const liveObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          const frame = entries[i].target.querySelector('iframe');
+          if (!frame) continue;
+          if (entries[i].isIntersecting) {
+            if (frame.dataset.state !== 'on') {
+              frame.dataset.state = 'on';
+              frame.src = frame.dataset.src;
+            }
+          } else if (frame.dataset.state === 'on') {
+            frame.dataset.state = 'off';
+            frame.classList.remove('live');
+            frame.src = 'about:blank';
+          }
+        }
+      }, { threshold: 0.1 })
+    : null;
+
   const hubUrl = (n) => {
     const path = location.pathname.replace(/\/?$/, '/');
     return path + '?n=' + n;
@@ -566,8 +600,28 @@
     cap.className = 'cap';
     cap.innerHTML =
       '<span class="num">' + n + '</span><span class="mark">' + (BUY_URL[n] ? 'Buy' : '') + '</span>';
+    const frame = document.createElement('iframe');
+    frame.setAttribute('title', 'Orb ' + n + ' live preview');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.setAttribute('tabindex', '-1');
+    frame.setAttribute('scrolling', 'no');
+    frame.dataset.src = tokenUrl(n);
+    frame.dataset.state = 'off';
+    frame.addEventListener('load', () => {
+      if (frame.dataset.state !== 'on') return;
+      try {
+        // hide the piece's own labels inside the small tile; the artwork is untouched
+        const d = frame.contentDocument;
+        const s = d.createElement('style');
+        s.textContent = '#hint,#seed-hud,#lifebar-wrap{display:none!important}';
+        d.head.appendChild(s);
+      } catch (_) {}
+      frame.classList.add('live');
+    });
     a.appendChild(img);
+    a.appendChild(frame);
     a.appendChild(cap);
+    if (liveObserver) liveObserver.observe(a);
     a.addEventListener('click', () => applyOrb(n, true));
     li.appendChild(a);
     frag.appendChild(li);
