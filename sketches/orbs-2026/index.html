@@ -222,10 +222,26 @@
       padding: 0;
     }
     .edition-grid li {
+      position: relative;
       margin: 0;
       min-width: 0;
       grid-column: span 2;
     }
+    .edition-grid a.view-link {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 2;
+      padding: 3px 7px;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(243, 239, 230, 0.92);
+      border: 1px solid var(--ink);
+    }
+    .edition-grid a.view-link:hover { background: var(--ink); color: var(--cream); text-decoration: none; }
     @media (max-width: 900px) {
       .edition-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
       .edition-grid li { grid-column: span 2; }
@@ -407,7 +423,6 @@
     <div class="links">
       <a href="/orbs-2026/" class="active">Orbs 2026</a>
       <a href="#view">View</a>
-      <a href="#stickers">Stickers</a>
       <a href="/catalog/">Catalog</a>
       <a href="/contact.html">Contact</a>
     </div>
@@ -427,47 +442,14 @@
         </p>
       </div>
 
-      <section class="panel" aria-labelledby="open-heading">
-        <h2 id="open-heading">Your Orb</h2>
-        <p class="hint">Enter the number on your print (1–15). Sticker links land here with your number already set.</p>
-        <form id="card-form" class="row" autocomplete="off">
-          <label class="card-label" for="card">Orb</label>
-          <input id="card" name="card" inputmode="numeric" maxlength="2" pattern="[0-9]*" value="1" aria-describedby="card-status" />
-          <span class="slash">/ 15</span>
-          <div class="actions">
-            <button type="submit" class="btn" id="open-btn">Open your piece</button>
-            <a class="btn secondary" id="buy-btn" href="#" aria-disabled="true">Acquire on Transient</a>
-          </div>
-        </form>
-        <p class="status" id="card-status" role="status"></p>
-      </section>
     </div>
 
     <section class="view" id="view" aria-labelledby="view-heading">
       <h2 id="view-heading">View · 15</h2>
       <p class="hint">
-        The Orb number is the seed. Click a still to open it. Buy appears when a Transient listing is set.
+        The Orb number is the seed. Click an artwork to acquire it on Transient Labs once it is listed; until then it opens the piece. View opens the live piece.
       </p>
       <ol class="edition-grid" id="edition-grid"></ol>
-    </section>
-
-    <section class="versions" aria-labelledby="versions-heading">
-      <h2 id="versions-heading">Your Orb</h2>
-      <ul>
-        <li>
-          <span class="name">Screen</span>
-          <span class="desc">Living piece, square, sixty seconds</span>
-          <a id="link-screen" href="./orbs-2026.html?format=square&amp;seconds=60&amp;seed=1">Open piece</a>
-        </li>
-      </ul>
-    </section>
-
-    <section class="tags" id="stickers" aria-labelledby="tags-heading">
-      <h2 id="tags-heading">Sticker links · NTAG213</h2>
-      <p class="hint">
-        Write one of these onto each sticker as a URL record. Tap Test to open the link as a phone would, before you lock any sticker.
-      </p>
-      <ol id="tag-list"></ol>
     </section>
 
     <footer class="page">
@@ -487,7 +469,6 @@
  */
 (function () {
   const ORB_MAX = 15;
-  const TAG_BASE = 'https://mark-walhimer.com/orbs-2026/?n=';
 
   /** Transient Labs token pages — add as you mint. */
   const BUY_URL = {
@@ -496,14 +477,7 @@
     11: null, 12: null, 13: null, 14: null, 15: null,
   };
 
-  const cardInput = document.getElementById('card');
-  const form = document.getElementById('card-form');
-  const statusEl = document.getElementById('card-status');
-  const buyBtn = document.getElementById('buy-btn');
   const gridEl = document.getElementById('edition-grid');
-  const linkScreen = document.getElementById('link-screen');
-  const tagList = document.getElementById('tag-list');
-
   const pad2 = (n) => String(n).padStart(2, '0');
 
   const clampOrb = (raw) => {
@@ -545,24 +519,6 @@
       }, { threshold: 0.1 })
     : null;
 
-  const hubUrl = (n) => {
-    const path = location.pathname.replace(/\/?$/, '/');
-    return path + '?n=' + n;
-  };
-
-  const setBuy = (n) => {
-    const href = BUY_URL[n];
-    if (href) {
-      buyBtn.href = href;
-      buyBtn.removeAttribute('aria-disabled');
-      statusEl.textContent = 'Orb ' + n + '/15 · digital edition available';
-    } else {
-      buyBtn.href = '#';
-      buyBtn.setAttribute('aria-disabled', 'true');
-      statusEl.textContent = 'Orb ' + n + '/15 · Transient listing added here as each Orb mints';
-    }
-  };
-
   const highlightGrid = (n) => {
     const cells = gridEl.querySelectorAll('a.cell');
     for (let i = 0; i < cells.length; i++) {
@@ -572,13 +528,9 @@
     }
   };
 
-  const applyOrb = (n, pushUrl) => {
+  const applyOrb = (n) => {
     const orb = clampOrb(n);
-    cardInput.value = String(orb);
-    setBuy(orb);
     highlightGrid(orb);
-    if (linkScreen) linkScreen.href = pieceUrl(orb);
-    if (pushUrl) history.replaceState(null, '', hubUrl(orb));
     return orb;
   };
 
@@ -586,9 +538,16 @@
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.className = 'cell' + (BUY_URL[n] ? ' has-buy' : '');
-    a.href = pieceUrl(n);
+    // listed on Transient: the artwork goes to purchase (new tab); otherwise it opens the piece
+    if (BUY_URL[n]) {
+      a.href = BUY_URL[n];
+      a.target = '_blank';
+      a.rel = 'noopener';
+    } else {
+      a.href = pieceUrl(n);
+    }
     a.setAttribute('data-n', String(n));
-    a.setAttribute('title', 'Orb ' + n + '/15 · seed ' + n);
+    a.setAttribute('title', 'Orb ' + n + '/15 · seed ' + n + (BUY_URL[n] ? ' · acquire on Transient' : ''));
     const img = document.createElement('img');
     img.src = thumbUrl(n);
     img.alt = 'Orb ' + n + ' artwork';
@@ -622,8 +581,13 @@
     a.appendChild(frame);
     a.appendChild(cap);
     if (liveObserver) liveObserver.observe(a);
-    a.addEventListener('click', () => applyOrb(n, true));
+    const view = document.createElement('a');
+    view.className = 'view-link';
+    view.href = pieceUrl(n);
+    view.textContent = 'View';
+    view.setAttribute('aria-label', 'View Orb ' + n + ' live');
     li.appendChild(a);
+    li.appendChild(view);
     frag.appendChild(li);
   };
 
@@ -633,53 +597,21 @@
     gridEl.appendChild(frag);
   };
 
-  const buildTags = () => {
-    const frag = document.createDocumentFragment();
-    for (let n = 1; n <= ORB_MAX; n++) {
-      const li = document.createElement('li');
-      const num = document.createElement('span');
-      num.className = 'n';
-      num.textContent = String(n);
-      const code = document.createElement('code');
-      code.textContent = TAG_BASE + n;
-      const copy = document.createElement('button');
-      copy.type = 'button';
-      copy.textContent = 'Copy';
-      copy.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(TAG_BASE + n);
-          copy.textContent = 'Copied';
-        } catch (_) {
-          copy.textContent = 'Select + copy';
-        }
-        setTimeout(() => { copy.textContent = 'Copy'; }, 1400);
-      });
-      const test = document.createElement('a');
-      test.href = hubUrl(n);
-      test.textContent = 'Test';
-      li.appendChild(num);
-      li.appendChild(code);
-      li.appendChild(copy);
-      li.appendChild(test);
-      frag.appendChild(li);
-    }
-    tagList.appendChild(frag);
-  };
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const orb = applyOrb(cardInput.value, true);
-    location.href = pieceUrl(orb);
-  });
-
-  cardInput.addEventListener('change', () => applyOrb(cardInput.value, true));
-
   buildGrid();
-  buildTags();
 
+  // sticker / share link ?n=7 — scroll to that Orb and highlight it
   const q = new URLSearchParams(location.search);
-  const raw = q.get('n') || q.get('card') || '1';
-  applyOrb(raw, false);
+  const raw = q.get('n') || q.get('card');
+  if (raw) {
+    const orb = applyOrb(raw);
+    const cell = gridEl.querySelector('a.cell[data-n="' + orb + '"]');
+    if (cell) {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      const jump = () => cell.scrollIntoView({ block: 'center' });
+      requestAnimationFrame(jump);
+      window.addEventListener('load', () => setTimeout(jump, 50));
+    }
+  }
 })();
 
   </script>
