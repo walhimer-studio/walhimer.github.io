@@ -7,7 +7,7 @@ Source of truth for [mark-walhimer.com/available/](https://mark-walhimer.com/ava
 **video:** short muted web preview only (`media/*-preview.mp4`) — not masters  
 **buyUrl:** Objkt, Blackdove, Transient Labs, or Shopify (one checkout per work — live on site, buy off-site)
 
-Updated: 2026-10-11
+Updated: 2026-12-04
 
 ### Launch pages → Available (standing rule)
 
@@ -22,6 +22,7 @@ Every public launch hub (`/{name}/` redirect → matching series folder under th
 
 ## Series
 
+- Orbs 2026
 - Marfa 2026
 - Saudade
 - Artificial Flowers
@@ -48,6 +49,16 @@ Every public launch hub (`/{name}/` redirect → matching series folder under th
 ---
 
 ## Available (grid, newest first)
+
+### Orbs 2026 · 2026-12-04
+- **id:** `orbs-2026`
+- **series:** Orbs 2026
+- **medium:** Interactive HTML / p5.js WebGL · GLSL · Base (Transient Labs)
+- **status:** available
+- **video:** none
+- **liveUrl:** https://mark-walhimer.com/orbs-2026/
+- **buyUrl:** null — paste Transient listing URL when token sales go live
+- **notes:** 15 breathing orbs, 60 s loop, 15 × 1/1 (Orb n = seed n). Each token is the live HTML artwork with its seed fixed. Hub opens Orb n; NFC sticker links to `?n=N`.
 
 ### Invisible Layer — Marfa 2026 · 2026-10-11
 - **id:** `marfa-2026-invisible-layer`

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-01",
+  "updated": "2026-12-04",
   "profile": "Walhimer Studio unified catalog. Canonical rows are works[]. Sketch series order comes from sketches/index.html (fallback; catalog-work SERIES empty) on refresh; installation HTML is merged from works[] and installations/*.html. Soundscape list is derived from works, not stored separately.",
   "canonical_base": "https://mark-walhimer.com",
   "works": [
@@ -42,8 +42,8 @@
           "Web Audio"
         ],
         "sketch": {
-          "series": "Node Occupy 2026",
-          "file": "node-occupy-2026/index.html"
+          "series": "Orbs 2026",
+          "file": "orbs-2026/index.html"
         },
         "surfaces": [
           "installation",
@@ -53,12 +53,23 @@
       "artifacts": {
         "sketch_entry": {
           "repo_paths": [
-            "sketches/node-occupy-2026/index.html",
-            "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-occupy.html",
-            "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-occupy.txt",
-            "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-seed3235151222-60fps-30s-1-1-1-20s.png",
-            "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-seed3235151222-60fps-30s-1-1-2-20s.png",
-            "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-seed3235151222-60fps-30s-4-1-20s.png"
+            "sketches/orbs-2026/index.html",
+            "sketches/orbs-2026/orbs-2026-1.html",
+            "sketches/orbs-2026/orbs-2026-10.html",
+            "sketches/orbs-2026/orbs-2026-11.html",
+            "sketches/orbs-2026/orbs-2026-12.html",
+            "sketches/orbs-2026/orbs-2026-13.html",
+            "sketches/orbs-2026/orbs-2026-14.html",
+            "sketches/orbs-2026/orbs-2026-15.html",
+            "sketches/orbs-2026/orbs-2026-2.html",
+            "sketches/orbs-2026/orbs-2026-3.html",
+            "sketches/orbs-2026/orbs-2026-4.html",
+            "sketches/orbs-2026/orbs-2026-5.html",
+            "sketches/orbs-2026/orbs-2026-6.html",
+            "sketches/orbs-2026/orbs-2026-7.html",
+            "sketches/orbs-2026/orbs-2026-8.html",
+            "sketches/orbs-2026/orbs-2026-9.html",
+            "sketches/orbs-2026/orbs-2026.html"
           ],
           "external_urls": []
         },
@@ -678,6 +689,837 @@
       }
     },
     {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-15",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-15",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-15",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000403"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-15",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-15",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-15.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-15.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-14",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-14",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-14",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000404"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-14",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-14",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-14.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-14.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-13",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-13",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-13",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000405"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-13",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-13",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-13.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-13.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-12",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-12",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-12",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000406"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-12",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-12",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-12.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-12.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-11",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-11",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-11",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000407"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-11",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-11",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-11.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-11.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-10",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-10",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-10",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000408"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-10",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-10",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-10.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-10.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-9",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-9",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-9",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000409"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-9",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-9",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-9.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-9.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-8",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-8",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-8",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000410"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-8",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-8",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-8.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-8.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-7",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-7",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-7",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000411"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-7",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-7",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-7.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-7.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-6",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-6",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-6",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000412"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-6",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-6",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-6.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-6.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-5",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-5",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-5",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000413"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-5",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-5",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-5.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-5.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-4",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-4",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-4",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000414"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-4",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-4",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-4.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-4.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-3",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-3",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-3",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000415"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-3",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-3",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-3.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-3.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-2",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-2",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-2",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000416"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-2",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-2",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-2.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-2.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-1",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026-1",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026-1",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000417"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026-1",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026-1",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026-1.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/orbs-2026/orbs-2026-1.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026",
+      "dublin_core": {
+        "title": "orbs-2026/orbs-2026",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:orbs-2026-orbs-2026",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000418"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-orbs-2026-orbs-2026",
+        "type": "HumanMadeObject",
+        "_label": "orbs-2026/orbs-2026",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "orbs-2026/orbs-2026.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/js/p5-1.11.3.min.js",
+          "sketches/orbs-2026/orbs-2026.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Orbs 2026:catalog-orbs-2026-readme",
+      "dublin_core": {
+        "title": "../catalog/orbs-2026/README.md",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Orbs 2026:catalog-orbs-2026-readme",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000419"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Orbs 2026-catalog-orbs-2026-readme",
+        "type": "HumanMadeObject",
+        "_label": "../catalog/orbs-2026/README.md",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Orbs 2026",
+          "file": "../catalog/orbs-2026/README.md"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "catalog/orbs-2026/README.md"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Node Occupy 2026:node-occupy-2026-mark-walhimer-curved-marks-node-occupy",
+      "dublin_core": {
+        "title": "node-occupy-2026/mark-walhimer-curved-marks-node-occupy",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Node Occupy 2026:node-occupy-2026-mark-walhimer-curved-marks-node-occupy",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000394"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Node Occupy 2026-node-occupy-2026-mark-walhimer-curved-marks-node-occupy",
+        "type": "HumanMadeObject",
+        "_label": "node-occupy-2026/mark-walhimer-curved-marks-node-occupy",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Node Occupy 2026",
+          "file": "node-occupy-2026/mark-walhimer-curved-marks-node-occupy.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-occupy.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Node Occupy 2026:node-occupy-2026-index",
+      "dublin_core": {
+        "title": "tezos-early-works/index",
+        "creator": "Mark Walhimer",
+        "date": "2026",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Tezos / Objkt — archive:index",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000008"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Tezos / Objkt — archive-index",
+        "type": "HumanMadeObject",
+        "_label": "tezos-early-works/index",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Node Occupy 2026",
+          "file": "node-occupy-2026/index.html"
+        },
+        "tech": [
+          "Three.js",
+          "WebGL2",
+          "Web Audio"
+        ],
+        "installation": {
+          "homepage": true
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/node-occupy-2026/index.html",
+          "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-occupy.html",
+          "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-occupy.txt",
+          "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-seed3235151222-60fps-30s-1-1-1-20s.png",
+          "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-seed3235151222-60fps-30s-1-1-2-20s.png",
+          "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-seed3235151222-60fps-30s-4-1-20s.png"
+        ],
+        "external_urls": []
+      }
+    },
+    {
       "id": "urn:walhimer:sketch:Node Occupy 2026:node-occupy-2026-mark-walhimer-curved-marks-node-seed3235151222-60fps-30s-4-1-20s",
       "dublin_core": {
         "title": "node-occupy-2026/mark-walhimer-curved-marks-node-seed3235151222-60fps-30s-4-1-20s.png",
@@ -802,49 +1644,6 @@
       "artifacts": {
         "repo_paths": [
           "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-seed3235151222-60fps-30s-1-1-1-20s.png"
-        ],
-        "external_urls": []
-      }
-    },
-    {
-      "id": "urn:walhimer:sketch:Node Occupy 2026:node-occupy-2026-mark-walhimer-curved-marks-node-occupy",
-      "dublin_core": {
-        "title": "node-occupy-2026/mark-walhimer-curved-marks-node-occupy",
-        "creator": "Mark Walhimer",
-        "date": "",
-        "description": "",
-        "identifier": "urn:walhimer:sketch:Node Occupy 2026:node-occupy-2026-mark-walhimer-curved-marks-node-occupy",
-        "type": "InteractiveResource",
-        "format": "text/html",
-        "language": "en",
-        "relation": "",
-        "catalog_number": "WS-000394"
-      },
-      "linked_art": {
-        "@context": "https://linked.art/ns/v1/linked-art.json",
-        "id": "https://mark-walhimer.com/#work/Node Occupy 2026-node-occupy-2026-mark-walhimer-curved-marks-node-occupy",
-        "type": "HumanMadeObject",
-        "_label": "node-occupy-2026/mark-walhimer-curved-marks-node-occupy",
-        "classified_as": [
-          {
-            "id": "http://vocab.getty.edu/aat/300375748",
-            "type": "Type",
-            "_label": "digital art"
-          }
-        ]
-      },
-      "site": {
-        "surfaces": [
-          "sketch"
-        ],
-        "sketch": {
-          "series": "Node Occupy 2026",
-          "file": "node-occupy-2026/mark-walhimer-curved-marks-node-occupy.html"
-        }
-      },
-      "artifacts": {
-        "repo_paths": [
-          "sketches/node-occupy-2026/mark-walhimer-curved-marks-node-occupy.html"
         ],
         "external_urls": []
       }
@@ -2836,6 +3635,49 @@
       }
     },
     {
+      "id": "urn:walhimer:sketch:Bloom:bloom-seeded-flower-v5-copy",
+      "dublin_core": {
+        "title": "bloom/seeded-flower-v5-copy",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Bloom:bloom-seeded-flower-v5-copy",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000402"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Bloom-bloom-seeded-flower-v5-copy",
+        "type": "HumanMadeObject",
+        "_label": "bloom/seeded-flower-v5-copy",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Bloom",
+          "file": "bloom/seeded-flower-v5-copy.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/bloom/seeded-flower-v5-copy.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
       "id": "urn:walhimer:sketch:Bloom:bloom-index",
       "dublin_core": {
         "title": "tezos-early-works/index",
@@ -2949,49 +3791,6 @@
       "artifacts": {
         "repo_paths": [
           "catalog/bloom/seeded-flower-v5-copy.md"
-        ],
-        "external_urls": []
-      }
-    },
-    {
-      "id": "urn:walhimer:sketch:Bloom:bloom-seeded-flower-v5-copy",
-      "dublin_core": {
-        "title": "bloom/seeded-flower-v5-copy",
-        "creator": "Mark Walhimer",
-        "date": "",
-        "description": "",
-        "identifier": "urn:walhimer:sketch:Bloom:bloom-seeded-flower-v5-copy",
-        "type": "InteractiveResource",
-        "format": "text/html",
-        "language": "en",
-        "relation": "",
-        "catalog_number": "WS-000402"
-      },
-      "linked_art": {
-        "@context": "https://linked.art/ns/v1/linked-art.json",
-        "id": "https://mark-walhimer.com/#work/Bloom-bloom-seeded-flower-v5-copy",
-        "type": "HumanMadeObject",
-        "_label": "bloom/seeded-flower-v5-copy",
-        "classified_as": [
-          {
-            "id": "http://vocab.getty.edu/aat/300375748",
-            "type": "Type",
-            "_label": "digital art"
-          }
-        ]
-      },
-      "site": {
-        "surfaces": [
-          "sketch"
-        ],
-        "sketch": {
-          "series": "Bloom",
-          "file": "bloom/seeded-flower-v5-copy.html"
-        }
-      },
-      "artifacts": {
-        "repo_paths": [
-          "sketches/bloom/seeded-flower-v5-copy.html"
         ],
         "external_urls": []
       }

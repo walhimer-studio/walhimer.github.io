@@ -1,7 +1,8 @@
 {
-  "updated": "2026-10-11",
+  "updated": "2026-12-04",
   "note": "Source of truth. Grid videos = short muted web previews only (not masters). date = YYYY-MM-DD. buyUrl = Objkt, Blackdove, Transient Labs, or Shopify. Launch hubs (/{name}/) get an Available row the day they ship — liveUrl = hub; buyUrl when marketplace listing exists.",
   "series": [
+    "Orbs 2026",
     "Marfa 2026",
     "Saudade",
     "Artificial Flowers",
@@ -13,6 +14,22 @@
     "Machine Aesthetic"
   ],
   "works": [
+    {
+      "id": "orbs-2026",
+      "title": "Orbs 2026",
+      "series": "Orbs 2026",
+      "medium": "Interactive HTML / p5.js WebGL · GLSL · Base / Transient Labs",
+      "format": "Launch hub · NFC stickers · 15 seeded 1/1s",
+      "status": "available",
+      "date": "2026-12-04",
+      "price": "TBA · Transient Labs",
+      "edition": "15 × 1/1 (Orb n = seed n)",
+      "notes": "15 breathing orbs, 60 s loop. Each token is the live HTML artwork with its seed fixed. View live opens the hub (Orb n = seed n). Paste buyUrl when the Transient listing is public.",
+      "buyUrl": null,
+      "liveUrl": "https://mark-walhimer.com/orbs-2026/",
+      "video": null,
+      "image": null
+    },
     {
       "id": "marfa-2026-invisible-layer",
       "title": "Invisible Layer — Marfa 2026",

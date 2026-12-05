@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TVXX0YPGCN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-TVXX0YPGCN');
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Orbs 2026 — Mark Walhimer</title>
+  <meta name="description" content="Orbs, 2026 — Mark Walhimer. Fifteen breathing orbs, each its own seed. Tap the sticker to open your Orb. Optional digital edition on Transient Labs." />
+  <link rel="canonical" href="https://mark-walhimer.com/orbs-2026/" />
+  <meta property="og:title" content="Orbs 2026 — Mark Walhimer" />
+  <meta property="og:description" content="Orb 1/15 to 15/15. Tap to open your piece. Optional acquire on Transient Labs." />
+  <meta property="og:url" content="https://mark-walhimer.com/orbs-2026/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f3efe6" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --ink: #0044ff;
+      --cream: #f3efe6;
+      --line: #c8c0b0;
+      --paper: #ffffff;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--cream); color: var(--ink); }
+    body {
+      font-family: var(--mono);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--ink); }
+    a:hover { text-decoration: underline; }
+
+    nav.site {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 52px;
+      padding: 0 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--cream);
+    }
+    nav.site .brand {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    nav.site .brand:hover { text-decoration: none; opacity: 0.8; }
+    nav.site .links {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+    nav.site .links a {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      opacity: 0.7;
+    }
+    nav.site .links a:hover,
+    nav.site .links a.active { opacity: 1; text-decoration: none; }
+
+    main {
+      max-width: none;
+      margin: 0;
+      padding: 40px 12px 80px;
+    }
+    .intro {
+      max-width: 40em;
+      margin: 0 auto 36px;
+      padding: 0 8px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .lead {
+      margin: 0 0 28px;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+    .story {
+      margin: 0 0 36px;
+      color: var(--ink);
+      opacity: 0.85;
+    }
+    .story p { margin: 0 0 1em; }
+    .story p:last-child { margin-bottom: 0; }
+
+    .panel {
+      border: 1px solid var(--ink);
+      padding: 22px 20px;
+      margin: 0 0 36px;
+      background: var(--paper);
+    }
+    .panel h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .panel .hint {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--ink);
+      opacity: 0.75;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    label.card-label {
+      font-size: 12px;
+      color: var(--ink);
+    }
+    input#card {
+      font-family: var(--mono);
+      font-size: 16px;
+      width: 5ch;
+      padding: 8px 10px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      background: var(--paper);
+    }
+    .slash {
+      font-size: 14px;
+      color: var(--ink);
+      opacity: 0.7;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      width: 100%;
+    }
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .btn:hover { filter: brightness(1.08); text-decoration: none; }
+    .btn.secondary {
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .btn[aria-disabled="true"] {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ink);
+      opacity: 0.75;
+      min-height: 1.2em;
+    }
+
+    .view {
+      margin: 0 0 36px;
+    }
+    .view h2 {
+      margin: 0 0 8px;
+      padding: 0 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .view .hint {
+      margin: 0 0 16px;
+      padding: 0 8px;
+      font-size: 13px;
+      color: var(--ink);
+      opacity: 0.75;
+      max-width: 48em;
+    }
+    /* 10-col base: cells span 2 (5 per row) — 15 Orbs = three rows */
+    .edition-grid {
+      display: grid;
+      grid-template-columns: repeat(10, minmax(0, 1fr));
+      gap: 10px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .edition-grid li {
+      margin: 0;
+      min-width: 0;
+      grid-column: span 2;
+    }
+    @media (max-width: 900px) {
+      .edition-grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+      .edition-grid li { grid-column: span 2; }
+    }
+    @media (max-width: 640px) {
+      .edition-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+      .edition-grid li { grid-column: span 2; }
+    }
+    @media (max-width: 420px) {
+      .edition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .edition-grid li { grid-column: span 1; }
+    }
+    .edition-grid a.cell {
+      position: relative;
+      display: block;
+      aspect-ratio: 1;
+      border: 1px solid var(--ink);
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--paper);
+      overflow: hidden;
+    }
+    .edition-grid a.cell:hover {
+      outline: 2px solid var(--ink);
+      outline-offset: -1px;
+      text-decoration: none;
+    }
+    .edition-grid a.cell.is-active {
+      outline: 3px solid var(--ink);
+      outline-offset: -1px;
+    }
+    .edition-grid a.cell img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: var(--paper);
+    }
+    .edition-grid a.cell .cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      padding: 6px 8px;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      background: linear-gradient(transparent, rgba(243, 239, 230, 0.92));
+      color: var(--ink);
+    }
+    .edition-grid a.cell .num { font-weight: 600; }
+    .edition-grid a.cell .mark {
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+    .edition-grid a.cell .mark:not(:empty) { opacity: 1; }
+
+    .versions {
+      max-width: 40em;
+      margin: 0 auto;
+      padding: 0 8px;
+    }
+    .versions h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .versions .hint {
+      margin: 0 0 14px;
+      font-size: 13px;
+      opacity: 0.75;
+    }
+    .versions ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .versions li {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .versions li:last-child { border-bottom: 1px solid var(--line); }
+    .versions .name { font-weight: 600; min-width: 4.5em; }
+    .versions .desc { opacity: 0.8; flex: 1 1 12em; }
+    .versions a { font-size: 12px; }
+
+    .tags {
+      max-width: 40em;
+      margin: 36px auto 0;
+      padding: 0 8px;
+    }
+    .tags h2 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .tags .hint {
+      margin: 0 0 14px;
+      font-size: 13px;
+      opacity: 0.75;
+    }
+    .tags ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tags li {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      padding: 8px 0;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .tags li:last-child { border-bottom: 1px solid var(--line); }
+    .tags .n { font-weight: 600; min-width: 2.2em; }
+    .tags code {
+      flex: 1 1 18em;
+      word-break: break-all;
+      font-family: var(--mono);
+    }
+    .tags button {
+      appearance: none;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 10px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .tags button:hover { background: var(--ink); color: var(--cream); }
+    .tags a { font-size: 11px; }
+
+    footer.page {
+      max-width: 40em;
+      margin: 48px auto 0;
+      padding: 20px 8px 0;
+      border-top: 1px solid var(--line);
+      font-size: 11px;
+      color: var(--ink);
+      opacity: 0.75;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+    footer.page a { color: var(--ink); text-decoration: none; }
+    footer.page a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <nav class="site" aria-label="Site">
+    <a class="brand" href="/">Mark Walhimer</a>
+    <div class="links">
+      <a href="/orbs-2026/" class="active">Orbs 2026</a>
+      <a href="#view">View</a>
+      <a href="#stickers">Stickers</a>
+      <a href="/catalog/">Catalog</a>
+      <a href="/contact.html">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="intro">
+      <p class="eyebrow">Orbs · 2026</p>
+      <h1>Orbs</h1>
+      <p class="lead">
+        Fifteen orbs. Each one is its own seed, with its own colors, breathing slowly for sixty seconds.
+      </p>
+
+      <div class="story">
+        <p>
+          Orbs are numbered 1/15 to 15/15. Tap the sticker on your print to open your Orb. The digital edition is available on Transient Labs if you want to keep it.
+        </p>
+      </div>
+
+      <section class="panel" aria-labelledby="open-heading">
+        <h2 id="open-heading">Your Orb</h2>
+        <p class="hint">Enter the number on your print (1–15). Sticker links land here with your number already set.</p>
+        <form id="card-form" class="row" autocomplete="off">
+          <label class="card-label" for="card">Orb</label>
+          <input id="card" name="card" inputmode="numeric" maxlength="2" pattern="[0-9]*" value="1" aria-describedby="card-status" />
+          <span class="slash">/ 15</span>
+          <div class="actions">
+            <button type="submit" class="btn" id="open-btn">Open your piece</button>
+            <a class="btn secondary" id="buy-btn" href="#" aria-disabled="true">Acquire on Transient</a>
+          </div>
+        </form>
+        <p class="status" id="card-status" role="status"></p>
+      </section>
+    </div>
+
+    <section class="view" id="view" aria-labelledby="view-heading">
+      <h2 id="view-heading">View · 15</h2>
+      <p class="hint">
+        The Orb number is the seed. Click a still to open it. Buy appears when a Transient listing is set.
+      </p>
+      <ol class="edition-grid" id="edition-grid"></ol>
+    </section>
+
+    <section class="versions" aria-labelledby="versions-heading">
+      <h2 id="versions-heading">Your Orb</h2>
+      <ul>
+        <li>
+          <span class="name">Screen</span>
+          <span class="desc">Living piece, square, sixty seconds</span>
+          <a id="link-screen" href="./orbs-2026.html?format=square&amp;seconds=60&amp;seed=1">Open piece</a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="tags" id="stickers" aria-labelledby="tags-heading">
+      <h2 id="tags-heading">Sticker links · NTAG213</h2>
+      <p class="hint">
+        Write one of these onto each sticker as a URL record. Tap Test to open the link as a phone would, before you lock any sticker.
+      </p>
+      <ol id="tag-list"></ol>
+    </section>
+
+    <footer class="page">
+      <span>Mark Walhimer</span>
+      <a href="https://www.instagram.com/markwalhimer/">Instagram</a>
+      <a href="https://x.com/WalhimerArt">X</a>
+      <a href="/catalog/">Catalog</a>
+      <a href="/contact.html">Contact</a>
+    </footer>
+  </main>
+
+  <script>
+/**
+ * Orbs 2026 hub — sticker / share URL: /orbs-2026/?n=7
+ * Orbs 1–15: Orb n = seed n.
+ * View stills: ./thumbs/NN.png
+ */
+(function () {
+  const ORB_MAX = 15;
+  const TAG_BASE = 'https://mark-walhimer.com/orbs-2026/?n=';
+
+  /** Transient Labs token pages — add as you mint. */
+  const BUY_URL = {
+    1: null, 2: null, 3: null, 4: null, 5: null,
+    6: null, 7: null, 8: null, 9: null, 10: null,
+    11: null, 12: null, 13: null, 14: null, 15: null,
+  };
+
+  const cardInput = document.getElementById('card');
+  const form = document.getElementById('card-form');
+  const statusEl = document.getElementById('card-status');
+  const buyBtn = document.getElementById('buy-btn');
+  const gridEl = document.getElementById('edition-grid');
+  const linkScreen = document.getElementById('link-screen');
+  const tagList = document.getElementById('tag-list');
+
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  const clampOrb = (raw) => {
+    const n = parseInt(String(raw).replace(/\D/g, ''), 10);
+    if (!Number.isFinite(n)) return 1;
+    return Math.min(ORB_MAX, Math.max(1, n));
+  };
+
+  const pieceUrl = (n) => {
+    const q = new URLSearchParams({
+      format: 'square',
+      seconds: '60',
+      seed: String(n),
+    });
+    return './orbs-2026.html?' + q.toString();
+  };
+
+  const thumbUrl = (n) => './thumbs/' + pad2(n) + '.png';
+
+  const hubUrl = (n) => {
+    const path = location.pathname.replace(/\/?$/, '/');
+    return path + '?n=' + n;
+  };
+
+  const setBuy = (n) => {
+    const href = BUY_URL[n];
+    if (href) {
+      buyBtn.href = href;
+      buyBtn.removeAttribute('aria-disabled');
+      statusEl.textContent = 'Orb ' + n + '/15 · digital edition available';
+    } else {
+      buyBtn.href = '#';
+      buyBtn.setAttribute('aria-disabled', 'true');
+      statusEl.textContent = 'Orb ' + n + '/15 · Transient listing added here as each Orb mints';
+    }
+  };
+
+  const highlightGrid = (n) => {
+    const cells = gridEl.querySelectorAll('a.cell');
+    for (let i = 0; i < cells.length; i++) {
+      const cell = cells[i];
+      const num = Number(cell.getAttribute('data-n'));
+      cell.classList.toggle('is-active', num === n);
+    }
+  };
+
+  const applyOrb = (n, pushUrl) => {
+    const orb = clampOrb(n);
+    cardInput.value = String(orb);
+    setBuy(orb);
+    highlightGrid(orb);
+    if (linkScreen) linkScreen.href = pieceUrl(orb);
+    if (pushUrl) history.replaceState(null, '', hubUrl(orb));
+    return orb;
+  };
+
+  const appendCell = (frag, n) => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.className = 'cell' + (BUY_URL[n] ? ' has-buy' : '');
+    a.href = pieceUrl(n);
+    a.setAttribute('data-n', String(n));
+    a.setAttribute('title', 'Orb ' + n + '/15 · seed ' + n);
+    const img = document.createElement('img');
+    img.src = thumbUrl(n);
+    img.alt = 'Orb ' + n + ' artwork';
+    img.loading = 'lazy';
+    img.width = 512;
+    img.height = 512;
+    img.addEventListener('error', () => { img.style.visibility = 'hidden'; });
+    const cap = document.createElement('span');
+    cap.className = 'cap';
+    cap.innerHTML =
+      '<span class="num">' + n + '</span><span class="mark">' + (BUY_URL[n] ? 'Buy' : '') + '</span>';
+    a.appendChild(img);
+    a.appendChild(cap);
+    a.addEventListener('click', () => applyOrb(n, true));
+    li.appendChild(a);
+    frag.appendChild(li);
+  };
+
+  const buildGrid = () => {
+    const frag = document.createDocumentFragment();
+    for (let n = 1; n <= ORB_MAX; n++) appendCell(frag, n);
+    gridEl.appendChild(frag);
+  };
+
+  const buildTags = () => {
+    const frag = document.createDocumentFragment();
+    for (let n = 1; n <= ORB_MAX; n++) {
+      const li = document.createElement('li');
+      const num = document.createElement('span');
+      num.className = 'n';
+      num.textContent = String(n);
+      const code = document.createElement('code');
+      code.textContent = TAG_BASE + n;
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.textContent = 'Copy';
+      copy.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(TAG_BASE + n);
+          copy.textContent = 'Copied';
+        } catch (_) {
+          copy.textContent = 'Select + copy';
+        }
+        setTimeout(() => { copy.textContent = 'Copy'; }, 1400);
+      });
+      const test = document.createElement('a');
+      test.href = hubUrl(n);
+      test.textContent = 'Test';
+      li.appendChild(num);
+      li.appendChild(code);
+      li.appendChild(copy);
+      li.appendChild(test);
+      frag.appendChild(li);
+    }
+    tagList.appendChild(frag);
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const orb = applyOrb(cardInput.value, true);
+    location.href = pieceUrl(orb);
+  });
+
+  cardInput.addEventListener('change', () => applyOrb(cardInput.value, true));
+
+  buildGrid();
+  buildTags();
+
+  const q = new URLSearchParams(location.search);
+  const raw = q.get('n') || q.get('card') || '1';
+  applyOrb(raw, false);
+})();
+
+  </script>
+</body>
+</html>

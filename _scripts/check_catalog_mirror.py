@@ -160,6 +160,7 @@ def check_series_paths(series: list[dict], catalog_names: set[str]) -> list[str]
 STAGED_ROOT_STUB_ALLOW = {
     "marfa-2026/index.html",
     "miami-2026/index.html",
+    "orbs-2026/index.html",
 }
 
 
