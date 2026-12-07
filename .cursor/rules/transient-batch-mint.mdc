@@ -1,0 +1,35 @@
+---
+description: Transient Labs series mint — one batch, all per-token metadata before minting
+alwaysApply: true
+---
+
+# Transient Labs: one batch, never per token
+
+**Incident (2026-12-06):** Orbs 2026 (15 tokens) was minted with filename titles and no
+attributes. The user then had to request attributes one seed at a time and pay an
+Update Metadata transaction per token. Marfa 2026 (100) went the same way by hand.
+This must not happen again.
+
+## Hard stops
+
+1. **Never** hand the user per-seed metadata one piece at a time. Prepare the whole series
+   in one pass, before anything is uploaded.
+2. **Never** let a series be minted before every draft has its final title, attributes,
+   and tags. After minting, each change is an on-chain transaction with gas, and
+   Update Metadata does not offer tags.
+3. **Never** assume token ID = piece number. Token IDs follow mint order. Map piece →
+   token by reading the token page titles after minting.
+
+## Required package (agent prepares, user uploads once)
+
+- One ERC-721 contract per series.
+- Files named for title and order: `001_Orb 1.html` + `001_Orb 1.png` (same name pairs the still).
+- HTML self-contained (`check_self_contained.py` passes); stills canvas-only, frame the user names.
+- Batch Upload JSON for the description box: per token title, description,
+  attributes (Seed, Colors, …), tags — values read from the piece's own code, not invented.
+- Exact JSON layout: Transient's CodePen (https://codepen.io/mpeyfuss/full/PwopMjv).
+  Until a confirmed sample is recorded in this rule, ask the user once for that sample — do not guess.
+
+## After mint
+
+- Read every token page; fill the hub's `BUY_URL` by piece number in one edit.

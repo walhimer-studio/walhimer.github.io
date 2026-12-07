@@ -471,10 +471,12 @@
   const ORB_MAX = 15;
 
   /** Transient Labs token pages — add as you mint. */
+  const TOKEN = 'https://www.transient.xyz/nfts/ethereum/0x5d0d446e0ad9cb9ac1814ea255081ab224578037/';
+  /** Orb n → its token. Token IDs follow mint order, not Orb number. */
   const BUY_URL = {
-    1: null, 2: null, 3: null, 4: null, 5: null,
-    6: null, 7: null, 8: null, 9: null, 10: null,
-    11: null, 12: null, 13: null, 14: null, 15: null,
+    1: TOKEN + '1', 2: TOKEN + '2', 3: TOKEN + '3', 4: TOKEN + '6', 5: TOKEN + '5',
+    6: TOKEN + '4', 7: TOKEN + '15', 8: TOKEN + '10', 9: TOKEN + '9', 10: TOKEN + '8',
+    11: TOKEN + '7', 12: TOKEN + '14', 13: TOKEN + '13', 14: TOKEN + '12', 15: TOKEN + '11',
   };
 
   const gridEl = document.getElementById('edition-grid');
