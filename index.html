@@ -87,6 +87,13 @@ section { padding: 96px 0; }
 .hero .ctas { display: flex; gap: 16px; flex-wrap: wrap; }
 .hero-tag { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; color: var(--on-dark-dim); margin-bottom: 18px; text-transform: uppercase; }
 
+/* available now */
+.available .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+.available p:not(.eyebrow) { color: var(--mid); margin-bottom: 28px; max-width: 32em; }
+.available .grid > a { justify-self: center; width: 100%; max-width: 420px; }
+.available img { width: 100%; height: auto; }
+@media (max-width: 860px) { .available .grid { grid-template-columns: 1fr; gap: 32px; } .available .grid > a { order: -1; max-width: 320px; } }
+
 /* story */
 .story .inner { max-width: 40em; }
 .story .tell { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.45; margin-bottom: 16px; }
@@ -229,6 +236,19 @@ footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
       <a class="btn btn-solid" href="#work">See the work</a>
       <a class="btn btn-line" href="#contact">Get in touch</a>
     </div>
+  </div>
+</section>
+
+<!-- AVAILABLE NOW -->
+<section class="available" id="available">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">Available now</p>
+      <h2>Orbs 2026</h2>
+      <p>Fifteen orbs, each its own seed, breathing slowly for sixty seconds. Record your own in landscape, portrait, or square 4K. Fifteen 1/1s, 0.015 ETH each.</p>
+      <a class="btn btn-solid" href="/orbs-2026/">See the Orbs</a>
+    </div>
+    <a href="/orbs-2026/" tabindex="-1" aria-hidden="true"><img src="/img/orbs-2026.jpg" alt="" width="800" height="800" loading="lazy"></a>
   </div>
 </section>
 
