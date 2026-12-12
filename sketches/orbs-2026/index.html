@@ -212,6 +212,7 @@
       opacity: 0.75;
       max-width: 48em;
     }
+    .view .actions { padding: 0 8px; margin-top: 0; margin-bottom: 20px; }
     /* 10-col base: cells span 2 (5 per row) — 15 Orbs = three rows */
     .edition-grid {
       display: grid;
@@ -449,6 +450,10 @@
       <p class="hint">
         The Orb number is the seed. Click an artwork to acquire it on Transient Labs once it is listed; until then it opens the piece. View opens the live piece.
       </p>
+      <p class="actions">
+        <button type="button" class="btn secondary" id="save-image">Save image</button>
+      </p>
+      <p class="status" id="save-status" hidden></p>
       <ol class="edition-grid" id="edition-grid"></ol>
     </section>
 
@@ -600,6 +605,160 @@
   };
 
   buildGrid();
+
+  // Save image draws the page from the stills. A screen capture of the live
+  // previews tears a line across the middle row.
+  const saveButton = document.getElementById('save-image');
+  const saveStatus = document.getElementById('save-status');
+
+  const loadStill = (n) => new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Orb ' + n + ' still did not load'));
+    img.src = './orbs-2026-' + n + '.png';
+  });
+
+  const savePageImage = async () => {
+    saveButton.setAttribute('aria-disabled', 'true');
+    saveStatus.hidden = false;
+    saveStatus.textContent = 'Making the image…';
+    try {
+      const stills = [];
+      for (let n = 1; n <= ORB_MAX; n++) stills.push(await loadStill(n));
+
+      const W = 3454;
+      const H = 3258;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+      const cream = '#f3efe6';
+      const ink = '#0044ff';
+      const line = '#c8c0b0';
+      const mono = 'ui-monospace, "SF Mono", Menlo, Consolas, monospace';
+      ctx.fillStyle = cream;
+      ctx.fillRect(0, 0, W, H);
+      ctx.textBaseline = 'top';
+
+      const fill = (size, color) => {
+        ctx.font = size + 'px ' + mono;
+        ctx.fillStyle = color;
+      };
+
+      ctx.strokeStyle = line;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, 104);
+      ctx.lineTo(W, 104);
+      ctx.stroke();
+      fill(30, ink);
+      ctx.fillText('Mark Walhimer', 32, 36);
+      fill(22, ink);
+      const nav = ['ORBS 2026', 'VIEW', 'CATALOG', 'CONTACT'];
+      let navX = W - 32;
+      for (let i = nav.length - 1; i >= 0; i--) {
+        navX -= ctx.measureText(nav[i]).width;
+        ctx.globalAlpha = i === 0 ? 1 : 0.7;
+        ctx.fillText(nav[i], navX, 40);
+        navX -= 36;
+      }
+      ctx.globalAlpha = 1;
+
+      const colX = Math.round((W - 1200) / 2) + 16;
+      fill(22, ink);
+      ctx.fillText('ORBS  ·  2026', colX, 196);
+      fill(70, ink);
+      ctx.fillText('Orbs', colX, 248);
+      fill(32, ink);
+      ctx.fillText('Fifteen orbs. Each one is its own seed, with its own', colX, 340);
+      ctx.fillText('colors, breathing slowly for sixty seconds.', colX, 382);
+      ctx.globalAlpha = 0.85;
+      fill(30, ink);
+      ctx.fillText('Orbs are numbered 1/15 to 15/15. The digital edition is', colX, 450);
+      ctx.fillText('available on Transient Labs if you want to keep it.', colX, 492);
+      ctx.globalAlpha = 1;
+
+      fill(32, ink);
+      ctx.fillText('View  ·  15', 40, 620);
+      ctx.globalAlpha = 0.75;
+      fill(26, ink);
+      ctx.fillText('The Orb number is the seed. Click an artwork to acquire it on Transient', 40, 668);
+      ctx.fillText('Labs once it is listed; until then it opens the piece. View opens the live', 40, 702);
+      ctx.fillText('piece.', 40, 736);
+      ctx.globalAlpha = 1;
+
+      const xs = [24, 710, 1394, 2080, 2766];
+      const xe = [688, 1372, 2058, 2744, 3428];
+      const ys = [892, 1576, 2262];
+      const ye = [1554, 2240, 2926];
+      for (let n = 1; n <= ORB_MAX; n++) {
+        const col = (n - 1) % 5;
+        const row = Math.floor((n - 1) / 5);
+        const x0 = xs[col];
+        const x1 = xe[col];
+        const y0 = ys[row];
+        const y1 = ye[row];
+        ctx.drawImage(stills[n - 1], x0 + 2, y0 + 2, x1 - x0 - 4, y1 - y0 - 4);
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x0 + 1, y0 + 1, x1 - x0 - 2, y1 - y0 - 2);
+        const fadeH = 72;
+        for (let k = 0; k < fadeH; k++) {
+          ctx.fillStyle = 'rgba(243, 239, 230, ' + ((k / (fadeH - 1)) * 0.92).toFixed(3) + ')';
+          ctx.fillRect(x0 + 2, y1 - fadeH + k, x1 - x0 - 4, 1);
+        }
+        fill(18, ink);
+        const badge = 'VIEW';
+        const bw = ctx.measureText(badge).width + 28;
+        const bx = x1 - 12 - bw;
+        const by = y0 + 12;
+        ctx.fillStyle = cream;
+        ctx.fillRect(bx, by, bw, 36);
+        ctx.strokeStyle = ink;
+        ctx.strokeRect(bx + 1, by + 1, bw - 2, 34);
+        fill(18, ink);
+        ctx.fillText(badge, bx + 14, by + 8);
+        fill(22, ink);
+        ctx.fillText(String(n), x0 + 16, y1 - 40);
+        fill(18, ink);
+        const buy = 'BUY';
+        ctx.fillText(buy, x1 - 16 - ctx.measureText(buy).width, y1 - 36);
+      }
+
+      ctx.strokeStyle = line;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(1127, 3022);
+      ctx.lineTo(2327, 3022);
+      ctx.stroke();
+      ctx.globalAlpha = 0.75;
+      fill(22, ink);
+      let fx = 1143;
+      ['Mark Walhimer', 'Instagram', 'X', 'Catalog', 'Contact'].forEach((label) => {
+        ctx.fillText(label, fx, 3048);
+        fx += ctx.measureText(label).width + 32;
+      });
+      ctx.globalAlpha = 1;
+
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'orbs-2026-page.png';
+      a.click();
+      URL.revokeObjectURL(url);
+      saveStatus.textContent = 'Saved orbs-2026-page.png';
+    } catch (err) {
+      saveStatus.textContent = err && err.message ? err.message : 'Could not make the image';
+    } finally {
+      saveButton.removeAttribute('aria-disabled');
+    }
+  };
+
+  saveButton.addEventListener('click', () => {
+    if (saveButton.getAttribute('aria-disabled') === 'true') return;
+    savePageImage();
+  });
 
   // sticker / share link ?n=7 — scroll to that Orb and highlight it
   const q = new URLSearchParams(location.search);
