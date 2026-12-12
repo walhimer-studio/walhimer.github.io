@@ -30,6 +30,18 @@ This must not happen again.
 - Exact JSON layout: Transient's CodePen (https://codepen.io/mpeyfuss/full/PwopMjv).
   Until a confirmed sample is recorded in this rule, ask the user once for that sample — do not guess.
 
+## Selling (confirmed December 2026)
+
+- **Prefer a Mint Page** for unminted pieces: drafts, one price, collector mints a random piece,
+  no per-token listing, no artist gas. Minted tokens can only be listed one at a time in The Lab.
+- **A Buy Now listing is not a sale.** It moves the token into TLAuctionHouse
+  (`0x6f66b95a0C512f3497FB46660E0BC3B94B989F8d` on Ethereum). OpenSea then shows that contract
+  as a holder.
+- **Verify sales on Etherscan / Basescan** — a transfer from TLAuctionHouse to the buyer —
+  never from OpenSea's holder list.
+
+Full workflow, contracts and token map: `docs/transient-sales-workflow.md`.
+
 ## After mint
 
 - Read every token page; fill the hub's `BUY_URL` by piece number in one edit.
