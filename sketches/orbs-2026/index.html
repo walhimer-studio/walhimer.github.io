@@ -255,7 +255,7 @@
       .edition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .edition-grid li { grid-column: span 1; }
     }
-    .edition-grid a.cell {
+    .edition-grid .cell {
       position: relative;
       display: block;
       aspect-ratio: 1;
@@ -265,16 +265,16 @@
       background: var(--paper);
       overflow: hidden;
     }
-    .edition-grid a.cell:hover {
+    .edition-grid .cell:hover {
       outline: 2px solid var(--ink);
       outline-offset: -1px;
       text-decoration: none;
     }
-    .edition-grid a.cell.is-active {
+    .edition-grid .cell.is-active {
       outline: 3px solid var(--ink);
       outline-offset: -1px;
     }
-    .edition-grid a.cell img {
+    .edition-grid .cell img {
       display: block;
       width: 100%;
       height: 100%;
@@ -282,7 +282,7 @@
       background: var(--paper);
     }
     /* live preview: the token page itself, shown once it has loaded */
-    .edition-grid a.cell iframe {
+    .edition-grid .cell iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -292,8 +292,8 @@
       pointer-events: none;
       opacity: 0;
     }
-    .edition-grid a.cell iframe.live { opacity: 1; }
-    .edition-grid a.cell .cap {
+    .edition-grid .cell iframe.live { opacity: 1; }
+    .edition-grid .cell .cap {
       position: absolute;
       left: 0;
       right: 0;
@@ -308,14 +308,19 @@
       background: linear-gradient(transparent, rgba(243, 239, 230, 0.92));
       color: var(--ink);
     }
-    .edition-grid a.cell .num { font-weight: 600; }
-    .edition-grid a.cell .mark {
+    .edition-grid .cell .num { font-weight: 600; }
+    .edition-grid .cell .buy {
+      font: inherit;
       font-size: 9px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      opacity: 0;
+      color: var(--ink);
+      background: none;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
     }
-    .edition-grid a.cell .mark:not(:empty) { opacity: 1; }
+    .edition-grid .cell .buy[disabled] { opacity: 0.45; cursor: wait; }
 
     .versions {
       max-width: 40em;
@@ -448,12 +453,13 @@
     <section class="view" id="view" aria-labelledby="view-heading">
       <h2 id="view-heading">View · 15</h2>
       <p class="hint">
-        The Orb number is the seed. Click an artwork to acquire it on Transient Labs once it is listed; until then it opens the piece. View opens the live piece.
+        The Orb number is the seed. Buy connects an ETH wallet and pays the Transient price on this page. View opens the live piece.
       </p>
       <p class="actions">
         <button type="button" class="btn secondary" id="save-image">Save Screenshot</button>
       </p>
       <p class="status" id="save-status" hidden></p>
+      <p class="status" id="buy-status" hidden></p>
       <ol class="edition-grid" id="edition-grid"></ol>
     </section>
 
@@ -475,13 +481,13 @@
 (function () {
   const ORB_MAX = 15;
 
-  /** Transient Labs token pages — add as you mint. */
-  const TOKEN = 'https://www.transient.xyz/nfts/ethereum/0x5d0d446e0ad9cb9ac1814ea255081ab224578037/';
   /** Orb n → its token. Token IDs follow mint order, not Orb number. */
-  const BUY_URL = {
-    1: TOKEN + '1', 2: TOKEN + '2', 3: TOKEN + '3', 4: TOKEN + '6', 5: TOKEN + '5',
-    6: TOKEN + '4', 7: TOKEN + '15', 8: TOKEN + '10', 9: TOKEN + '9', 10: TOKEN + '8',
-    11: TOKEN + '7', 12: TOKEN + '14', 13: TOKEN + '13', 14: TOKEN + '12', 15: TOKEN + '11',
+  const NFT = '0x5d0d446e0ad9cb9ac1814ea255081ab224578037';
+  const HOUSE = '0x6f66b95a0C512f3497FB46660E0BC3B94B989F8d';
+  const TOKEN_ID = {
+    1: 1, 2: 2, 3: 3, 4: 6, 5: 5,
+    6: 4, 7: 15, 8: 10, 9: 9, 10: 8,
+    11: 7, 12: 14, 13: 13, 14: 12, 15: 11,
   };
 
   const gridEl = document.getElementById('edition-grid');
@@ -527,7 +533,7 @@
     : null;
 
   const highlightGrid = (n) => {
-    const cells = gridEl.querySelectorAll('a.cell');
+    const cells = gridEl.querySelectorAll('.cell');
     for (let i = 0; i < cells.length; i++) {
       const cell = cells[i];
       const num = Number(cell.getAttribute('data-n'));
@@ -541,20 +547,100 @@
     return orb;
   };
 
+  const buyStatus = document.getElementById('buy-status');
+  let buyBusy = false;
+
+  const word = (hex, i) => hex.slice(2 + i * 64, 2 + (i + 1) * 64);
+  const padAddr = (addr) => addr.toLowerCase().replace(/^0x/, '').padStart(64, '0');
+  const padUint = (n) => BigInt(n).toString(16).padStart(64, '0');
+  const formatEth = (wei) => {
+    const whole = wei / (10n ** 18n);
+    const frac = (wei % (10n ** 18n)).toString().padStart(18, '0').replace(/0+$/, '');
+    return frac ? whole.toString() + '.' + frac : whole.toString();
+  };
+
+  const sayBuy = (text) => {
+    buyStatus.hidden = false;
+    buyStatus.textContent = text;
+  };
+
+  const buyOrb = async (n, button) => {
+    if (buyBusy) return;
+    const eth = window.ethereum;
+    if (!eth) {
+      sayBuy('An ETH wallet is required.');
+      return;
+    }
+    buyBusy = true;
+    button.disabled = true;
+    try {
+      sayBuy('Connecting the wallet…');
+      const accounts = await eth.request({ method: 'eth_requestAccounts' });
+      const buyer = accounts && accounts[0];
+      if (!buyer) {
+        sayBuy('The wallet did not return an account.');
+        return;
+      }
+      const chainId = await eth.request({ method: 'eth_chainId' });
+      if (chainId !== '0x1') {
+        sayBuy('Switching the wallet to Ethereum…');
+        await eth.request({
+          method: 'wallet_switchEthereumChain',
+          params: [{ chainId: '0x1' }],
+        });
+      }
+      const tokenId = TOKEN_ID[n];
+      sayBuy('Reading the Transient listing for Orb ' + n + '…');
+      const listing = await eth.request({
+        method: 'eth_call',
+        params: [{
+          to: HOUSE,
+          data: '0x88700d1c' + padAddr(NFT) + padUint(tokenId),
+        }, 'latest'],
+      });
+      const type = Number(BigInt('0x' + word(listing, 0)));
+      const price = BigInt('0x' + word(listing, 7));
+      const currency = BigInt('0x' + word(listing, 4));
+      const highestBidder = BigInt('0x' + word(listing, 11));
+      if ((type !== 3 && type !== 4) || price === 0n) {
+        sayBuy('Orb ' + n + ' is not listed on Transient.');
+        return;
+      }
+      if (currency !== 0n) {
+        sayBuy('Orb ' + n + ' is not priced in ETH.');
+        return;
+      }
+      if (highestBidder !== 0n) {
+        sayBuy('An auction has started on Orb ' + n + '.');
+        return;
+      }
+      sayBuy('Confirm ' + formatEth(price) + ' ETH in your wallet.');
+      const tx = await eth.request({
+        method: 'eth_sendTransaction',
+        params: [{
+          from: buyer,
+          to: HOUSE,
+          value: '0x' + price.toString(16),
+          data: '0x1bd859e1' + padAddr(NFT) + padUint(tokenId) + padAddr(buyer),
+        }],
+      });
+      sayBuy('Submitted. The Orb transfers after Ethereum confirms ' + tx + '.');
+    } catch (err) {
+      const code = err && err.code;
+      if (code === 4001) sayBuy('The wallet closed the purchase.');
+      else sayBuy(err && err.message ? err.message : 'The purchase did not go through.');
+    } finally {
+      buyBusy = false;
+      button.disabled = false;
+    }
+  };
+
   const appendCell = (frag, n) => {
     const li = document.createElement('li');
-    const a = document.createElement('a');
-    a.className = 'cell' + (BUY_URL[n] ? ' has-buy' : '');
-    // listed on Transient: the artwork goes to purchase (new tab); otherwise it opens the piece
-    if (BUY_URL[n]) {
-      a.href = BUY_URL[n];
-      a.target = '_blank';
-      a.rel = 'noopener';
-    } else {
-      a.href = pieceUrl(n);
-    }
+    const a = document.createElement('div');
+    a.className = 'cell';
     a.setAttribute('data-n', String(n));
-    a.setAttribute('title', 'Orb ' + n + '/15 · seed ' + n + (BUY_URL[n] ? ' · acquire on Transient' : ''));
+    a.setAttribute('title', 'Orb ' + n + '/15 · seed ' + n);
     const img = document.createElement('img');
     img.src = thumbUrl(n);
     img.alt = 'Orb ' + n + ' artwork';
@@ -564,8 +650,17 @@
     img.addEventListener('error', () => { img.style.visibility = 'hidden'; });
     const cap = document.createElement('span');
     cap.className = 'cap';
-    cap.innerHTML =
-      '<span class="num">' + n + '</span><span class="mark">' + (BUY_URL[n] ? 'Buy' : '') + '</span>';
+    const num = document.createElement('span');
+    num.className = 'num';
+    num.textContent = String(n);
+    const buy = document.createElement('button');
+    buy.type = 'button';
+    buy.className = 'buy';
+    buy.textContent = 'Buy';
+    buy.setAttribute('aria-label', 'Buy Orb ' + n + ' with an ETH wallet');
+    buy.addEventListener('click', () => { buyOrb(n, buy); });
+    cap.appendChild(num);
+    cap.appendChild(buy);
     const frame = document.createElement('iframe');
     frame.setAttribute('title', 'Orb ' + n + ' live preview');
     frame.setAttribute('aria-hidden', 'true');
@@ -765,7 +860,7 @@
   const raw = q.get('n') || q.get('card');
   if (raw) {
     const orb = applyOrb(raw);
-    const cell = gridEl.querySelector('a.cell[data-n="' + orb + '"]');
+    const cell = gridEl.querySelector('.cell[data-n="' + orb + '"]');
     if (cell) {
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
       const jump = () => cell.scrollIntoView({ block: 'center' });
