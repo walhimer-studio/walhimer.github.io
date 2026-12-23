@@ -60,6 +60,13 @@ Ordered **newest first** by catalog folder index file mtime (see `_scripts/reord
 
 | Folder | Description |
 |--------|-------------|
+| [self-portrait/](./self-portrait/) | self portrait |
+| [orbs-2026/](./orbs-2026/) | orbs 2026 |
+| [picabia-machine/](./picabia-machine/) | picabia machine |
+| [node-occupy-2026/](./node-occupy-2026/) | node occupy 2026 |
+| [zine/](./zine/) | zine |
+| [miami-2026/](./miami-2026/) | miami 2026 |
+| [marfa-2026/](./marfa-2026/) | marfa 2026 |
 | [installation-creator/](./installation-creator/) | installation creator |
 | [invisible-layer/](./invisible-layer/) | invisible layer |
 | [brice-marden/](./brice-marden/) | brice marden |
