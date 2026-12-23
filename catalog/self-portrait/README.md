@@ -12,15 +12,21 @@
 
 One continuous black line on a paper ground. Still: `self_portrait_4k.png`, 3840×2160. September 25, 2026.
 
+## Self portrait (blue)
+
+One continuous white line on a light blue ground. Still: `self-portrait-blue.png`, 2160×3840. September 25, 2026.
+
 ## Works
 
 | Work | File | Date |
 |------|------|------|
 | Self portrait | `sketches/self-portrait/self_portrait_4k.png` | September 25, 2026 |
+| Self portrait (blue) | `sketches/self-portrait/self-portrait-blue.png` | September 25, 2026 |
 
 ## Live URL
 
 https://mark-walhimer.com/sketches/self-portrait/self_portrait_4k.png
+https://mark-walhimer.com/sketches/self-portrait/self-portrait-blue.png
 
 ## Publish checklist
 

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ping pong love</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; background: #000; touch-action: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+// Seeded PRNG — splitmix32 + sfc32 (Machine DNA canonical)
+const splitmix32 = (a) => () => {
+  a = (a + 0x9e3779b9) | 0;
+  let t = a ^ (a >>> 16);
+  t = Math.imul(t, 0x21f0aaad);
+  t ^= t >>> 15;
+  t = Math.imul(t, 0x735a2d97);
+  t ^= t >>> 15;
+  return t >>> 0;
+};
+const sfc32 = (a, b, c, d) => () => {
+  a |= 0; b |= 0; c |= 0; d |= 0;
+  const t = (((a + b) | 0) + d) | 0;
+  d = (d + 1) | 0;
+  a = b ^ (b >>> 9);
+  b = (c + (c << 3)) | 0;
+  c = (c << 21) | (c >>> 11);
+  c = (c + t) | 0;
+  return (t >>> 0) / 4294967296;
+};
+const makeSeededRandom = (seed) => {
+  const mix = splitmix32(seed >>> 0);
+  const rand = sfc32(mix(), mix(), mix(), mix());
+  for (let i = 0; i < 15; i++) rand();
+  return rand;
+};
+
+const params = new URLSearchParams(location.search);
+const seedParam = params.get('seed');
+const artSeed = seedParam !== null && seedParam !== '' && !isNaN(+seedParam)
+  ? (+seedParam >>> 0)
+  : (Date.now() >>> 0);
+const rand = makeSeededRandom(artSeed);
+
+// After the piece has died: 0 = stays dead forever; > 0 = ms of black before it starts over.
+const RESET_AFTER_MS = 0;
+
+// PING: the bargain (left paddle sends)
+const PINGS_ALL = [
+  'if I do this',
+  'if I do that',
+  'if I am easier',
+  'if I am quieter',
+  'if I text first',
+  'if I wait',
+  'if I do not ask',
+  'if I am funnier',
+  'if I am thinner',
+  'if I need less',
+  'if I say yes',
+  'if I disappear',
+  'if I try harder',
+  'if I am perfect',
+  'if I stay up',
+  'if I am useful',
+  'if I do not mind',
+  'if I fix me',
+];
+
+// PONG: the wish (right paddle returns)
+const PONGS_ALL = [
+  'they will love me',
+  'then they will stay',
+  'then I am chosen',
+  'someone will see me',
+  'then I am enough',
+  'they will call',
+  'then I am safe',
+  'then I am wanted',
+  'love will come',
+  'then I am not alone',
+  'they will want me',
+  'then it counts',
+  'someone will stay',
+  'then I am loved',
+];
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W = 0, H = 0, DPR = 1;
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 3);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = Math.round(W * DPR);
+  canvas.height = Math.round(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+window.addEventListener('resize', resize);
+resize();
+
+const fontSize = () => Math.max(14, Math.min(40, W * 0.032));
+const setFont = (scale) => {
+  ctx.font = (fontSize() * (scale || 1)) + 'px "Courier New", Courier, monospace';
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'center';
+};
+
+const PADDLE_W = () => Math.max(8, Math.min(16, W * 0.012));
+const PADDLE_H0 = () => Math.max(60, H * 0.17);
+const MARGIN = () => Math.max(20, W * 0.04);
+const WALL = 8;
+
+// ---- erosion thresholds (a piece is visible while threshold > decay) ----
+const SEGS = 40;
+const thrTop = [], thrBot = [], thrMid = [];
+for (let i = 0; i < SEGS; i++) { thrTop.push(rand()); thrBot.push(rand()); }
+for (let i = 0; i < 120; i++) thrMid.push(rand());
+
+// ---- player input: left paddle is automatic until the player moves ----
+let playerActive = false;
+let pointerY = 0;
+window.addEventListener('pointermove', (e) => {
+  playerActive = true;
+  pointerY = e.clientY;
+}, { passive: true });
+window.addEventListener('pointerdown', (e) => {
+  playerActive = true;
+  pointerY = e.clientY;
+}, { passive: true });
+
+// ---- state ----
+const MAX_MISSES = 10;
+let leftP, rightP, ball, pingPool, pongPool, ghosts;
+let speed, hits, misses, playSec, lastText;
+let phase;        // 'play' | 'wait' | 'dying' | 'dead'
+let serveAt, serveSide, deadAt;
+let autoErrL = 0, autoErrR = 0;
+const st = { src: '', txt: '', jx: 0, jy: 0, a: 1, next: 0 };
+
+function init(now) {
+  leftP = { y: H / 2 };
+  rightP = { y: H / 2 };
+  pingPool = PINGS_ALL.slice();
+  pongPool = PONGS_ALL.slice();
+  ghosts = [];
+  speed = 0; hits = 0; misses = 0; playSec = 0; lastText = '';
+  phase = 'play';
+  serveAt = 0; serveSide = 'L'; deadAt = 0;
+  autoErrL = 0; autoErrR = 0;
+  ball = { x: W / 2, y: H / 2, vx: 0, vy: 0, text: '', from: 'L', falling: false, rot: 0 };
+  launch('L', ball.y, now);
+}
+
+const decay = () => Math.min(1, (hits + misses * 6 + playSec / 6) / 48);
+
+function pick(list) {
+  let t;
+  do { t = list[Math.floor(rand() * list.length)]; } while (t === lastText && list.length > 1);
+  lastText = t;
+  return t;
+}
+
+function launch(from, atY, now) {
+  const pool = from === 'L' ? pingPool : pongPool;
+  if (pool.length === 0) { startDying(now); return; }
+  ball.from = from;
+  ball.falling = false;
+  ball.rot = 0;
+  ball.text = pick(pool);
+  const base = Math.max(260, W * 0.28);
+  speed = Math.min((speed || base / 1.05) * 1.05, base * 4.5);
+  const dir = from === 'L' ? 1 : -1;
+  const angle = (rand() - 0.5) * 1.0;
+  ball.vx = Math.cos(angle) * speed * dir;
+  ball.vy = Math.sin(angle) * speed;
+  ghosts.push({ text: ball.text, x: ball.x, y: atY, born: now });
+  if (ghosts.length > 40) ghosts.shift();
+  // the paddle that must answer next aims imperfectly, more so as things decay
+  const d = decay();
+  const err = (rand() - 0.5) * 0.5 * d * d * H;
+  if (from === 'L') autoErrR = err; else autoErrL = err;
+}
+
+function startDying(now) {
+  if (phase === 'dying' || phase === 'dead') return;
+  phase = 'dying';
+  deadAt = now;
+}
+
+function onMiss(now) {
+  // the word that fell is gone for good
+  const pool = ball.from === 'L' ? pingPool : pongPool;
+  const i = pool.indexOf(ball.text);
+  if (i >= 0) pool.splice(i, 1);
+  misses++;
+  ball.falling = true;
+  // whoever dropped it serves again
+  serveSide = ball.from === 'L' ? 'R' : 'L';
+  if (misses >= MAX_MISSES || pingPool.length === 0 || pongPool.length === 0) startDying(now);
+}
+
+function drawBall(now, fade) {
+  const d = decay();
+  if (now >= st.next || st.src !== ball.text) {
+    st.src = ball.text;
+    st.next = now + 90 + rand() * 140;
+    const p = d * 0.32;
+    let o = '';
+    for (const ch of ball.text) o += (ch !== ' ' && rand() < p) ? ' ' : ch;
+    st.txt = o;
+    st.jx = (rand() - 0.5) * d * 10;
+    st.jy = (rand() - 0.5) * d * 10;
+    st.a = (1 - 0.55 * d) * (d > 0.25 ? 0.55 + 0.45 * rand() : 1);
+  }
+  setFont();
+  ctx.save();
+  ctx.globalAlpha = Math.max(0, st.a * fade * (ball.falling ? 0.8 : 1));
+  ctx.translate(ball.x + st.jx, ball.y + st.jy);
+  if (ball.falling) ctx.rotate(ball.rot);
+  ctx.fillStyle = '#fff';
+  ctx.fillText(ball.falling ? ball.text : st.txt, 0, 0);
+  ctx.restore();
+}
+
+init(performance.now());
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+
+  if (phase === 'play' || phase === 'wait' || phase === 'dying') {
+    if (phase !== 'dying') playSec += dt;
+  }
+
+  const d = decay();
+  setFont();
+  const tw = ctx.measureText(ball.text).width;
+  const halfW = tw / 2;
+  const halfH = fontSize() * 0.6;
+  const pw = PADDLE_W();
+  const ph = PADDLE_H0() * (1 - 0.85 * d);
+  const m = MARGIN();
+
+  // ---- simulation ----
+  if (phase === 'wait') {
+    if (now >= serveAt) {
+      ball.x = W / 2; ball.y = H / 2;
+      phase = 'play';
+      launch(serveSide, ball.y, now);
+    }
+  }
+
+  const live = phase === 'play' || phase === 'dying';
+
+  if (live) {
+    ball.x += ball.vx * dt;
+    ball.y += ball.vy * dt;
+    if (ball.falling) {
+      ball.vy += H * 1.4 * dt;
+      ball.rot += dt * (ball.vx < 0 ? -0.9 : 0.9);
+    } else {
+      if (ball.y - halfH < WALL) { ball.y = WALL + halfH; ball.vy = Math.abs(ball.vy); }
+      if (ball.y + halfH > H - WALL) { ball.y = H - WALL - halfH; ball.vy = -Math.abs(ball.vy); }
+    }
+  }
+
+  const track = (target, cur, dist) => {
+    const k = (5 + 25 * (1 - Math.min(1, dist / W))) * (1 - 0.5 * d);
+    return (target - cur) * (1 - Math.exp(-dt * k));
+  };
+  const idle = (cur) => (H / 2 + (ball.y - H / 2) * 0.35 - cur) * (1 - Math.exp(-dt * 2));
+  const toLeft = ball.vx < 0;
+  const distL = Math.max(0, ball.x - halfW - (m + pw));
+  const distR = Math.max(0, (W - m - pw) - (ball.x + halfW));
+  const chase = live && !ball.falling;
+
+  // right paddle: always automatic
+  if (chase && !toLeft) rightP.y += track(ball.y + autoErrR, rightP.y, distR);
+  else rightP.y += idle(rightP.y);
+
+  // left paddle: the player, once they move; automatic before that
+  if (playerActive) {
+    leftP.y += (pointerY - leftP.y) * (1 - Math.exp(-dt * 30));
+  } else if (chase && toLeft) {
+    leftP.y += track(ball.y + autoErrL, leftP.y, distL);
+  } else {
+    leftP.y += idle(leftP.y);
+  }
+  leftP.y = Math.max(ph / 2, Math.min(H - ph / 2, leftP.y));
+  rightP.y = Math.max(ph / 2, Math.min(H - ph / 2, rightP.y));
+
+  // hits and misses
+  if (phase === 'play' && !ball.falling) {
+    const tol = ph / 2 + halfH * 0.6;
+    if (ball.vx < 0 && ball.x - halfW <= m + pw) {
+      if (Math.abs(ball.y - leftP.y) <= tol) {
+        ball.x = m + pw + halfW + 2;
+        hits++;
+        launch('L', leftP.y, now);
+      } else {
+        onMiss(now);
+      }
+    } else if (ball.vx > 0 && ball.x + halfW >= W - m - pw) {
+      if (Math.abs(ball.y - rightP.y) <= tol) {
+        ball.x = W - m - pw - halfW - 2;
+        hits++;
+        launch('R', rightP.y, now);
+      } else {
+        onMiss(now);
+      }
+    }
+  }
+
+  // a fallen word leaves the screen
+  if (live && ball.falling) {
+    if (ball.y - halfH > H + 30 || ball.x < -W * 0.3 || ball.x > W * 1.3) {
+      if (phase === 'play') { phase = 'wait'; serveAt = now + 1200; }
+    }
+  }
+
+  // death
+  let fade = 1;
+  if (phase === 'dying') {
+    const e = Math.min(1, (now - deadAt) / 5000);
+    fade = 1 - e;
+    if (e >= 1) phase = 'dead';
+  }
+  if (phase === 'dead') {
+    fade = 0;
+    if (RESET_AFTER_MS > 0 && now - deadAt > 5000 + RESET_AFTER_MS) init(now);
+  }
+
+  // ---- draw ----
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.globalAlpha = fade;
+
+  // court edges (erode)
+  ctx.fillStyle = '#fff';
+  const segW = W / SEGS;
+  for (let i = 0; i < SEGS; i++) {
+    if (thrTop[i] > d) ctx.fillRect(i * segW + 2, 2, segW - 4, 3);
+    if (thrBot[i] > d) ctx.fillRect(i * segW + 2, H - 5, segW - 4, 3);
+  }
+
+  // center line (erodes)
+  ctx.globalAlpha = fade * 0.35;
+  const dash = Math.max(10, H * 0.025);
+  let di = 0;
+  for (let y = dash / 2; y < H; y += dash * 2, di++) {
+    if (thrMid[di % thrMid.length] > d) ctx.fillRect(W / 2 - 2, y, 4, dash);
+  }
+
+  // ghost words
+  ctx.globalAlpha = 1;
+  setFont();
+  for (let i = ghosts.length - 1; i >= 0; i--) {
+    const g = ghosts[i];
+    const age = (now - g.born) / 1000;
+    const a = 0.28 * Math.max(0, 1 - age / 9);
+    if (a <= 0.002) { ghosts.splice(i, 1); continue; }
+    ctx.globalAlpha = a * fade;
+    ctx.fillStyle = '#fff';
+    ctx.fillText(g.text, g.x, g.y - age * 6);
+  }
+
+  // paddles
+  ctx.globalAlpha = fade;
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(m, leftP.y - ph / 2, pw, ph);
+  ctx.fillRect(W - m - pw, rightP.y - ph / 2, pw, ph);
+
+  // the ball is the words
+  if (phase !== 'wait' && phase !== 'dead') drawBall(now, fade);
+
+  // remnant: one small word is all that is left
+  if (phase === 'dying' || phase === 'dead') {
+    const e = phase === 'dead' ? 1 : Math.min(1, (now - deadAt) / 5000);
+    setFont(0.55);
+    ctx.globalAlpha = 0.5 * e;
+    ctx.fillStyle = '#fff';
+    ctx.fillText('if', W / 2, H / 2);
+  }
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

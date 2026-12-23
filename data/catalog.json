@@ -11836,6 +11836,49 @@
       }
     },
     {
+      "id": "urn:walhimer:sketch:Self Portrait:self-portrait-self-portrait-blue",
+      "dublin_core": {
+        "title": "self-portrait/self-portrait-blue.png",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Self Portrait:self-portrait-self-portrait-blue",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000423"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Self Portrait-self-portrait-self-portrait-blue",
+        "type": "HumanMadeObject",
+        "_label": "self-portrait/self-portrait-blue.png",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Self Portrait",
+          "file": "self-portrait/self-portrait-blue.png"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/self-portrait/self-portrait-blue.png"
+        ],
+        "external_urls": []
+      }
+    },
+    {
       "id": "urn:walhimer:sketch:Self Portrait:self-portrait-self_portrait_4k",
       "dublin_core": {
         "title": "self-portrait/self portrait 4k.png",
@@ -11874,6 +11917,49 @@
       "artifacts": {
         "repo_paths": [
           "sketches/self-portrait/self_portrait_4k.png"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Ping Pong Love:ping-pong-love",
+      "dublin_core": {
+        "title": "ping-pong-love",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Ping Pong Love:ping-pong-love",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000422"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Ping Pong Love-ping-pong-love",
+        "type": "HumanMadeObject",
+        "_label": "ping-pong-love",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Ping Pong Love",
+          "file": "ping-pong-love.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/ping-pong-love.html"
         ],
         "external_urls": []
       }
