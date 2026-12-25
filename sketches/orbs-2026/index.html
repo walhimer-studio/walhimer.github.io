@@ -319,8 +319,9 @@
       border: 0;
       padding: 0;
       cursor: pointer;
+      text-decoration: none;
     }
-    .edition-grid .cell .buy[disabled] { opacity: 0.45; cursor: wait; }
+    .edition-grid .cell a.buy:hover { text-decoration: underline; }
 
     .versions {
       max-width: 40em;
@@ -453,13 +454,12 @@
     <section class="view" id="view" aria-labelledby="view-heading">
       <h2 id="view-heading">View · 15</h2>
       <p class="hint">
-        The Orb number is the seed. Buy connects an ETH wallet and pays the Transient price on this page. View opens the live piece.
+        The Orb number is the seed. Buy opens that Orb on Transient Labs. View opens the live piece.
       </p>
       <p class="actions">
         <button type="button" class="btn secondary" id="save-image">Save Screenshot</button>
       </p>
       <p class="status" id="save-status" hidden></p>
-      <p class="status" id="buy-status" hidden></p>
       <ol class="edition-grid" id="edition-grid"></ol>
     </section>
 
@@ -483,12 +483,13 @@
 
   /** Orb n → its token. Token IDs follow mint order, not Orb number. */
   const NFT = '0x5d0d446e0ad9cb9ac1814ea255081ab224578037';
-  const HOUSE = '0x6f66b95a0C512f3497FB46660E0BC3B94B989F8d';
   const TOKEN_ID = {
     1: 1, 2: 2, 3: 3, 4: 6, 5: 5,
     6: 4, 7: 15, 8: 10, 9: 9, 10: 8,
     11: 7, 12: 14, 13: 13, 14: 12, 15: 11,
   };
+  const transientUrl = (n) =>
+    'https://www.transient.xyz/nfts/ethereum/' + NFT + '/' + TOKEN_ID[n];
 
   const gridEl = document.getElementById('edition-grid');
   const pad2 = (n) => String(n).padStart(2, '0');
@@ -547,94 +548,6 @@
     return orb;
   };
 
-  const buyStatus = document.getElementById('buy-status');
-  let buyBusy = false;
-
-  const word = (hex, i) => hex.slice(2 + i * 64, 2 + (i + 1) * 64);
-  const padAddr = (addr) => addr.toLowerCase().replace(/^0x/, '').padStart(64, '0');
-  const padUint = (n) => BigInt(n).toString(16).padStart(64, '0');
-  const formatEth = (wei) => {
-    const whole = wei / (10n ** 18n);
-    const frac = (wei % (10n ** 18n)).toString().padStart(18, '0').replace(/0+$/, '');
-    return frac ? whole.toString() + '.' + frac : whole.toString();
-  };
-
-  const sayBuy = (text) => {
-    buyStatus.hidden = false;
-    buyStatus.textContent = text;
-  };
-
-  const buyOrb = async (n, button) => {
-    if (buyBusy) return;
-    const eth = window.ethereum;
-    if (!eth) {
-      sayBuy('An ETH wallet is required.');
-      return;
-    }
-    buyBusy = true;
-    button.disabled = true;
-    try {
-      sayBuy('Connecting the wallet…');
-      const accounts = await eth.request({ method: 'eth_requestAccounts' });
-      const buyer = accounts && accounts[0];
-      if (!buyer) {
-        sayBuy('The wallet did not return an account.');
-        return;
-      }
-      const chainId = await eth.request({ method: 'eth_chainId' });
-      if (chainId !== '0x1') {
-        sayBuy('Switching the wallet to Ethereum…');
-        await eth.request({
-          method: 'wallet_switchEthereumChain',
-          params: [{ chainId: '0x1' }],
-        });
-      }
-      const tokenId = TOKEN_ID[n];
-      sayBuy('Reading the Transient listing for Orb ' + n + '…');
-      const listing = await eth.request({
-        method: 'eth_call',
-        params: [{
-          to: HOUSE,
-          data: '0x88700d1c' + padAddr(NFT) + padUint(tokenId),
-        }, 'latest'],
-      });
-      const type = Number(BigInt('0x' + word(listing, 0)));
-      const price = BigInt('0x' + word(listing, 7));
-      const currency = BigInt('0x' + word(listing, 4));
-      const highestBidder = BigInt('0x' + word(listing, 11));
-      if ((type !== 3 && type !== 4) || price === 0n) {
-        sayBuy('Orb ' + n + ' is not listed on Transient.');
-        return;
-      }
-      if (currency !== 0n) {
-        sayBuy('Orb ' + n + ' is not priced in ETH.');
-        return;
-      }
-      if (highestBidder !== 0n) {
-        sayBuy('An auction has started on Orb ' + n + '.');
-        return;
-      }
-      sayBuy('Confirm ' + formatEth(price) + ' ETH in your wallet.');
-      const tx = await eth.request({
-        method: 'eth_sendTransaction',
-        params: [{
-          from: buyer,
-          to: HOUSE,
-          value: '0x' + price.toString(16),
-          data: '0x1bd859e1' + padAddr(NFT) + padUint(tokenId) + padAddr(buyer),
-        }],
-      });
-      sayBuy('Submitted. The Orb transfers after Ethereum confirms ' + tx + '.');
-    } catch (err) {
-      const code = err && err.code;
-      if (code === 4001) sayBuy('The wallet closed the purchase.');
-      else sayBuy(err && err.message ? err.message : 'The purchase did not go through.');
-    } finally {
-      buyBusy = false;
-      button.disabled = false;
-    }
-  };
-
   const appendCell = (frag, n) => {
     const li = document.createElement('li');
     const a = document.createElement('div');
@@ -653,12 +566,11 @@
     const num = document.createElement('span');
     num.className = 'num';
     num.textContent = String(n);
-    const buy = document.createElement('button');
-    buy.type = 'button';
+    const buy = document.createElement('a');
     buy.className = 'buy';
+    buy.href = transientUrl(n);
     buy.textContent = 'Buy';
-    buy.setAttribute('aria-label', 'Buy Orb ' + n + ' with an ETH wallet');
-    buy.addEventListener('click', () => { buyOrb(n, buy); });
+    buy.setAttribute('aria-label', 'Buy Orb ' + n + ' on Transient Labs');
     cap.appendChild(num);
     cap.appendChild(buy);
     const frame = document.createElement('iframe');
