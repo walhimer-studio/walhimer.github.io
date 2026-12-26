@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>3D Box Animation - Vertical</title>
+    <script src="../js/p5-1.10.0.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #ffffff;
+        }
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <script>
+let colors = [];
+let margin = 100;  // Margin value for white space around the composition
+let shapes = [];  // Store the shapes' parameters
+let fadeSpeed = 0.01;  // Control the speed of fading
+
+function setup() {
+  randomSeed(1);  // Change this number for different versions
+  
+  createCanvas(2160, 3840, WEBGL);  // Vertical format for exhibition
+  frameRate(30);  // Exhibition requires 30 FPS
+  
+  // Adjust camera perspective for vertical canvas
+  perspective(PI / 3, 2160 / 3840, 0.1, 10000);
+  
+  // Defining some basic color sets for gradients with increased transparency
+  colors = [
+    [color(255, 0, 0, 80), color(255, 204, 0, 80)],   // Red to Yellow with 80 transparency
+    [color(0, 255, 255, 80), color(0, 0, 255, 80)],   // Cyan to Blue with 80 transparency
+    [color(255, 0, 255, 80), color(255, 255, 0, 80)]  // Magenta to Yellow with 80 transparency
+  ];
+  
+  // Create centered overlapping shapes (3D boxes)
+  for (let j = 0; j < 12; j++) {
+    let w = random(5, 8000);  // Random width for each box
+    let h = random(5, 8000);  // Random height for each box
+    let d = random(5, 5500);  // Random depth for each box (3D thickness)
+    let xOffset = random(-15, 300);  // Random x offset
+    let yOffset = random(-15, 300);  // Random y offset
+    
+    // Store the shape's properties, with small random offsets for position
+    shapes.push({
+      x: xOffset,  // Add random offset to x position
+      y: yOffset,  // Add random offset to y position
+      w: w,
+      h: h,
+      d: d,  // Depth for 3D box
+      colorSet: random(colors),  // Random color set
+      fadeOffset: random(TWO_PI)  // Random starting point for the fade effect
+    });
+  }
+}
+
+function draw() {
+  background(255);
+  
+  // Move camera back to see the whole composition
+  translate(0, 0, -3000);  // Push camera back 3000 units
+  
+  rotateY(frameCount / 300);  // Frame-based rotation for perfect looping
+  
+  // Draw each shape (3D box) with soft gradients and dynamic transparency
+  for (let i = 0; i < shapes.length; i++) {
+    let shape = shapes[i];
+    
+    // Calculate dynamic transparency using a sinusoidal function for smooth fading
+    let transparency = map(sin(frameCount * fadeSpeed + shape.fadeOffset), -1, 1, 20, 120);
+    
+    // Push/pop for isolated transformations per shape
+    push();
+    
+    // Apply translation to center the boxes in the canvas with random offsets
+    translate(shape.x, shape.y, 0);  // Apply random offset for each box
+    
+    // Set fill colors from the shape's colorSet with dynamic transparency
+    let c1 = color(red(shape.colorSet[0]), green(shape.colorSet[0]), blue(shape.colorSet[0]), transparency);
+    let c2 = color(red(shape.colorSet[1]), green(shape.colorSet[1]), blue(shape.colorSet[1]), transparency);
+    
+    // Draw the 3D box with gradient colors
+    drawSoftGradientBox(shape.w, shape.h, shape.d, c1, c2);
+    
+    pop();
+  }
+}
+
+// Function to draw a soft gradient 3D box
+function drawSoftGradientBox(w, h, d, c1, c2) {
+  noStroke();
+  
+  // Front face
+  beginShape();
+  fill(c1);
+  vertex(-w / 2, -h / 2, d / 2);  // Top-left
+  fill(c2);
+  vertex(w / 2, -h / 2, d / 2);   // Top-right
+  vertex(w / 2, h / 2, d / 2);    // Bottom-right
+  vertex(-w / 2, h / 2, d / 2);   // Bottom-left
+  endShape(CLOSE);
+  
+  // Back face
+  beginShape();
+  fill(c2);
+  vertex(-w / 2, -h / 2, -d / 2);  // Top-left
+  fill(c1);
+  vertex(w / 2, -h / 2, -d / 2);   // Top-right
+  vertex(w / 2, h / 2, -d / 2);    // Bottom-right
+  vertex(-w / 2, h / 2, -d / 2);   // Bottom-left
+  endShape(CLOSE);
+  
+  // Connecting sides (top, bottom, left, right)
+  // Left side
+  beginShape();
+  fill(c1);
+  vertex(-w / 2, -h / 2, d / 2);  // Front top-left
+  vertex(-w / 2, h / 2, d / 2);   // Front bottom-left
+  fill(c2);
+  vertex(-w / 2, h / 2, -d / 2);  // Back bottom-left
+  vertex(-w / 2, -h / 2, -d / 2); // Back top-left
+  endShape(CLOSE);
+  
+  // Right side
+  beginShape();
+  fill(c2);
+  vertex(w / 2, -h / 2, d / 2);   // Front top-right
+  vertex(w / 2, h / 2, d / 2);    // Front bottom-right
+  fill(c1);
+  vertex(w / 2, h / 2, -d / 2);   // Back bottom-right
+  vertex(w / 2, -h / 2, -d / 2);  // Back top-right
+  endShape(CLOSE);
+}
+    </script>
+</body>
+</html>

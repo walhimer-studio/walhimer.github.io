@@ -17,6 +17,8 @@ https://mark-walhimer.com/sketches/miradas-tangentes-2026/index.html
 | `index.html` | Exhibition hub |
 | `screen-6.html` | Screen 6 video player — **917 (around)** |
 | `screen-9.html` | Screen 9 video player — **918 (forward)** |
+| `917-around.html` | p5.js code — **917 (around)** · seed 1 · 2160×3840 · from `Studio/artwork-review-2026/artwork-review/all-candidates/917_1.html` |
+| `918-forward.html` | p5.js code — **918 (forward)** · seed 1 · 2160×3840 · from `Studio/artwork-review-2026/artwork-review/all-candidates/918_seed_1.html` |
 | `assets/` | Posters + transcoded screen videos |
 | `README.md` | This file |
 
@@ -52,7 +54,7 @@ Per `text.rtfd`: posters, roster, Screen 6 & 9 copy, **Screens** list, **Enter t
 
 ## Catalog (`sketches/index.html` → Miradas Tangentes — Madrid 2026)
 
-**In folder:** `index.html`, `screen-6.html`, `screen-9.html`, assets, `README.md`
+**In folder:** `index.html`, `screen-6.html`, `screen-9.html`, `917-around.html`, `918-forward.html`, assets, `README.md`
 
 **At repo root (same series block, not in folder):**
 
