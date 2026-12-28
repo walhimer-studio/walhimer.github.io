@@ -704,7 +704,7 @@
       }
     },
     {
-      "id": "urn:walhimer:sketch:Suite Gaspésie:suite-gaspesie-suite-gaspesie-v3",
+      "id": "urn:walhimer:sketch:Suite Gaspésienne:suite-gaspesie-suite-gaspesie-v3",
       "dublin_core": {
         "title": "suite-gaspesie/suite-gaspesie-v3",
         "creator": "Mark Walhimer",
@@ -735,7 +735,7 @@
           "sketch"
         ],
         "sketch": {
-          "series": "Suite Gaspésie",
+          "series": "Suite Gaspésienne",
           "file": "suite-gaspesie/suite-gaspesie-v3.html"
         }
       },
@@ -747,7 +747,7 @@
       }
     },
     {
-      "id": "urn:walhimer:sketch:Suite Gaspésie:catalog-suite-gaspesie-readme",
+      "id": "urn:walhimer:sketch:Suite Gaspésienne:catalog-suite-gaspesie-readme",
       "dublin_core": {
         "title": "../catalog/suite-gaspesie/README.md",
         "creator": "Mark Walhimer",
@@ -778,7 +778,7 @@
           "sketch"
         ],
         "sketch": {
-          "series": "Suite Gaspésie",
+          "series": "Suite Gaspésienne",
           "file": "../catalog/suite-gaspesie/README.md"
         }
       },

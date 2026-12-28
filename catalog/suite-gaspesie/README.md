@@ -1,14 +1,14 @@
-# Suite Gaspésie
+# Suite Gaspésienne
 
 **Studio direction:** [Artwork pipeline](https://mark-walhimer.com/practice/artwork-pipeline.html) · [../STUDIO-DIRECTION.md](../STUDIO-DIRECTION.md)
 
 | Field | Value |
 |-------|--------|
-| Series | Suite Gaspésie |
+| Series | Suite Gaspésienne |
 | Catalog path | `catalog/suite-gaspesie/` |
 | WIP sketches | `sketches/suite-gaspesie/` |
 
-## Suite Gaspésie v3
+## Suite Gaspésienne v3
 
 After Jean-Paul Riopelle, *Suite Gaspésienne*, 1972. A seeded field of black marks: a heavy rim of dashes around scratches, dots, rings and hatching. The sheet fills over an eight-minute life, then begins again from a new seed. December 27, 2026.
 
@@ -16,7 +16,7 @@ After Jean-Paul Riopelle, *Suite Gaspésienne*, 1972. A seeded field of black ma
 
 | Work | File | Date |
 |------|------|------|
-| Suite Gaspésie v3 | `sketches/suite-gaspesie/suite-gaspesie-v3.html` | December 27, 2026 |
+| Suite Gaspésienne v3 | `sketches/suite-gaspesie/suite-gaspesie-v3.html` | December 27, 2026 |
 
 ## Live URL
 
