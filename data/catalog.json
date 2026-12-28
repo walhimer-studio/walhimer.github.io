@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "profile": "Walhimer Studio unified catalog. Canonical rows are works[]. Sketch series order comes from sketches/index.html (fallback; catalog-work SERIES empty) on refresh; installation HTML is merged from works[] and installations/*.html. Soundscape list is derived from works, not stored separately.",
   "canonical_base": "https://mark-walhimer.com",
   "works": [
@@ -701,6 +701,92 @@
             "https://objkt.com"
           ]
         }
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Suite Gaspésie:suite-gaspesie-suite-gaspesie-v3",
+      "dublin_core": {
+        "title": "suite-gaspesie/suite-gaspesie-v3",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Suite Gaspésie:suite-gaspesie-suite-gaspesie-v3",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000426"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Suite Gaspésie-suite-gaspesie-suite-gaspesie-v3",
+        "type": "HumanMadeObject",
+        "_label": "suite-gaspesie/suite-gaspesie-v3",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Suite Gaspésie",
+          "file": "suite-gaspesie/suite-gaspesie-v3.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/suite-gaspesie/suite-gaspesie-v3.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
+      "id": "urn:walhimer:sketch:Suite Gaspésie:catalog-suite-gaspesie-readme",
+      "dublin_core": {
+        "title": "../catalog/suite-gaspesie/README.md",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Suite Gaspésie:catalog-suite-gaspesie-readme",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000427"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Suite Gaspésie-catalog-suite-gaspesie-readme",
+        "type": "HumanMadeObject",
+        "_label": "../catalog/suite-gaspesie/README.md",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Suite Gaspésie",
+          "file": "../catalog/suite-gaspesie/README.md"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "catalog/suite-gaspesie/README.md"
+        ],
+        "external_urls": []
       }
     },
     {
