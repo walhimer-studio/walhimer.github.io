@@ -1,631 +1,215 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mark Walhimer — Living Artworks for Shared Places</title>
-<meta name="description" content="Mark Walhimer makes living, code-driven artworks for lobbies, hospitals, schools and public buildings — suspended light and glass, LED walls, façades and projection rooms. Different every day.">
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mark Walhimer: live artworks in code, and the catalog</title>
+<meta name="description" content="Mark Walhimer grows each work from one seed of code into a screen, a wall or a room. See the work running live, and browse the full catalog.">
 <link rel="canonical" href="https://mark-walhimer.com/">
-<link rel="icon" href="/img/favicon-orb.png" type="image/png" sizes="192x192">
+<link rel="icon" href="https://mark-walhimer.com/img/favicon-orb.png" type="image/png" sizes="192x192">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mark Walhimer — Living Artworks for Shared Places">
-<meta property="og:description" content="Some things feel like home. Living artworks for the places people return to — different every day.">
-<meta property="og:image" content="https://mark-walhimer.com/img/og-commissions.jpg">
+<meta property="og:title" content="Mark Walhimer: live artworks in code, and the catalog">
+<meta property="og:description" content="I grow each work from one seed of code into a screen, a wall or a room.">
+<meta property="og:image" content="https://mark-walhimer.com/img/orbs-2026.jpg">
 <meta property="og:url" content="https://mark-walhimer.com/">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@WalhimerArt">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Mark Walhimer",
-  "url": "https://mark-walhimer.com/",
-  "email": "mailto:mark@walhimer.com",
-  "jobTitle": "Artist",
-  "description": "Artist making living, real-time generative artworks for rooms, walls and façades of public buildings: suspended light and glass, LED walls and projection rooms.",
-  "alumniOf": ["Pratt Institute", "Skidmore College"],
-  "sameAs": ["https://www.instagram.com/markwalhimer/", "https://x.com/WalhimerArt", "https://www.museumplanning.com/"]
-}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap">
 <style>
-:root {
-  --deep: #0E1822; --deep-2: #152230; --gold: #C9A84C; --gold-soft: #E9D49A; --cream: #F8F4EC; --ink: #1A1A1A;
-  --mid: #4F4F4F; --rule: #D4C8B0; --sea: #2a6b6b; --on-dark: rgba(255,255,255,.78); --on-dark-dim: rgba(255,255,255,.55);
-  --serif: 'Playfair Display', Georgia, serif; --mono: 'DM Mono', ui-monospace, monospace; --sans: 'Lato', system-ui, sans-serif;
-  --wrap: 1160px;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { font-family: var(--sans); font-size: 18px; line-height: 1.6; color: var(--ink); background: #fff; }
-a { color: inherit; }
-img { max-width: 100%; display: block; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
-.eyebrow { font-family: var(--mono); font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #8A6E22; margin-bottom: 14px; }
-.dark .eyebrow { color: var(--gold); }
-h1, h2, h3 { font-family: var(--serif); font-weight: 700; line-height: 1.12; }
-h2 { font-size: clamp(30px, 4vw, 46px); margin-bottom: 18px; }
-h2 em { font-style: italic; color: var(--sea); }
-.dark h2 em { color: var(--gold); }
-h3 { font-size: 23px; margin-bottom: 8px; }
-.lede { font-size: 20px; color: var(--mid); max-width: 40em; }
-.dark { background: var(--deep); color: #fff; }
-.dark .lede, .dark p { color: var(--on-dark); }
-.cream { background: var(--cream); }
-section { padding: 96px 0; }
-.btn { display: inline-block; font-family: var(--mono); font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none;
-  padding: 16px 26px; border: 1px solid var(--gold); transition: background .2s, color .2s; }
-.btn-solid { background: var(--gold); color: var(--deep); }
-.btn-solid:hover { background: var(--gold-soft); }
-.btn-line { color: #fff; }
-.btn-line:hover { background: rgba(201,168,76,.12); }
-:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-
-/* nav */
-.nav { position: absolute; top: 0; left: 0; right: 0; z-index: 5; }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 84px; }
-.brand { font-family: var(--serif); font-size: 21px; color: #fff; text-decoration: none; }
-.nav ul { list-style: none; display: flex; gap: 30px; align-items: center; }
-.nav ul a { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--on-dark); text-decoration: none; }
-.nav ul a:hover { color: #fff; }
-.nav .btn { padding: 11px 18px; font-size: 12px; color: #fff; }
-@media (max-width: 860px) { .nav ul li:not(:last-child) { display: none; } }
-@media (max-width: 480px) { .brand { font-size: 17px; } .nav .btn { padding: 9px 12px; font-size: 11px; letter-spacing: 1px; } }
-
-/* hero */
-.hero { position: relative; min-height: 100vh; min-height: 100svh; padding: 0; display: flex; align-items: flex-end; overflow: hidden; }
-#field { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,24,34,.55) 0%, rgba(14,24,34,0) 30%, rgba(14,24,34,.25) 55%, rgba(14,24,34,.96) 100%); pointer-events: none; }
-.hero .wrap { position: relative; z-index: 2; padding-bottom: 88px; width: 100%; }
-.hero h1 { font-size: clamp(40px, 6.2vw, 78px); max-width: 13em; margin-bottom: 22px; }
-.hero h1 em { font-style: italic; color: var(--gold); }
-.hero .lede { color: var(--on-dark); font-size: clamp(18px, 1.8vw, 22px); max-width: 32em; margin-bottom: 18px; }
-.hero .mediums { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 32px; }
-.hero .ctas { display: flex; gap: 16px; flex-wrap: wrap; }
-.hero-tag { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; color: var(--on-dark-dim); margin-bottom: 18px; text-transform: uppercase; }
-
-/* available now */
-.available .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
-.available p:not(.eyebrow) { color: var(--on-dark); margin-bottom: 28px; max-width: 32em; }
-.available .grid > a { justify-self: center; width: 100%; max-width: 420px; }
-.available img { width: 100%; height: auto; }
-@media (max-width: 860px) { .available .grid { grid-template-columns: 1fr; gap: 32px; } .available .grid > a { order: -1; max-width: 320px; } }
-
-/* story */
-.story .inner { max-width: 40em; }
-.story .tell { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.45; margin-bottom: 16px; }
-.story .tell.turn { color: var(--sea); }
-.story .big { font-family: var(--serif); font-size: clamp(24px, 2.8vw, 34px); line-height: 1.3; margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--rule); max-width: 26em; }
-.story .big em { color: var(--sea); }
-
-/* work */
-.series { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 36px; }
-.work { text-decoration: none; display: block; }
-.work .thumb { aspect-ratio: 4 / 3; border: 1px solid var(--rule); overflow: hidden; position: relative; }
-.work .thumb img { width: 100%; height: 100%; object-fit: cover; }
-.work .thumb .ph { position: absolute; inset: 0; }
-.work .live-thumb { isolation: isolate; }
-.work .thumb iframe.lazy-live { opacity: 0; transition: opacity .6s ease; }
-.work .thumb iframe.lazy-live.ready { opacity: 1; }
-.work .thumb iframe.live-art { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; border: 0; background: #fff; pointer-events: none; }
-.work .live-thumb { cursor: pointer; }
-.work .live-thumb:fullscreen { aspect-ratio: auto; width: 100%; height: 100%; border: 0; cursor: default; background: #fff; }
-.work .live-thumb:fullscreen iframe.live-art { pointer-events: auto; }
-.work .live-thumb:fullscreen .live-tag { display: none; }
-.work .live-thumb.fs { position: fixed; inset: 0; z-index: 9999; aspect-ratio: auto; width: 100%; height: 100%; border: 0; cursor: default; background: #fff; }
-.work .live-thumb.fs iframe.live-art { pointer-events: auto; }
-.work .live-thumb.fs .live-tag { display: none; }
-.live-close { display: none; position: fixed; top: 14px; right: 14px; z-index: 10000; font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold-soft); background: rgba(14,24,34,.88); border: 1px solid var(--gold); padding: 9px 14px; cursor: pointer; }
-.live-thumb.fs .live-close { display: block; }
-.work .live-tag { position: absolute; top: 10px; right: 10px; z-index: 2; transform: translateZ(0); pointer-events: none; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-soft); background: rgba(14,24,34,.82); padding: 5px 9px; }
-.work h3 { font-size: 22px; margin: 14px 0 4px; }
-.work h3 em { font-style: italic; }
-.work .meta { font-family: var(--mono); font-size: 12px; letter-spacing: 1px; color: #8A6E22; text-transform: uppercase; margin-bottom: 4px; }
-.work p { font-size: 16px; color: var(--mid); }
-a.work:hover h3 { color: var(--sea); }
-.ph-il { background: radial-gradient(120% 90% at 30% 20%, rgba(233,212,154,.55), transparent 55%), repeating-linear-gradient(90deg, rgba(201,168,76,.22) 0 2px, transparent 2px 14px), #152230; }
-.ph-bl { background: radial-gradient(60% 60% at 50% 55%, rgba(201,168,76,.6), transparent 70%), radial-gradient(30% 30% at 25% 30%, rgba(42,107,107,.8), transparent 70%), #101b26; }
-.ph-sm { background: conic-gradient(from 40deg at 50% 50%, #152230, rgba(201,168,76,.45), #152230 30%, rgba(42,107,107,.6), #152230 70%); }
-.ph-ce { background: radial-gradient(circle at 50% 50%, rgba(233,212,154,.75) 0 6%, transparent 7% 18%, rgba(201,168,76,.35) 19% 20%, transparent 21%), #0f1a24; }
-.ph-af { background: radial-gradient(35% 35% at 35% 40%, rgba(201,120,90,.55), transparent 70%), radial-gradient(30% 30% at 65% 60%, rgba(201,168,76,.55), transparent 70%), #121e2a; }
-.ph-wm { background: linear-gradient(90deg, #121e2a 49.6%, rgba(233,212,154,.6) 50%, #121e2a 50.4%), radial-gradient(40% 60% at 30% 50%, rgba(42,107,107,.6), transparent 70%), radial-gradient(40% 60% at 70% 50%, rgba(42,107,107,.6), transparent 70%), #121e2a; }
-@media (max-width: 960px) { .series { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 600px) { .series { grid-template-columns: 1fr; } }
-
-/* two lives */
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
-.life { border: 1px solid var(--rule); padding: 32px 30px; }
-.life .when { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #8A6E22; margin-bottom: 12px; }
-.life p { color: var(--mid); font-size: 17px; }
-.life.after { background: var(--deep); border-color: var(--deep); }
-.life.after h3 { color: #fff; }
-.life.after p { color: var(--on-dark); }
-.life.after .when { color: var(--gold); }
-.note { margin-top: 20px; font-size: 16px; color: var(--mid); }
-@media (max-width: 860px) { .pair { grid-template-columns: 1fr; } }
-
-/* shared ground */
-.shared .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
-.shared figure { border: 1px solid rgba(255,255,255,.12); background: #0f1a24; }
-.shared figure canvas { display: block; width: 100%; aspect-ratio: 4 / 3; }
-.shared p { margin-bottom: 14px; }
-.shared .care { margin: 20px 0 22px; padding-left: 18px; border-left: 3px solid var(--gold); color: #fff; }
-.shared a.more { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); }
-.shared .live { margin-top: 64px; }
-.shared .live-label { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-.shared .live-frame { border: 1px solid rgba(255,255,255,.12); background: #000; aspect-ratio: 1280 / 620; width: 100%; overflow: hidden; }
-.shared .live-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-.shared .live-links { margin-top: 14px; }
-.shared .live-links a { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); }
-@media (max-width: 960px) { .shared .grid { grid-template-columns: 1fr; gap: 32px; } .shared figure { order: -1; } }
-/* practice */
-.practice .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 64px; align-items: start; }
-.practice blockquote { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.3; color: var(--sea); border-left: 3px solid var(--gold); padding-left: 20px; }
-.practice p { color: var(--mid); font-size: 17px; margin-bottom: 14px; }
-.practice strong { color: var(--ink); }
-.practice .tech { font-family: var(--mono); font-size: 13px; letter-spacing: 1px; color: #8A6E22; padding-top: 14px; border-top: 1px solid var(--rule); }
-@media (max-width: 960px) { .practice .grid { grid-template-columns: 1fr; gap: 24px; } }
-
-/* built to last */
-.last .grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 64px; }
-.last dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; border-top: 1px solid var(--rule); }
-.last dl div { padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.last dt { font-family: var(--serif); font-size: 19px; font-weight: 700; }
-.last dd { color: var(--mid); font-size: 16px; }
-@media (max-width: 960px) { .last .grid { grid-template-columns: 1fr; gap: 20px; } }
-@media (max-width: 600px) { .last dl { grid-template-columns: 1fr; } }
-
-/* about */
-.about .grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; }
-.about .portrait { aspect-ratio: 4 / 5; background: var(--deep-2); border: 1px solid var(--rule); }
-.about .portrait img { width: 100%; height: 100%; object-fit: cover; }
-.about blockquote { font-family: var(--serif); font-style: italic; font-size: 26px; line-height: 1.3; color: var(--sea); border-left: 3px solid var(--gold); padding-left: 20px; margin: 22px 0; }
-.about p { color: var(--mid); margin-bottom: 14px; }
-.about .facts { list-style: none; margin-top: 18px; border-top: 1px solid var(--rule); }
-.about .facts li { font-size: 16px; color: var(--mid); padding: 9px 0; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; }
-.about .facts li span:last-child { font-family: var(--mono); font-size: 13px; color: #8A6E22; text-align: right; }
-.about a.cv { display: inline-block; margin-top: 16px; font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--sea); }
-@media (max-width: 960px) { .about .grid { grid-template-columns: 1fr; gap: 28px; } .about .portrait { max-width: 380px; } }
-
-/* contact */
-.contact .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: end; }
-.contact h2 { font-size: clamp(34px, 4.6vw, 56px); }
-.contact .box { border: 1px solid rgba(255,255,255,.16); padding: 28px; }
-.contact .box a { color: #fff; }
-.contact .box .k { font-family: var(--mono); font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-top: 12px; }
-@media (max-width: 960px) { .contact .grid { grid-template-columns: 1fr; gap: 30px; } }
-
-footer { background: #0A1219; color: var(--on-dark-dim); padding: 36px 0; font-size: 14px; }
-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px; }
-footer a { color: var(--on-dark); text-decoration: none; }
-footer a:hover { color: #fff; }
-footer nav { display: flex; gap: 22px; flex-wrap: wrap; }
-</style>
-</head>
-<body>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="/">Mark Walhimer</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#lives">Commissions</a></li>
-        <li><a href="#shared-ground">Shared Ground</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a class="btn btn-line" href="#contact">Get in touch</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main>
-
-<!-- HERO -->
-<section class="hero dark" aria-labelledby="hero-title">
-  <canvas id="field" role="img" aria-label="Live generative light field: vertical rods of light breathing slowly, never repeating. The light leans toward the pointer; click or tap to send a pulse."></canvas>
-  <div class="wrap">
-    <p class="hero-tag">Mark Walhimer · Artist</p>
-    <h1 id="hero-title">Some things <em>feel like home.</em></h1>
-    <p class="lede">I make living artworks for the places people return to — lobbies, hospitals, schools and public buildings. Different every day, and open to the people who pass them.</p>
-    <p class="mediums">LED walls &amp; façades · Immersive environments</p>
-    <div class="ctas">
-      <a class="btn btn-solid" href="#work">See the work</a>
-      <a class="btn btn-line" href="#contact">Get in touch</a>
-    </div>
-  </div>
-</section>
-
-<!-- AVAILABLE NOW -->
-<section class="available dark" id="available">
-  <div class="wrap grid">
-    <div>
-      <p class="eyebrow">Available now</p>
-      <h2>Orbs 2026</h2>
-      <p>Fifteen orbs, each its own seed, breathing slowly for sixty seconds. Record your own in landscape, portrait, or square 4K. Fifteen 1/1s, 0.015 ETH each.</p>
-      <a class="btn btn-solid" href="/orbs-2026/">See the Orbs</a>
-    </div>
-    <a href="/orbs-2026/" tabindex="-1" aria-hidden="true"><img src="/img/orbs-2026.jpg" alt="" width="800" height="800" loading="lazy"></a>
-  </div>
-</section>
-
-<!-- STORY -->
-<section class="story">
-  <div class="wrap">
-    <div class="inner">
-      <p class="eyebrow">A money clip</p>
-      <p class="tell">My sister gave me a money clip. I carry it every day. It feels like home — someone cared enough to give me something that was part of them, and now it's part of me.</p>
-      <p class="tell turn">That's what a work in a lobby, a hospital or a school can be for the people who pass it every day.</p>
-    </div>
-    <p class="big">Not a video on a loop. Not a screen on a wall. A living system written for one place, that never shows the same moment twice — <em>and belongs to everyone who passes it.</em></p>
-  </div>
-</section>
-
-<!-- WORK -->
-<section class="cream" id="work">
-  <div class="wrap">
-    <p class="eyebrow">Work</p>
-    <h2>Six series, <em>one way of building.</em></h2>
-    <div class="series">
-      <!-- Replace each .ph div with <img src="/img/…webp" alt="…" loading="lazy" width="800" height="600"> when stills are ready -->
-      <article class="work"><div class="thumb live-thumb" id="il-thumb" role="button" tabindex="0" aria-label="Invisible Layer — live artwork. Click for full screen."><iframe class="live-art" id="il-frame" src="/sketches/invisible-layer/invisible-layer-august-29-2026.html" title="Invisible Layer — live artwork" loading="lazy" allow="fullscreen"></iframe><span class="live-tag">Live &middot; click for full screen</span><button type="button" class="live-close" id="il-close">Close &times;</button></div><h3><em>Invisible Layer</em></h3><p class="meta">Lobbies · Immersive Environments</p><p>Using the computer's "Invisible Layer" to translate RGB to XYZ.</p></article>
-      <a class="work" href="/sketches/bloom/bloom-four-walls.html"><div class="thumb"><div class="ph ph-bl"></div><iframe class="live-art lazy-live" data-src="/sketches/bloom/bloom-four-walls.html?embed=1" data-silence="1" title="Bloom / Release — live preview" tabindex="-1" aria-hidden="true"></iframe></div><h3><em>Bloom / Release</em></h3><p class="meta">Projection room · piano</p><p>Growth, full bloom, then release across four walls. View live →</p></a>
-      <a class="work" href="/installations/surrender-machines.html"><div class="thumb"><div class="ph ph-sm"></div><iframe class="live-art lazy-live" data-src="/installations/surrender-machines.html?embed=1" title="Surrender Machines — live preview" tabindex="-1" aria-hidden="true"></iframe></div><h3><em>Surrender Machines</em></h3><p class="meta">LED wall · interactive</p><p>A machine driven by anger, ego and attachment. View live →</p></a>
-      <article class="work"><div class="thumb"><div class="ph ph-ce"></div></div><h3><em>Centered</em></h3><p class="meta">Waiting rooms</p><p>Quiet and meditative, for rooms where people wait.</p></article>
-      <a class="work" href="/sketches/bloom/seeded-flower-v5-copy.html?format=landscape"><div class="thumb"><div class="ph ph-af"></div><iframe class="live-art lazy-live" data-src="/sketches/bloom/seeded-flower-v5-copy.html?format=landscape" title="Artificial Flowers — live preview" tabindex="-1" aria-hidden="true"></iframe></div><h3><em>Artificial Flowers</em></h3><p class="meta">Healthcare · hospitality</p><p>Growth, bloom and color for warm public rooms. View live →</p></a>
-      <article class="work"><div class="thumb"><div class="ph ph-wm"></div></div><h3><em>Witness Mirror</em></h3><p class="meta">Civic · memorial</p><p>Presence and reflection — a work about being seen.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- TWO LIVES -->
-<section id="lives">
-  <div class="wrap">
-    <p class="eyebrow">Commissions</p>
-    <h2>One work, <em>two lives.</em></h2>
-    <div class="pair">
-      <article class="life">
-        <p class="when">By day</p>
-        <h3>The room runs on its own</h3>
-        <p>Calm, and a little different every day, for everyone who walks through.</p>
-      </article>
-      <article class="life after">
-        <p class="when">After school</p>
-        <h3>The room belongs to the kids</h3>
-        <p>Neighborhood kids — especially kids who learn differently — take control of color, pace and rules. When they leave, the work carries a trace of their afternoon.</p>
-      </article>
-    </div>
-    <p class="note">Planned with local schools for each site. Kids control the rules, never the system.</p>
-  </div>
-</section>
-
-<!-- SHARED GROUND -->
-<section class="shared dark" id="shared-ground">
-  <div class="wrap grid">
-    <div>
-      <p class="eyebrow">Shared Ground</p>
-      <h2>Same ground. <em>Different eyes.</em></h2>
-      <p>Each visitor carries one thread of a local archive. Apart, the histories drift to opposite walls. Together, the photographs that belong to both surface between them.</p>
-      <p>Someone looking at ancestors who were enslaved, and a grandparent showing grandchildren the town they grew up in, stand on the same floor and see different histories. The work doesn't choose between them.</p>
-      <p class="care">Made from a town's, a company's or a university's archive — with the communities in it deciding what appears.</p>
-      <a class="more" href="/installations/shared-ground/index.html">See Shared Ground →</a>
-    </div>
-    <figure>
-      <canvas id="ground" role="img" aria-label="Animated study: two drifting threads of light; where they come close, photograph frames surface between them"></canvas>
-    </figure>
-  </div>
-  <div class="wrap live">
-    <p class="live-label">Live &middot; move your cursor to carry one history through the space</p>
-    <div class="live-frame">
-      <iframe src="/sketches/shared-ground.html#stage" title="Shared Ground — live interactive demo" scrolling="no" loading="lazy"></iframe>
-    </div>
-    <p class="live-links"><a href="/sketches/shared-ground.html">Open full page &rarr;</a></p>
-  </div>
-</section>
-
-<!-- PRACTICE -->
-<section class="practice cream" id="practice">
-  <div class="wrap grid">
-    <div>
-      <p class="eyebrow">Practice</p>
-      <blockquote>“I use code and real-time systems as a lens for acceptance, control, and agency.”</blockquote>
-    </div>
-    <div>
-      <p>I call the method <strong>Machine DNA</strong>: one seed of code, many bodies — a screen, a wall of light, a room.</p>
-      <p>It began with <strong>Surrender Machines</strong> and a question: could a machine surrender for us? It has become a question about who gets control — the machine, or the people around it.</p>
-      <p class="tech">p5.js · WebGL · GLSL · every work runs live, offline, in real time</p>
-    </div>
-  </div>
-</section>
-
-<!-- BUILT TO LAST -->
-<section class="last" id="process">
-  <div class="wrap grid">
-    <div>
-      <p class="eyebrow">Built to last</p>
-      <h2>Made to survive <em>the second year.</em></h2>
-      <p class="lede">I'm on site from the first visit to the final calibration.</p>
-    </div>
-    <dl>
-      <div><dt>It starts itself</dt><dd>After a power cut, no one has to press play.</dd></div>
-      <div><dt>It never changes overnight</dt><dd>Runs offline. No surprise updates.</dd></div>
-      <div><dt>It's safe to hand over</dt><dd>People control the rules, not the system.</dd></div>
-      <div><dt>It outlives its hardware</dt><dd>Code archived; reinstalled, never remade.</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="about cream" id="about">
-  <div class="wrap grid">
-    <div class="portrait"><!-- <img src="/img/mark-walhimer-studio.webp" alt="Mark Walhimer in the studio" width="800" height="1000" loading="lazy"> --></div>
-    <div>
-      <p class="eyebrow">About</p>
-      <h2>Mark <em>Walhimer</em></h2>
-      <p>Mark Walhimer trained in the studios of Judy Pfaff and Donald Lipski, studied at Skidmore College and Pratt Institute, and has spent many years planning museums as managing partner of Museum Planning, LLC.</p>
-      <blockquote>“The room is the art.”</blockquote>
-      <ul class="facts">
-        <li><span><em>Technical Objects Exist</em> — Surrender Machine 77823</span><span>ICA Miami · 2026</span></li>
-        <li><span><em>Miradas Tangentes</em></span><span>Madrid · 2026</span></li>
-        <li><span><em>The Wrong Biennale</em> — Eclipse</span><span>Online · 2026</span></li>
-        <li><span><em>Async Museum</em> — Bloom / Release</span><span>Online · 2026</span></li>
-      </ul>
-      <a class="cv" href="/bio/index.html">Full CV →</a>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact dark" id="contact">
-  <div class="wrap grid">
-    <div>
-      <p class="eyebrow">Get in touch</p>
-      <h2>Tell me about <em>the room.</em></h2>
-      <p class="lede">Where it is — inside or out — and who passes through it every day.</p>
-      <p style="margin-top:28px;"><a class="btn btn-solid" href="mailto:mark@walhimer.com?subject=About%20a%20room">Email the studio</a></p>
-    </div>
-    <div class="box">
-      <p class="k">Email</p><p><a href="mailto:mark@walhimer.com">mark@walhimer.com</a></p>
-      <p class="k">Phone</p><p><a href="tel:+14157945252">415-794-5252</a></p>
-    </div>
-  </div>
-</section>
-
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:#111;font:17px/1.45 "Instrument Sans",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,p,figure,ol{margin:0;padding:0}
+.in{padding-inline:max(4vw,18px)}
+.top{background:#121214;color:#fff}
+header{padding-block:clamp(18px,2.4vw,32px) clamp(18px,2.6vw,36px)}
+.who{display:flex;justify-content:space-between;gap:16px;font-size:16px;margin-bottom:clamp(16px,2.4vw,34px)}
+.who b,h3{font-weight:500}
+h1,h2{font-weight:400;letter-spacing:-.018em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(28px,4vw,54px);max-width:23em}
+h2{font-size:clamp(25px,2.7vw,38px)}
+.lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px clamp(28px,5vw,84px);align-items:start}
+header ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;line-height:1.35}
+header li b{display:block;font-weight:500}header li span{color:#b9b9bd;display:block}
+.live{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.live canvas{display:block;width:100%;aspect-ratio:5/5.6}
+.live figcaption{padding:16px 18px 0 max(4vw,18px)}
+.live figure+figure figcaption{padding-left:18px}
+h3{margin:0;font-size:clamp(20px,1.9vw,26px);line-height:1.2}
+.live p{color:#b9b9bd;max-width:21em}
+.seed{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding-block:22px clamp(32px,4vw,60px)}
+.seed p{color:#b9b9bd;font-size:15px}
+button{font:500 16px/1 "Instrument Sans",Helvetica,Arial,sans-serif;min-height:46px;padding:0 22px;border:0;border-radius:23px;background:#111;color:#fff;cursor:pointer}
+button:hover{background:#3a3a3a}#grow{background:#fff;color:#111}#grow:hover{background:#ddd}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+article{display:flex;flex-direction:column}
+.pk{background:#ffd6ea}.yl{background:#ffff14}.dk{background:#0a0a0b;color:#fff}
+.tx{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:22px 18px clamp(24px,2.6vw,40px) max(1.8vw,18px)}
+.trio article:first-child .tx{padding-left:max(4vw,18px)}
+.trio h2{font-size:clamp(20px,1.85vw,27px);line-height:1.18}
+.pic{position:relative;aspect-ratio:1;overflow:hidden}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.yl img{transform:scale(1.14)}.orb img{clip-path:circle(46.2%)}
+.sm img{transform:scale(1.13)}
+#run{transition:opacity 2.4s}
+#run.off{opacity:0}
+.dk button{background:#fff;color:#111}.dk button:hover{background:#ddd}
+.act{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;min-height:46px;font-size:15px}
+.trio a{color:inherit;text-underline-offset:3px}
+.ctx{padding-block:clamp(34px,4.6vw,76px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px clamp(28px,5vw,84px)}
+.ctx p{font-size:clamp(17px,1.45vw,20px);max-width:36em}.ctx p+p{margin-top:14px}
+.dt{font-weight:500}
+.first{padding-top:clamp(24px,2.8vw,42px)}.first .dt{margin-top:6px}
+.sh{font-size:15px;line-height:1.4;margin-bottom:8px}
+.more{background:#121214;color:#fff;margin-top:clamp(34px,4.6vw,76px)}
+.more>h2{padding-block:clamp(28px,3.4vw,54px);max-width:30em}
+.six{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.six img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.six article>div{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 18px clamp(24px,2.6vw,40px) max(1.8vw,18px)}
+.six article:nth-child(4n+1)>div{padding-left:max(4vw,18px)}
+@media(max-width:960px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.six article:nth-child(2n+1)>div{padding-left:max(4vw,18px)}}
+.six h3{font-weight:400;letter-spacing:-.012em}
+.six .at{font-size:15px;margin-bottom:auto;padding-bottom:10px}
+.six a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;padding-block:8px}
+.year{padding-block:clamp(34px,4.6vw,76px)}
+ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,48px);margin-top:clamp(20px,2.6vw,40px)}
+ol p{margin-top:8px;color:#4c4c4c;max-width:25em}
+footer{background:#111;color:#fff;padding-block:clamp(30px,4vw,60px);display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;align-items:end}
+footer p{color:#c9c9c9;max-width:36em}
+footer nav{display:grid;gap:4px;font-size:clamp(20px,2.1vw,28px)}
+footer a{color:#fff;overflow-wrap:anywhere;text-underline-offset:4px;text-decoration-thickness:1px;padding-block:6px}
+a:focus-visible,button:focus-visible{outline:3px solid #ff7a24;outline-offset:3px}
+@media(max-width:640px){.lead{grid-template-columns:1fr}
+.live{grid-template-columns:1fr 1fr}.live figure:last-child{grid-column:1/-1}
+.live figure:last-child canvas{aspect-ratio:5/4}
+.live figcaption,.live figure+figure figcaption{padding:12px 12px 18px 18px;font-size:16px}
+.trio,.six,.ctx,ol,footer{grid-template-columns:1fr}.six article>div{padding-inline:18px}.trio h2{font-size:24px}.trio .tx{padding-inline:18px}}
+.menu{display:flex;flex-wrap:wrap;gap:4px 24px}.menu a{color:#fff;text-decoration:none;padding-block:4px}.menu a:hover{text-decoration:underline;text-underline-offset:4px}
+.cat{background:#f3f3f1;padding-block:clamp(34px,4.6vw,76px)}
+.cat>p{margin-top:12px;max-width:36em}
+.cat ul{list-style:none;margin:clamp(20px,2.6vw,40px) 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(22px,3vw,48px)}
+.cat li{border-top:1px solid #cfcfca}
+.cat li a{display:block;padding:14px 0;color:inherit;text-decoration:none;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.012em}
+.cat li a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.all{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:23px;background:#111;color:#fff;text-decoration:none;font-weight:500;font-size:16px}.all:hover{background:#3a3a3a}
+.ways{padding-top:0}.ways ol a{color:#111;text-underline-offset:4px}
+@media(max-width:640px){.who{flex-direction:column;gap:6px}.menu{gap:4px 18px}.cat ul{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#run{transition:none}}
+</style></head><body>
+<div class="top"><header class="in"><div class="who"><b>Mark Walhimer</b><nav class="menu" aria-label="Main"><a href="#work">Work</a><a href="#catalog">Catalog</a><a href="https://walhimer.com/collect/">Available</a><a href="https://walhimer.com">Exhibitions</a><a href="https://mark-walhimer.com/bio/index.html">CV</a><a href="#contact">Contact</a></nav></div>
+<div class="lead"><h1>I grow each work from one seed of code into a screen, a wall or a room.</h1>
+<ul><li><b>Emotions</b> Each work is a feeling, running in real time. <span>Centered launches in spring 2027.</span></li>
+<li><b>Screen, wall, room</b> The same code can fill a monitor, a frame or four walls. <span>Bloom launches in spring 2027.</span></li>
+<li><b>Surrender</b> Could a machine surrender for us? <span>Surrender Machines launch in spring 2027.</span></li></ul></div></header>
+<div class="live">
+<figure><canvas id="c-screen" role="img" aria-label="The artwork Centered running on a monitor on a desk"></canvas><figcaption><h3>A screen</h3><p>Small live editions, for people who collect code.</p></figcaption></figure>
+<figure><canvas id="c-wall" role="img" aria-label="The same artwork framed on a wall above a bench"></canvas><figcaption><h3>A wall</h3><p>A framed piece that runs on its own, for people who want to live with it.</p></figcaption></figure>
+<figure><canvas id="c-room" role="img" aria-label="The same artwork filling three walls of a room, with a person standing in it"></canvas><figcaption><h3>A room</h3><p>For hospitals, universities and museums.</p></figcaption></figure>
+</div>
+<div class="in first"><h2>First launch: Centered</h2><p class="dt">On sale spring 2027</p></div>
+<div class="in seed"><button id="grow" type="button">Grow a new seed</button><p id="note">Centered, 2026. One work, running live in all three places.</p></div>
+</div><main>
+<div class="trio" id="work">
+<article class="pk"><div class="pic orb"><img src="/img/home-2027/orbs.jpg" alt="A round orb of soft pink, orange and yellow rings"></div>
+<div class="tx"><h2>My artworks are emotions written in code, and each one runs in real time with its own character and its own lifespan.</h2><div><p class="sh">Fifteen works, each grown from its own seed.</p><p class="dt">Orbs, 2026. Available now</p><p class="act"><a href="https://mark-walhimer.com/orbs-2026/">See the Orbs</a></p></div></div></article>
+<article class="yl"><div class="pic"><img src="/img/home-2027/bloom-938.jpg" alt="A soft magenta column glowing in the middle of bright yellow"></div>
+<div class="tx"><h2>Color grows, holds and lets go, on a screen or across four walls.</h2><div><p class="sh">Pictured: 938 (bloom). Four Walls was shown online at Async Museum, 2026.</p><p class="dt">On sale spring 2027</p><p class="act"><a href="https://mark-walhimer.com/sketches/bloom/bloom-four-walls.html">Bloom, live on four walls</a></p></div></div></article>
+<article class="dk"><div class="pic sm"><img src="/img/home-2027/surrender-77823-after.jpg" alt="The machine faded to a pale gray shadow"><img id="run" src="/img/home-2027/surrender-77823.jpg" alt="Tangled machine of translucent purple, yellow and orange gears"></div>
+<div class="tx"><h2>My machines began with a question that started as a pun: could a machine surrender for us? I’m still asking what we can control and what we have to accept.</h2><div><p class="sh">Shown in Technical Objects Exist, curated by Doreen Ríos, with Loop Art Critique and ICA Miami, 2026.</p><p class="dt">New Surrender Machines on sale spring 2027</p><div class="act"><button id="give" type="button">Surrender</button><a href="https://mark-walhimer.com/sketches/loop-art-critique-2026/machine-aesthetic/ghost_dense_77823_room.html">Surrender Machine 77823, live</a></div></div></div></article>
+</div>
+<section class="in ctx"><h2>I think of these works as technical objects.</h2>
+<div><p>In 1958 the philosopher Gilbert Simondon wrote that a technical object isn’t a fixed thing. It has a beginning, and it keeps developing along with the setting it works in. One seed does that here, on a screen, on a wall and in a room.</p>
+<p>In 1967 Sol LeWitt wrote, “The idea becomes a machine that makes the art.” I’m asking what happens when that machine is told to surrender.</p></div></section>
+<section class="more"><h2 class="in">Eight more works, from a feeling to a screen, a wall and a building, and back to the machine.</h2>
+<div class="six">
+<article style="background:#11161f;color:#fff"><img loading="lazy" src="/img/home-2027/sampled-arc.jpg" alt="Soft gray light rippling across dark water"><div><h3>Sampled Arc</h3><p>Water and light, for sadness, hope, and nostalgia for what never was. Picture and sound grow from the same seed.</p><p class="at">A feeling. Part of Saudade, curated by Lampwrecked, 2026. One of one.</p><p class="dt">Sold September 2026</p><a href="https://objkt.com/tokens/KT19beXXFz7Zk1sxDyhiRq7YYo8YWdnBx1vz/12">See it on objkt</a></div></article>
+<article style="background:#dcf6d6;color:#111"><img loading="lazy" src="/img/home-2027/artificial-flowers.jpg" alt="Translucent pastel flowers on colored stems standing in thin green grass"><div><h3>Artificial Flowers</h3><p>Flowers as machines. A picture of a plastic flower is still artificial.</p><p class="at">A feeling.</p><p class="dt">On sale fall 2027</p><a href="https://mark-walhimer.com/sketches/bloom/seeded-flower-v5.html">Run it live</a></div></article>
+<article style="background:#dcd8ff;color:#111"><img loading="lazy" src="/img/home-2027/918-forward.jpg" alt="Pastel translucent planes opening like a corridor"><div><h3>918 (forward)</h3><p>Translucent planes open like a corridor.</p><p class="at">A screen. Shown in Miradas Tangentes, curated by Luz Otxoa, Artlab Siroco, Madrid, 2026.</p><p class="dt">For exhibitions, all year</p></div></article>
+<article style="background:#ffe0d2;color:#111"><img loading="lazy" src="/img/home-2027/light-art.jpg" alt="Nine panels of soft color in three columns inside a thin frame"><div><h3>Light Art</h3><p>Nine panels of slow color, in code. It began as the model for a light sculpture.</p><p class="at">A wall.</p><p class="dt">On sale fall 2027</p><a href="https://mark-walhimer.com/sketches/light-art.html">Run it live</a></div></article>
+<article style="background:#26104f;color:#fff"><img loading="lazy" src="/img/home-2027/corner.jpg" alt="Purple and blue corridor of light set into the dark corner of a building"><div><h3>The Corner as a Window</h3><p>The dark corner of a building opens into depth.</p><p class="at">A building. This one is a proposal.</p><p class="dt">By commission, all year</p></div></article>
+<article style="background:#ff6fe6;color:#111"><img loading="lazy" src="/img/home-2027/invisible-layer.jpg" alt="A long corridor of pink, yellow and orange code running to a vanishing point"><div><h3>Invisible Layer</h3><p>Past experiences keep running underneath, driving motion, color and direction.</p><p class="at">The machine, from inside.</p><p class="dt">On sale fall 2027</p><a href="https://mark-walhimer.com/sketches/loop-art-critique-alumni-show-2026/loop-alumni-show-invisible-layer-poc.html">Run it live</a></div></article>
+<article style="background:#000;color:#fff"><img loading="lazy" src="/img/home-2027/technical.jpg" alt="White technical line drawing of cubes, springs and arrows on black"><div><h3>Technical Drawing</h3><p>A technical schematic of feelings.</p><p class="at">The machine, drawn. It can also be plotted in ink on paper.</p><p class="dt">On sale fall 2027</p><a href="https://mark-walhimer.com/sketches/technical/technical-drawing.html">Run it live</a></div></article>
+<article style="background:#fff;color:#111"><img loading="lazy" src="/img/home-2027/surrender-1909113409.jpg" alt="Dense black wireframe machine of wheels and beams on white"><div><h3>Surrender Machine (seed 1909113409)</h3><p>Gravity pulls the machine apart. Then it resets and starts again.</p><p class="at">The machine, surrendering. Part of Myths &amp; Legends, curated by TAN-TAN, 2026. One of one.</p><p class="dt">Sold July 2026</p><a href="https://objkt.com/tokens/KT1EPu9TutQf5VywPKEu8AKGtiw9UXzEJ46h/9">See it on objkt</a></div></article>
+</div></section>
+<section class="in cat" id="catalog"><h2>The catalog</h2>
+<p>Every series, from first sketches to finished works. Most of it runs live in your browser.</p>
+<ul>
+<li><a href="https://mark-walhimer.com/sketches/invisible-layer/">Invisible Layer</a></li>
+<li><a href="https://mark-walhimer.com/sketches/surrender/">Surrender Machines</a></li>
+<li><a href="https://mark-walhimer.com/sketches/bloom/">Bloom</a></li>
+<li><a href="https://mark-walhimer.com/sketches/orbs-2026/">Orbs 2026</a></li>
+<li><a href="https://mark-walhimer.com/sketches/marfa-2026/">Marfa 2026</a></li>
+<li><a href="https://mark-walhimer.com/sketches/technical/">Technical</a></li>
+<li><a href="https://mark-walhimer.com/sketches/miradas-tangentes-2026/">Miradas Tangentes</a></li>
+<li><a href="https://mark-walhimer.com/sketches/emergent-discs/">Emergent Discs</a></li>
+<li><a href="https://mark-walhimer.com/sketches/fluid-dynamics/">Fluid Dynamics</a></li>
+<li><a href="https://mark-walhimer.com/sketches/moon-walking/">Moon &amp; Walking</a></li>
+<li><a href="https://mark-walhimer.com/sketches/traveling-landscape/">Traveling Landscape</a></li>
+<li><a href="https://mark-walhimer.com/sketches/brice-marden/">Brice Marden</a></li>
+</ul>
+<a class="all" href="https://mark-walhimer.com/sketches/index.html">Open the full catalog</a></section>
+<section class="in year"><h2>How the work reaches people in 2027</h2>
+<ol><li><h3>Spring</h3><p>Centered, then Bloom, then Surrender Machines.</p></li>
+<li><h3>Summer</h3><p>The first wall piece, finished and running on its own.</p></li>
+<li><h3>Fall</h3><p>Artificial Flowers, Light Art, Invisible Layer and Technical Drawing. Wall pieces go into real homes and shared spaces, which leads to the rooms.</p></li></ol></section>
+<section class="in year ways" id="contact"><h2>Collect it, commission it or show it.</h2>
+<ol><li><h3>Collect</h3><p>Live editions and one-of-one works. <a href="https://walhimer.com/collect/">See what’s available</a></p></li>
+<li><h3>Commission</h3><p>A wall or a room for a hospital, university or museum. <a href="mailto:mark@walhimer.com?subject=A%20commission">Tell me about the place</a></p></li>
+<li><h3>Show</h3><p>Galleries and curators can see past shows at <a href="https://walhimer.com">walhimer.com</a> or <a href="mailto:mark@walhimer.com?subject=Showing%20the%20work">write to me</a>.</p></li></ol></section>
 </main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 Mark Walhimer</span>
-    <nav aria-label="Footer">
-      <a href="/editions/">Editions &amp; studies</a>
-      <a href="/bio/index.html">Full CV</a>
-      <a href="https://www.instagram.com/markwalhimer/" rel="noopener">Instagram</a>
-      <a href="https://www.museumplanning.com/">Museum Planning, LLC</a>
-    </nav>
-  </div>
-</footer>
-
-<script>
-(function () {
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  /* Runs draw(time) only while the canvas is on screen and the tab is visible. */
-  function animate(canvas, layout, draw) {
-    var raf = null, visible = true;
-    function frame(t) { draw(t); if (!reduce && visible && !document.hidden) raf = requestAnimationFrame(frame); }
-    function start() { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
-    layout(); draw(4000);
-    if (!reduce) start();
-    window.addEventListener('resize', function () { layout(); if (reduce) draw(4000); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) {
-        visible = e[0].isIntersecting;
-        if (visible && !reduce) start(); else if (raf) { cancelAnimationFrame(raf); raf = null; }
-      }).observe(canvas);
-    }
-    document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { if (raf) { cancelAnimationFrame(raf); raf = null; } }
-      else if (visible && !reduce) start();
-    });
-  }
-
-  function makeNoise() {
-    var seed = Math.random() * 1000;
-    return function (x) {
-      var i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f);
-      function r(n) { var s = Math.sin((n + seed) * 127.1) * 43758.5453; return s - Math.floor(s); }
-      return r(i) * (1 - u) + r(i + 1) * u;
-    };
-  }
-
-  function sizeCanvas(canvas, ctx) {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = canvas.clientWidth, h = canvas.clientHeight;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { w: w, h: h };
-  }
-
-  /* Light field — rods of light breathing at a resting pace. */
-  function field(canvas, opts) {
-    var ctx = canvas.getContext('2d'), noise = makeNoise(), w = 0, h = 0, rods = [];
-    var px = 0, presence = 0, presenceTarget = 0, ripples = [];
-
-    /* Interaction: the light leans toward whoever is near; a click or tap sends a pulse across the field. */
-    if (opts.interactive && !reduce) {
-      var host = canvas.parentNode;
-      var at = function (e) { return e.clientX - canvas.getBoundingClientRect().left; };
-      host.addEventListener('pointermove', function (e) { px = at(e); presenceTarget = 1; });
-      host.addEventListener('pointerleave', function () { presenceTarget = 0; });
-      host.addEventListener('pointerdown', function (e) {
-        if (e.target.closest && e.target.closest('a, button')) return;
-        px = at(e); presenceTarget = 1;
-        ripples.push({ x: px, t0: performance.now() / 1000 });
-        if (ripples.length > 6) ripples.shift();
-      });
-      host.addEventListener('pointercancel', function () { presenceTarget = 0; });
-    }
-
-    function layout() {
-      var s = sizeCanvas(canvas, ctx); w = s.w; h = s.h; rods = [];
-      var gap = Math.max(opts.gap, w / opts.maxRods);
-      for (var x = gap * 0.5; x < w; x += gap) {
-        var t = x / w;
-        var len = h * (opts.minLen + (opts.maxLen - opts.minLen) * (0.5 + 0.5 * Math.sin(t * Math.PI * 2.3 + 0.6)) * (0.7 + 0.3 * noise(t * 9)));
-        rods.push({ x: x, len: len, phase: noise(t * 4 + 3) * Math.PI * 2, depth: 0.45 + 0.55 * noise(t * 13 + 7) });
-      }
-    }
-    function draw(time) {
-      var s = time / 1000;
-      ctx.fillStyle = opts.bg; ctx.fillRect(0, 0, w, h);
-      var breath = 0.5 + 0.5 * Math.sin(s * (2 * Math.PI / 6.5));
-      presence += (presenceTarget - presence) * 0.07;
-      if (ripples.length && s - ripples[0].t0 > 3.2) ripples.shift();
-      for (var i = 0; i < rods.length; i++) {
-        var r = rods[i];
-        var wave = 0.5 + 0.5 * Math.sin(s * 0.55 - r.x / w * 5.5 + r.phase);
-        var drift = noise(s * 0.08 + i * 0.37);
-        var infl = 0;
-        if (opts.interactive && !reduce) {
-          var dx = (r.x - px) / (w * 0.13);
-          infl = presence * Math.exp(-dx * dx);
-          for (var k = 0; k < ripples.length; k++) {
-            var age = s - ripples[k].t0;
-            if (age < 0 || age > 3.2) continue;
-            var rd = (Math.abs(r.x - ripples[k].x) - age * w * 0.38) / (w * 0.05);
-            infl += Math.exp(-rd * rd) * (1 - age / 3.2);
-          }
-          infl = Math.min(1.4, infl);
-        }
-        var glow = (0.18 + 0.82 * wave * (0.55 + 0.45 * breath)) * r.depth * (0.75 + 0.25 * drift) + infl * 0.8 * r.depth;
-        var bottom = opts.top + r.len * (0.97 + 0.03 * breath) + infl * h * 0.2 * r.depth;
-        var g = ctx.createLinearGradient(0, opts.top, 0, bottom);
-        g.addColorStop(0, 'rgba(201,168,76,' + (0.06 * r.depth).toFixed(3) + ')');
-        g.addColorStop(1, 'rgba(243,217,138,' + Math.min(1, glow).toFixed(3) + ')');
-        ctx.strokeStyle = g; ctx.lineWidth = opts.rodW * (0.7 + 0.5 * r.depth); ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(r.x, opts.top); ctx.lineTo(r.x, bottom); ctx.stroke();
-        var by = opts.top + ((s * 0.06 + r.phase / 6.283) % 1) * (bottom - opts.top);
-        ctx.fillStyle = 'rgba(255,241,196,' + (0.55 * glow).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(r.x, by, opts.rodW * 1.1, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = 'rgba(255,241,196,' + Math.min(1, glow * 1.1).toFixed(3) + ')';
-        ctx.shadowColor = 'rgba(243,217,138,0.9)'; ctx.shadowBlur = 14 * glow;
-        ctx.beginPath(); ctx.arc(r.x, bottom, opts.rodW * 1.25, 0, Math.PI * 2); ctx.fill();
-        ctx.shadowBlur = 0;
-      }
-    }
-    animate(canvas, layout, draw);
-  }
-
-  /* Shared Ground study — two threads drift; where they come close, frames surface between them. */
-  function ground(canvas) {
-    var ctx = canvas.getContext('2d'), noise = makeNoise(), w = 0, h = 0, frames = [];
-    function layout() {
-      var s = sizeCanvas(canvas, ctx); w = s.w; h = s.h; frames = [];
-      for (var i = 0; i < 14; i++) frames.push({ ox: noise(i * 3.1) - 0.5, oy: noise(i * 5.7 + 2) - 0.5, ar: 0.65 + 0.5 * noise(i * 1.9 + 9), k: i / 14 });
-    }
-    function thread(cx, cy, s, off, color) {
-      for (var i = 0; i < 46; i++) {
-        var a = i * 2.399 + s * 0.15 + off, r = Math.sqrt(i) * w * 0.022 * (0.8 + 0.4 * noise(s * 0.3 + i));
-        ctx.fillStyle = color.replace('A', (0.25 + 0.6 * noise(s * 0.5 + i * 0.7 + off)).toFixed(3));
-        ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1.6 + 1.4 * noise(i + off), 0, Math.PI * 2); ctx.fill();
-      }
-    }
-    function draw(time) {
-      var s = time / 1000;
-      ctx.fillStyle = '#0f1a24'; ctx.fillRect(0, 0, w, h);
-      var near = 0.5 + 0.5 * Math.sin(s * (2 * Math.PI / 40) - 1.2); // ~40 s approach and retreat
-      var spread = 0.06 + 0.3 * (1 - near);
-      var ax = w * (0.5 - spread) + w * 0.04 * (noise(s * 0.1) - 0.5), ay = h * (0.45 + 0.15 * (noise(s * 0.07 + 4) - 0.5));
-      var bx = w * (0.5 + spread) + w * 0.04 * (noise(s * 0.1 + 8) - 0.5), by = h * (0.55 + 0.15 * (noise(s * 0.07 + 11) - 0.5));
-      var mx = (ax + bx) / 2, my = (ay + by) / 2;
-      var surface = Math.max(0, (near - 0.45) / 0.55);
-      for (var i = 0; i < frames.length; i++) {
-        var f = frames[i], vis = Math.max(0, Math.min(1, surface * 1.6 - f.k));
-        if (vis <= 0) continue;
-        var fw = w * 0.11, fh = fw * f.ar;
-        var x = mx + f.ox * w * 0.42 - fw / 2, y = my + f.oy * h * 0.5 - fh / 2;
-        ctx.fillStyle = 'rgba(201,180,140,' + (0.1 * vis).toFixed(3) + ')';
-        ctx.fillRect(x, y, fw, fh);
-        ctx.strokeStyle = 'rgba(233,212,154,' + (0.55 * vis).toFixed(3) + ')';
-        ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, y + 0.5, fw, fh);
-      }
-      thread(ax, ay, s, 0, 'rgba(233,212,154,A)');
-      thread(bx, by, s, 3.3, 'rgba(110,190,185,A)');
-    }
-    animate(canvas, layout, draw);
-  }
-
-  /* Invisible Layer — live artwork in its card. Inert in the card (page scrolling is never trapped);
-     click opens it full screen, where it is fully interactive. */
-  (function () {
-    var thumb = document.getElementById('il-thumb'), frame = document.getElementById('il-frame'), closeBtn = document.getElementById('il-close');
-    if (!thumb || !frame) return;
-    var canFs = !!(thumb.requestFullscreen || thumb.webkitRequestFullscreen);
-    function isFs() { return document.fullscreenElement === thumb || document.webkitFullscreenElement === thumb || thumb.classList.contains('fs'); }
-    function focusArt() { try { frame.contentWindow.focus(); } catch (e) {} }
-    function enter() {
-      if (isFs()) return;
-      if (canFs) {
-        var p = (thumb.requestFullscreen || thumb.webkitRequestFullscreen).call(thumb);
-        if (p && p.then) p.then(focusArt, function () { fallbackOn(); });
-        else focusArt();
-      } else { fallbackOn(); }
-    }
-    function fallbackOn() { thumb.classList.add('fs'); document.documentElement.style.overflow = 'hidden'; focusArt(); }
-    function fallbackOff() { thumb.classList.remove('fs'); document.documentElement.style.overflow = ''; }
-    function exit() {
-      if (thumb.classList.contains('fs')) { fallbackOff(); return; }
-      if (document.fullscreenElement === thumb && document.exitFullscreen) document.exitFullscreen();
-    }
-    thumb.addEventListener('click', function (e) { if (e.target === closeBtn) return; enter(); });
-    thumb.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === thumb) { e.preventDefault(); enter(); } });
-    closeBtn.addEventListener('click', function (e) { e.stopPropagation(); exit(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && thumb.classList.contains('fs')) fallbackOff(); });
-    document.addEventListener('fullscreenchange', focusArt);
-    frame.addEventListener('load', function () {
-      try {
-        var w = frame.contentWindow, d = frame.contentDocument;
-        /* Use the piece's own H key to hide its on-screen control text inside the small card. */
-        setTimeout(function () { d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'h' })); }, 400);
-        d.addEventListener('keydown', function (e) { if (e.key === 'Escape') exit(); });
-      } catch (e) {}
-    });
-  })();
-
-  /* Live previews inside linked cards (Bloom / Release, Surrender Machines). The card link stays the click target.
-     Each preview loads only near the viewport and unloads when far away, so few WebGL pieces run at once. */
-  (function () {
-    var frames = [].slice.call(document.querySelectorAll('iframe.lazy-live'));
-    if (!frames.length) return;
-    function silence(f) {
-      /* A preview should never make sound: suspend the piece's audio engine if it started one. */
-      function run() { try { f.contentWindow.eval("if (typeof actx !== 'undefined' && actx && actx.state === 'running') actx.suspend();"); } catch (e) {} }
-      run(); setTimeout(run, 1500); setTimeout(run, 4000);
-    }
-    function load(f) { if (f.getAttribute('src') !== f.getAttribute('data-src')) f.setAttribute('src', f.getAttribute('data-src')); }
-    function unload(f) { f.classList.remove('ready'); f.setAttribute('src', 'about:blank'); }
-    frames.forEach(function (f) {
-      f.addEventListener('load', function () {
-        if (f.getAttribute('src') !== f.getAttribute('data-src')) return;
-        f.classList.add('ready');
-        if (f.hasAttribute('data-silence')) silence(f);
-      });
-    });
-    if (!('IntersectionObserver' in window)) { frames.forEach(load); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) load(en.target); else if (en.target.getAttribute('src')) unload(en.target); });
-    }, { rootMargin: '200px 0px' });
-    frames.forEach(function (f) { io.observe(f); });
-  })();
-
-  var hero = document.getElementById('field');
-  if (hero) field(hero, { gap: 14, maxRods: 110, minLen: 0.28, maxLen: 0.62, top: 0, rodW: 2.2, bg: '#0E1822', interactive: true });
-  var g = document.getElementById('ground');
-  if (g) ground(g);
-})();
-</script>
-</body>
-</html>
+<footer class="in"><p>Also shown online in The Wrong Biennale, 2026. More than 1,800 pieces have been collected on Tezos.</p>
+<nav><a href="https://walhimer.com">walhimer.com</a><a href="mailto:mark@walhimer.com">mark@walhimer.com</a></nav></footer>
+<script src="/sketches/js/p5-1.11.2.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('give').onclick=()=>{const off=$('run').classList.toggle('off');$('give').textContent=off?'Start again':'Surrender'};
+const S=600,scenes={screen:$('c-screen'),wall:$('c-wall'),room:$('c-room')};
+const fit=c=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);return[x,w,h]};
+const grad=(x,x0,y0,x1,y1,a,b)=>{const g=x.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g};
+const base=(x,w,h,f)=>{x.fillStyle=grad(x,0,0,0,f,'#2b2b30','#3a3a40');x.fillRect(0,0,w,f);x.fillStyle=grad(x,0,f,0,h,'#1f1f23','#2a2a2f');x.fillRect(0,f,w,h-f)};
+const soft=(x,b,y,c)=>{x.shadowBlur=b;x.shadowOffsetY=y;x.shadowColor=c};
+function paint(art){const A=art.width;
+ {const[x,w,h]=fit(scenes.screen),f=h*.8;base(x,w,h,f);
+  const tw=w*.84,tx=(w-tw)/2,ty=h*.69;x.fillStyle='#6d6459';for(const p of[.05,.92])x.fillRect(tx+tw*p,ty,w*.025,h*.23);
+  x.fillStyle='#00000055';x.fillRect(tx,h*.915,tw,h*.012);
+  const mw=w*.62,mh=mw*.68,mx=(w-mw)/2,my=ty-mh-h*.075;
+  x.fillStyle='#2a2a2c';x.fillRect(w*.47,my+mh,w*.06,h*.07);x.fillRect(w*.38,ty-h*.012,w*.24,h*.012);
+  soft(x,w*.06,w*.02,'#ffffff30');x.fillStyle='#161617';x.beginPath();x.roundRect(mx,my,mw,mh,w*.012);x.fill();soft(x,0,0,'#0000');
+  const b=w*.014;x.fillStyle='#fff';x.fillRect(mx+b,my+b,mw-2*b,mh-2*b);const iw=mw-2*b,ih=mh-2*b,sw=A*.8;x.drawImage(art,(A-sw)/2,(A-sw*ih/iw)/2,sw,sw*ih/iw,mx+b,my+b,iw,ih);
+  x.fillStyle=grad(x,0,ty,0,ty+h*.03,'#d9d1c4','#a89f91');x.fillRect(tx,ty,tw,h*.03)}
+ {const[x,w,h]=fit(scenes.wall),f=h*.8;base(x,w,h,f);const s=w*.6,l=(w-s)/2,y=h*.09;
+  soft(x,w*.07,w*.03,'#ffffff38');x.fillStyle='#161617';x.fillRect(l,y,s,s);soft(x,0,0,'#0000');const b=w*.012;x.drawImage(art,A*.1,A*.1,A*.8,A*.8,l+b,y+b,s-2*b,s-2*b);
+  x.save();x.globalAlpha=.2;x.translate(0,2*f);x.scale(1,-1);x.beginPath();x.rect(0,f-(h-f),w,h-f);x.clip();x.drawImage(art,l,y+h*.1,s,s);x.restore();
+  x.fillStyle='#00000060';x.beginPath();x.ellipse(w/2,h*.93,w*.33,h*.014,0,0,7);x.fill();
+  x.fillStyle='#8b7a63';for(const p of[.24,.725])x.fillRect(w*p,h*.835,w*.035,h*.095);
+  x.fillStyle=grad(x,0,h*.8,0,h*.84,'#c8b79f','#8d7b64');x.beginPath();x.roundRect(w*.19,h*.8,w*.62,h*.04,w*.008);x.fill()}
+ {const[x,w,h]=fit(scenes.room);x.fillStyle='#2b2b30';x.fillRect(0,0,w,h);
+  const bx=Math.round(w*.27),bw=w-2*bx,by=Math.round(h*.2),bh=Math.round(h*.46),ft=-h*.12,fb=h*.98,n=48;
+  x.fillStyle=grad(x,0,by+bh,0,h,'#34343a','#1d1d21');x.fillRect(0,by+bh,w,h);
+  x.fillStyle=grad(x,0,0,0,by,'#1b1b1f','#2f2f35');x.beginPath();x.moveTo(0,0);x.lineTo(w,0);x.lineTo(w,ft);x.lineTo(bx+bw,by);x.lineTo(bx,by);x.lineTo(0,ft);x.fill();
+  const ay=A*.17,ah=A*.66,q=A*.22/n,wall=(k)=>{x.save();x.beginPath();x.moveTo(k?w:0,ft);x.lineTo(k?bx+bw:bx,by);x.lineTo(k?bx+bw:bx,by+bh);x.lineTo(k?w:0,fb);x.clip();
+   for(let i=0;i<n;i++){const t=i/n,X=Math.floor(bx*t),W=Math.ceil(bx*(i+1)/n)-X,m=t+.5/n,y=ft+(by-ft)*m,e=fb+(by+bh-fb)*m;x.drawImage(art,k?A*.9-q*(i+1):A*.1+q*i,ay,q,ah,k?w-X-W:X,y,W,e-y)}x.restore()};wall(0);wall(1);
+  x.drawImage(art,A*.32,ay,A*.36,ah,bx,by,bw,bh);
+  x.fillStyle=grad(x,0,0,bx,0,'#0000001f','#00000008');x.beginPath();x.moveTo(0,ft);x.lineTo(bx,by);x.lineTo(bx,by+bh);x.lineTo(0,fb);x.fill();
+  x.save();x.beginPath();x.moveTo(0,fb);x.lineTo(bx,by+bh);x.lineTo(bx+bw,by+bh);x.lineTo(w,fb);x.lineTo(w,h);x.lineTo(0,h);x.clip();x.globalAlpha=.45;x.translate(0,2*(by+bh));x.scale(1,-1);x.drawImage(art,A*.2,ay,A*.6,ah,0,by+bh*.1,w,bh*.9);x.restore();
+  const px=w*.6,pf=h*.85,ph=h*.36,u=ph/8;x.fillStyle='#00000030';x.beginPath();x.ellipse(px,pf,u*1.5,u*.28,0,0,7);x.fill();
+  x.fillStyle='#17171a';x.beginPath();x.ellipse(px,pf-ph+u*.55,u*.42,u*.54,0,0,7);x.fill();
+  x.beginPath();x.moveTo(px-u*.22,pf-ph+u);x.lineTo(px+u*.22,pf-ph+u);x.quadraticCurveTo(px+u*.95,pf-ph+u*1.25,px+u*.98,pf-ph+u*2.1);x.lineTo(px+u*.9,pf-ph+u*4.1);x.lineTo(px+u*.66,pf-ph+u*4.1);x.lineTo(px+u*.6,pf);x.lineTo(px+u*.1,pf);x.lineTo(px,pf-ph+u*4.7);x.lineTo(px-u*.1,pf);x.lineTo(px-u*.6,pf);x.lineTo(px-u*.66,pf-ph+u*4.1);x.lineTo(px-u*.9,pf-ph+u*4.1);x.lineTo(px-u*.98,pf-ph+u*2.1);x.quadraticCurveTo(px-u*.95,pf-ph+u*1.25,px-u*.22,pf-ph+u);x.fill()}
+}
+const pic=new Image();pic.onload=()=>{if(!window.live)paint(pic)};pic.src='/img/home-2027/centered.jpg';
+addEventListener('resize',()=>{if(!window.live&&pic.complete)paint(pic)});
+/* Centered, July 17 2026, by Mark Walhimer: the artist's own drawing code, at a smaller canvas size. */
+if(window.p5)new p5(p=>{let shapes=[],seen=true,first=true;
+ const seedIt=seed=>{do{p.randomSeed(seed);shapes=[];const c=[[p.color(0,100,100,30),p.color(45,100,100,30)],[p.color(180,100,100,30),p.color(240,100,100,30)],[p.color(300,100,100,30),p.color(60,100,100,30)]];
+  for(let j=0;j<6;j++){const w=p.random(30,820),h=p.random(30,820);shapes.push({w,h,set:p.random(c),amp:p.random(10,22),speed:p.random(.004,.012),phase:p.random(p.TWO_PI)})}}while(!shapes.some(s=>s.w>640&&s.h>540)&&++seed)
+  $('note').textContent=(first?'Centered, 2026. One work, running live in all three places. Seed ':'Centered, 2026. The same code, grown from seed ')+seed+'. The three places are drawings.';first=false};
+ p.setup=()=>{p.pixelDensity(1.5);const c=p.createCanvas(S,S,p.WEBGL);c.elt.style.display='none';p.colorMode(p.HSB,360,100,100,100);p.frameRate(30);seedIt(START);window.live=true;
+  $('grow').onclick=()=>{seedIt(Math.floor(Math.random()*1e9));if(still)p.redraw()};if(still)p.noLoop();
+  const eye=new IntersectionObserver(e=>{seen=e.some(i=>i.isIntersecting)});eye.observe(document.querySelector('.live'))};
+ p.draw=()=>{if(!seen)return;p.background(255);p.noStroke();p.scale(S/1000);const f=p.frameCount*2;
+  for(const s of shapes){const a=30+s.amp*(.5+.5*p.sin(f*s.speed+s.phase)),k=s.set.map(q=>p.color(p.hue(q),p.saturation(q),p.brightness(q),a)),w=s.w/2,h=s.h/2;
+   p.beginShape();p.fill(k[0]);p.vertex(-w,-h,0);p.fill(k[1]);p.vertex(w,-h,0);p.vertex(w,h,0);p.vertex(-w,h,0);p.endShape(p.CLOSE)}
+  paint(p.drawingContext.canvas)};
+ const START=330;
+});
+}</script>
+</body></html>
