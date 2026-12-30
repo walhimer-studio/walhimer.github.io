@@ -747,6 +747,49 @@
       }
     },
     {
+      "id": "urn:walhimer:sketch:Translucent Cubes:translucent-cubes-invisible-layer-inside-dark",
+      "dublin_core": {
+        "title": "translucent-cubes/invisible-layer-inside-dark",
+        "creator": "Mark Walhimer",
+        "date": "",
+        "description": "",
+        "identifier": "urn:walhimer:sketch:Translucent Cubes:translucent-cubes-invisible-layer-inside-dark",
+        "type": "InteractiveResource",
+        "format": "text/html",
+        "language": "en",
+        "relation": "",
+        "catalog_number": "WS-000431"
+      },
+      "linked_art": {
+        "@context": "https://linked.art/ns/v1/linked-art.json",
+        "id": "https://mark-walhimer.com/#work/Translucent Cubes-translucent-cubes-invisible-layer-inside-dark",
+        "type": "HumanMadeObject",
+        "_label": "translucent-cubes/invisible-layer-inside-dark",
+        "classified_as": [
+          {
+            "id": "http://vocab.getty.edu/aat/300375748",
+            "type": "Type",
+            "_label": "digital art"
+          }
+        ]
+      },
+      "site": {
+        "surfaces": [
+          "sketch"
+        ],
+        "sketch": {
+          "series": "Translucent Cubes",
+          "file": "translucent-cubes/invisible-layer-inside-dark.html"
+        }
+      },
+      "artifacts": {
+        "repo_paths": [
+          "sketches/translucent-cubes/invisible-layer-inside-dark.html"
+        ],
+        "external_urls": []
+      }
+    },
+    {
       "id": "urn:walhimer:sketch:Translucent Cubes:translucent-cubes-invisible-layer-cubes",
       "dublin_core": {
         "title": "translucent-cubes/invisible-layer-cubes",
