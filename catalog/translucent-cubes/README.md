@@ -10,7 +10,7 @@
 
 ## Invisible Layer, Two Cubes
 
-Two glass cubes swing through each other above a polished floor. As they move, each one leaves its outline in a hidden layer on the GPU, in its own colors. Two buffers take turns: one is read, the other is written, then they trade places. The marks drift by their own color and fade over about nine seconds, so every swing passes through what is left of the last one. December 30, 2026.
+Two glass cubes swing through each other above a polished floor. As they move, each one leaves its outline in a hidden layer on the GPU, in its own colors. Two buffers take turns: one is read, the other is written, then they trade places. The marks drift by their own color and fade slowly, down to about a third after nine seconds, so every swing passes through what is left of the last one. December 30, 2026.
 
 ## Works
 
