@@ -4488,7 +4488,7 @@ const MEMORY_SECONDS = 9;   // how long the hidden layer remembers
 const DRIFT = 0.05;         // how fast marks move across the layer, steered by their own red and green
 const DEPTH = 0.3;          // how far blue pushes the layer toward the viewer
 const LAYER_LIGHT = 1.5;    // how strongly the glass shows the layer
-const LAYER_IN_AIR = 0.08;  // how much of the layer shows outside the glass while L is held (0 = none)
+const LAYER_IN_AIR = 0.08;  // how much of the layer shows while L is held (0 = none)
 const BASE_FOV = 74;         // a wide view, since the camera is inside the glass
 const INSIDE_BOUNCES = 5;    // reflections followed inside the glass around the camera
 const INSIDE_GLOW = 0.2;     // how much of the glass's own light shows from inside (lower is clearer)
@@ -4665,6 +4665,7 @@ const present = texture(writeBuffer.texture); // what the glass reads
 const dt = uniform(1 / 60);
 const ping = uniform(0);
 const reveal = uniform(1);
+const shown = () => mix(float(LAYER_IN_AIR), float(1), reveal); // full strength, or a trace while L is held
 
 const hiddenPass = Fn(() => {
   const st = uv().toVar();
@@ -4780,7 +4781,7 @@ const glass = (bounces, loopName) => Fn(([origin, direction]) => {
           glow.addAssign(at(b).mul(isBevel(s.n1)).mul(EDGE_LIGHT * 0.8).mul(exp(mean.oneMinus().mul(len).mul(-TINT))));
         });
       }
-      glow.addAssign(crossLayer(pos, dir, end).mul(LAYER_LIGHT));
+      glow.addAssign(crossLayer(pos, dir, end).mul(shown()).mul(LAYER_LIGHT));
       light.addAssign(through.mul(glow));
       through.mulAssign(exp(absorbed.mul(-TINT)));
       pos.addAssign(dir.mul(end));
@@ -4849,7 +4850,7 @@ const fromInside = Fn(([origin, direction]) => {
         glow.addAssign(at(b).mul(isBevel(s.n1)).mul(EDGE_LIGHT));
       });
     }
-    glow.addAssign(crossLayer(pos, dir, end).mul(LAYER_LIGHT * 0.6));
+    glow.addAssign(crossLayer(pos, dir, end).mul(shown()).mul(LAYER_LIGHT * 0.6));
     light.addAssign(through.mul(glow));
     through.mulAssign(exp(absorbed.mul(-INSIDE_TINT)));
     pos.addAssign(dir.mul(end));
@@ -4881,7 +4882,7 @@ const fromInside = Fn(([origin, direction]) => {
     const seen = vec3(0).toVar();
     If(other.w.greaterThan(0.5), () => { seen.assign(other.xyz); }).Else(() => {
       seen.assign(openRoom(outPos, outDir).min(0.8));
-      seen.addAssign(crossLayer(outPos, outDir, float(100)).mul(mix(float(LAYER_IN_AIR), float(1), reveal)));
+      seen.addAssign(crossLayer(outPos, outDir, float(100)).mul(shown()));
     });
     light.addAssign(seen.mul(outWeight).mul(OUTSIDE_LIGHT));
   });
